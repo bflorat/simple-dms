@@ -4,6 +4,21 @@
 > password. **K8S_1**: Kubernetes Secret supplied by the user. **K8S_2**: last valid copy of K8S_1,
 > saved by the tool. Details in [spec.md](./spec.md#names-of-the-secrets).
 
+This document describes the data that simple-dms reads and writes. There is no database, only a few
+small files.
+
+| Data | File | Written by | Stored in | Purpose |
+|------|------|------------|-----------|---------|
+| Configuration | `config.toml`, `final.pdf`, `final.check` | User | K8S_1 | What the user decides: addresses, durations, recipients, SECRET_1, SECRET_3 and the encrypted message |
+| Last valid configuration | Same files | simple-dms | K8S_2 | Used when a new configuration is invalid |
+| State | `state.json` | simple-dms | Persistent volume | What the tool must remember between checks: armed or not, deadline, last proof of life, alerts and final emails already sent |
+| Configuration digests | `active.json` | simple-dms | Persistent volume | Detects a configuration change |
+| Event log | `events.jsonl` | simple-dms | Persistent volume | History of what happened |
+
+**`state.json` is not a configuration file**: the user never edits it. It is created by the first
+`arm`, and lets the tool resume where it was after a restart. If it is lost or damaged, nothing is
+sent and the switch must be armed again. The files on the persistent volume contain no secret.
+
 All times are stored in UTC as ISO 8601. Configuration fields are defined in
 [contracts/configuration.md](./contracts/configuration.md).
 
@@ -59,7 +74,8 @@ The last valid `config.toml`, `final.pdf` and `final.check`. The tool saves them
 from K8S_1, which the user supplies. Both are mounted read-only; the tool updates K8S_2 through the
 Kubernetes API. The persistent volume holds no secret. SECRET_2 is in none of them.
 
-`active.json`, on the persistent volume, contains only digests:
+`active.json`, on the persistent volume, contains only digests (SHA-256 hashes) of the three
+configuration files. They show whether the files have changed, without revealing their content.
 
 | Field | Type | Meaning |
 |-------|------|---------|
