@@ -44,12 +44,11 @@ attached to the final email.
 ## R2. Deployment and scheduling
 
 **Decision**: A Kubernetes Deployment with one replica runs `simple-dms run`, which repeats this
-cycle: perform one check, wait for the check interval (30 seconds by default).
+cycle: perform one check, wait for the check interval (5 minutes by default).
 
-**Rationale**: The user wants a check every 30 seconds, and a CronJob cannot run more than once a
-minute. A loop also avoids starting nearly 3,000 pods a day, and lets the user run commands in the
-existing pod with `kubectl exec`. The state holds absolute times, so checks catch up after downtime
-without special handling.
+**Rationale**: A loop avoids starting almost 300 pods a day, allows an interval shorter than a
+minute, which a CronJob does not, and lets the user run commands in the existing pod with `kubectl
+exec`. The state holds absolute times, so checks catch up after downtime without special handling.
 
 **Settings**:
 
@@ -58,7 +57,7 @@ without special handling.
 | `replicas` | `1` | Two instances could send duplicates |
 | `strategy` | `Recreate` | The old pod stops before the new one starts |
 | `terminationGracePeriodSeconds` | `60` | Lets a send in progress finish |
-| Readiness probe | `state.json` modified within the last 10 minutes | Shows the pod as not ready when checks stop completing or the switch was never armed |
+| Readiness probe | `state.json` modified within the last 15 minutes | Shows the pod as not ready when checks stop completing or the switch was never armed |
 | Service account | Dedicated; may only `get` and `update` K8S_2 | Lets the tool save the last valid configuration |
 
 The container runs as a non-root user with a read-only root filesystem and no added capabilities. An
@@ -68,12 +67,24 @@ cannot block forever.
 
 Every completed check writes `state.json`, even when disarmed, so its age shows whether the tool is
 working. The probe uses a standard file command and needs no extra code. Its limit is set in the
-overlay and must be longer than the check interval. It does not restart the pod.
+overlay and must be at least three times the check interval. A clock error is recorded only once,
+so the pod also becomes not ready if it lasts. It does not restart the pod.
 
 **Frequency and failures**: Each check opens a new mailbox connection, which is simple and recovers
 from any network problem. After a failed read or send, the tool waits for the retry interval (5
-minutes by default), so that it does not trigger the provider's protection against repeated login
-failures. If the provider limits normal logins, the check interval must be increased.
+minutes by default).
+
+**Refused logins**: Providers may block an account after repeated refusals. The wait therefore
+doubles after each refusal, up to `max_retry_interval` (6 hours by default), as described in
+[data-model.md](./data-model.md#waiting-after-a-failure). It covers reading and sending together,
+because both use the same account. Any error reply to the login command counts as a refusal, even
+one that the server calls temporary. A server that cannot be reached is retried at the normal retry
+interval, because no login was refused. Attempts never stop completely: after a temporary problem,
+the switch must recover without user action (Constitution Principle V).
+
+**Successful logins**: A check every 5 minutes means 288 logins a day for reading, instead of about
+2,900 with the first choice of 30 seconds. The user chose this on 2026-12-23. In return, a
+confirmation or status reply can take 5 minutes.
 
 **Storage**: Configuration and the encrypted PDF come from K8S_1, mounted read-only, and the last
 valid ones from K8S_2 (R10). State and events are on a `ReadWriteOnce` PersistentVolumeClaim. A file
@@ -98,10 +109,11 @@ automated, because the pod would need permission to list and delete Secrets.
 Kubernetes Secrets are not necessarily encrypted in the cluster's database; the README must
 recommend enabling encryption at rest and restricting access to the namespace.
 
-**Alternatives considered**: a CronJob every minute that checks twice (two scheduling mechanisms for
-the same job); IMAP IDLE for immediate notification (`imaplib` supports it only in recent Python
-versions, and deadlines still need a loop); a Helm chart (the user uses Kustomize); storing state in
-a ConfigMap (requires Kubernetes API access).
+**Alternatives considered**: a CronJob (a new pod for each check, and no permanent pod in which to
+run commands); stopping after a fixed number of refused logins (a temporary problem would disable
+the switch until the user acts); IMAP IDLE for immediate notification (`imaplib` supports it only
+in recent Python versions, and deadlines still need a loop); a Helm chart (the user uses
+Kustomize); storing state in a ConfigMap (requires Kubernetes API access).
 
 ## R3. Mail access
 
@@ -164,7 +176,7 @@ hostile:
 
 A connection failure is different: the email has not been examined, so it is read again later.
 
-**Rationale**: At one check every 30 seconds, downloading the same emails each time could exceed a
+**Rationale**: At one check every few minutes, downloading the same emails each time could exceed a
 provider's limits. The search goes further back after a long interruption because a proof of life
 missed there could cause a wrongful final send. The junk folder is read for the same reason.
 

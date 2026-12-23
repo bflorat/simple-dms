@@ -10,7 +10,7 @@
 ## Summary
 
 A Python command-line tool, packaged as a container image and run by a Kubernetes Deployment with
-one pod. Its `run` command performs a check every 30 seconds by default: it reads proofs of life
+one pod. Its `run` command performs a check every 5 minutes by default: it reads proofs of life
 and status requests over IMAP, updates a small state file, and sends any due reply, alert, warning
 or final email over SMTP. The final message is turned into a PDF protected by SECRET_2 on the
 user's own computer, so recipients can open it without special software and the plaintext never
@@ -30,7 +30,8 @@ else uses the standard library: `imaplib`, `smtplib`, `email`, `html`, `ssl`, `h
 for the last valid copy of them; PersistentVolumeClaim for the JSON state and JSON Lines event log
 
 **Testing**: `pytest`; development-only `aiosmtpd` and `trustme` (local TLS mail server), `pypdf`
-(opening generated PDFs), `Babel` (translation catalogs), `pytest-cov` (line and branch coverage)
+(opening generated PDFs), `Babel` (translation catalogs), `pytest-cov` (line and branch coverage),
+`ruff` (style and static checks)
 
 **Target Platform**: Kubernetes, as a single-replica Deployment running a Linux container. `init`,
 `seal` and recipient rehearsals run on the user's computer from the same image.
@@ -51,7 +52,7 @@ arguments, logs or output; safe after an interruption at any point
 
 | Principle | Before research | After design | How the design complies |
 |-----------|-----------------|--------------|-------------------------|
-| I. Simplicity and CLI-Only | Pass | Pass | One package, no database. The permanent process is a plain loop, needed for 30-second checks. Two direct runtime dependencies, justified below. |
+| I. Simplicity and CLI-Only | Pass | Pass | One package, no database. The permanent process is a plain loop, which also keeps a pod available for commands. Two direct runtime dependencies, justified below. |
 | II. Security and Privacy | Pass | Pass with one justified deviation | Message encrypted at setup by an established library; verified TLS; redacted logs. One recorded deviation on the file permissions of K8S_1 and K8S_2, see Complexity Tracking. |
 | III. Test-First | Pass | Pass | Line and branch coverage measured on every test run: 98% minimum overall, 100% for critical modules. Clock, mailbox and sender are injected, so all behavior is testable without waiting or real email. |
 | IV. Observability | Pass | Pass | JSON Lines event log, `status` command, status by email and readiness probe, see [contracts/cli.md](./contracts/cli.md). |
@@ -172,7 +173,9 @@ All text goes through `gettext` from the start, so step 5 adds only catalogs.
 | Duration shortened by mistake | The countdown restarts at the change, a new alert and the full minimum notice are always required, and the confirmation shows the new deadline. |
 | Automated process changing K8S_1 regularly, such as password rotation | Each change postpones the final email. The README warns against it, and each change is confirmed by email. |
 | K8S_2 cannot be updated | Checks continue with K8S_1, the error is logged and saving is retried. |
-| Provider limits frequent logins | 30 seconds means about 2,900 logins a day. The interval is a setting, and failures wait for the retry interval. |
+| Provider limits frequent logins | The default interval of 5 minutes means 288 logins a day for reading. It is a setting. |
+| Provider blocks the account after refused logins | The wait doubles after each refusal, up to 6 hours, for reading and sending together (FR-059). |
+| Password expired or revoked, especially after the person's death | The final email stays on hold without a time limit, because a proof of life could be waiting. Warnings and `status` report it. The README recommends an app password that does not expire. |
 | State volume lost | `check` fails with an explicit error and sends nothing. Back up the volume. |
 | Cluster lost permanently | Not covered, as stated in the spec's assumptions. |
 

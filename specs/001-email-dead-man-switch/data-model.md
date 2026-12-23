@@ -42,9 +42,13 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
 | `pending_status_at` | time or null | Reception time of a status request not answered yet |
 | `last_status_reply_at` | time or null | When the last status reply was attempted, successfully or not |
 | `pending_confirmation_at` | time or null | Reception time of an accepted proof of life whose confirmation has not been sent yet |
-| `retry_mailbox_at` | time or null | After a failure, when the mailbox may be read again |
-| `retry_sending_at` | time or null | After a failure, when sending may be tried again |
-| `last_check_at` | time or null | Last check, successful or not |
+| `pending_interruption_at` | time or null | When a proof of life interrupted the final delivery, if the "Delivery interrupted" email has not been sent yet |
+| `retry_mailbox_at` | time or null | After a failure other than a refused login, when the mailbox may be read again |
+| `retry_sending_at` | time or null | After a failure other than a refused login, when sending may be tried again |
+| `login_refusals` | integer, 0 or more | Consecutive checks in which the mail server refused a login |
+| `refused_logins` | list | Kinds of login refused and not yet successful again: `reading`, `sending` |
+| `retry_login_at` | time or null | After a refused login, when the tool may log in again, for reading or sending |
+| `last_check_at` | time or null | Last check, successful or not. Not changed by a check stopped by a clock error, so that the next one detects it too |
 | `last_mailbox_success_at` | time or null | Last successful mailbox reading |
 | `last_errors` | object | Latest unresolved error for `config`, `mailbox`, `sending` and `clock` |
 | `deliveries` | list of Delivery | One entry per recipient, created when delivery starts |
@@ -58,6 +62,7 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
   `arm` can create the state, after confirmation if the file is missing.
 - `armed`, `delivering` and `delivered` require `armed_at`, `config_digest`,
   `countdown_started_at` and `deadline`.
+- `login_refusals` is 0 if and only if `refused_logins` is empty and `retry_login_at` is null.
 - `deadline` can only move later during an armed period, except when the configuration
   changes.
 
@@ -67,6 +72,17 @@ The encrypted PDF, created on the user's computer and supplied through K8S_1. Re
 armed is allowed and takes effect on the next final send. It comes with `final.check`, which lets
 the pod detect a damaged PDF, and lets the user's computer check that it matches SECRET_2 (see
 [R9](./research.md#r9-checking-the-encrypted-message)).
+
+`final.check` is a JSON file. Every field is required, and an unknown version is a configuration
+error.
+
+| Field | Type | Meaning |
+|-------|------|---------|
+| `version` | integer | Format version, `1` |
+| `pdf_sha256` | hexadecimal text | SHA-256 of `final.pdf`, checked by the pod |
+| `salt` | hexadecimal text | Random salt, new each time the message is sealed |
+| `scrypt_n`, `scrypt_r`, `scrypt_p` | integers | `scrypt` parameters |
+| `pdf_hmac` | hexadecimal text | HMAC-SHA256 of `final.pdf`, with the key derived from SECRET_2 |
 
 ## Active configuration (K8S_2)
 
@@ -117,19 +133,27 @@ delivery, a removed one is no longer contacted, and those already `sent` are unc
 
 `run` and `check` write information events to stdout and error events to stderr; the cluster
 collects both. The file on the persistent volume omits `check_started`, `check_finished` and
-repetitions of the same error, which would otherwise fill the volume at one check every 30 seconds.
+repetitions of the same error, which would otherwise fill the volume at one check every few minutes.
 
-`rehearse` runs on the user's computer, so it writes its events only to stderr.
+`rehearse`, and `dry-run --send` when it runs on the user's computer, write their events only to
+stderr.
 
-One JSON object per line: `time`, `level`, `event`, and optional `email_role`, `recipient`,
-`attempt`, `error`, `reason`, `folder`, `uid` and `deadline`. An `email_rejected` event has only a
-fixed `reason`, `folder` and `uid`, and nothing copied from the email.
+One JSON object per line: `time`, `level`, `event`, and optional `email_role`, `email_type`,
+`recipient`, `attempt`, `error`, `reason`, `folder`, `uid` and `deadline`. `level` is `info` or
+`error`. `email_type` is `alert`, `confirmation`, `status`, `warning`, `interruption`,
+`config_applied`, `config_error`, `final`, `rehearsal` or `dry_run`. An `email_rejected` event has
+only a fixed `reason`, `folder` and `uid`, and nothing copied from the email.
 
 Events: `armed`, `disarmed`, `check_started`, `check_finished`, `proof_accepted`,
 `confirmation_sent`, `email_rejected`, `alert_sent`, `mailbox_failed`, `warning_sent`,
 `final_started`, `final_sent`, `final_cancelled`, `rehearsal_sent`, `rehearsal_refused`,
-`status_sent`, `config_applied`, `config_error`, `send_failed`, `state_error`,
+`status_sent`, `email_sent`, `config_applied`, `config_error`, `send_failed`, `login_refused`, `state_error`,
 `clock_error`.
+
+Every attempt to send an email records its result: `send_failed` with its `email_type` and the
+error, or a success event. `email_sent` is the success event of the types that have no event of their
+own: `interruption`, `config_applied`, `config_error` and `dry_run`. The events `config_applied` and
+`config_error` record the change itself, not its email.
 
 SECRET_1, SECRET_2, SECRET_3, rehearsal codes and email contents are never recorded. Errors returned
 by a mail server are redacted before being logged.
@@ -153,19 +177,23 @@ A new countdown clears `alerts_sent` and `first_alert_at`.
 
 1. Take the lock. If the mounted files have changed, process them as described in "Active
    configuration". Then load the active configuration and the state. On error, record it and stop.
-2. Stop if the clock is earlier than `last_check_at`.
-3. If the status is `disarmed` or `delivered`, read the new emails, unless waiting for
-   `retry_mailbox_at`. Only status requests are handled; proofs of life are
-   logged as rejected because the switch is not armed. Then do step 7, save the state and stop.
-4. Unless waiting for `retry_mailbox_at`, read the new emails (see
-   [R4](./research.md#r4-recognizing-a-proof-of-life)) and apply any valid proof of life, setting
-   `pending_confirmation_at` if the switch is still armed. If one is a new status request, add it
-   to `handled_requests` and set `pending_status_at`; it is applied as a proof of life only if the
-   deadline has passed or the status is `delivering`. Save the state, including
+2. If the clock is earlier than `last_check_at`, record the error once in `last_errors`, leave
+   `last_check_at` unchanged and stop.
+3. If the status is `disarmed` or `delivered`, read the new emails, unless waiting (see "Waiting
+   after a failure"). Only status requests are handled; proofs of life are logged as rejected
+   because the switch is not armed. If reading fails, wait as in step 5, without sending a warning.
+   Then do steps 6 and 7, save the state and stop.
+4. Unless waiting, read the new emails (see [R4](./research.md#r4-recognizing-a-proof-of-life)) and
+   apply any valid proof of life, setting `pending_confirmation_at` if the switch is still armed.
+   If the status is `delivering`, cancel the remaining sends, disarm and set
+   `pending_interruption_at` instead; steps 8 and 9 then do nothing. If one is a new status
+   request, add it to `handled_requests` and set `pending_status_at`; it is applied as a proof of
+   life only if the deadline has passed or the status is `delivering`. Save the state, including
    `mailbox_positions`, in the same write.
-5. If reading failed, set `retry_mailbox_at` and send a warning if the warning interval has passed.
-6. If `pending_confirmation_at` is set and sending is not suspended, send the confirmation, then
-   clear it. If sending fails, it stays set and `retry_sending_at` is set.
+5. If reading failed, start waiting, and send a warning if the warning interval has passed.
+6. If sending is not suspended, send the confirmation if `pending_confirmation_at` is set and the
+   "Delivery interrupted" email if `pending_interruption_at` is set, then clear the field. If
+   sending fails, it stays set and `retry_sending_at` is set.
 7. If `pending_status_at` is set, sending is not suspended and the minimum reply interval has passed
    since `last_status_reply_at`, send the status, then clear it. A failure leaves it set, so that it
    is retried after the minimum reply interval. It never blocks the following steps and does not set
@@ -182,4 +210,22 @@ A new countdown clears `alerts_sent` and `first_alert_at`.
 10. Save the state and log the result.
 
 Arming sets `mailbox_positions` to the latest email in each folder. Arming, disarming and starting
-the final delivery clear `pending_confirmation_at`.
+the final delivery clear `pending_confirmation_at`. Arming also clears `pending_interruption_at`.
+
+### Waiting after a failure
+
+- **Server unreachable or other failure**: `retry_mailbox_at` or `retry_sending_at` is set to the
+  current time plus `retry_interval`. Reading and sending wait separately.
+- **Login refused**: at the end of the check, add 1 to `login_refusals`, add the kind of login to
+  `refused_logins`, and set `retry_login_at` to the current time plus `retry_interval` × 2^(n − 1),
+  where n is `login_refusals`, limited to `max_retry_interval`. Until then, no check logs in, for
+  reading or sending.
+- **When the wait ends**, one check tries normally. It tries each kind of login at most once if it
+  is refused, so a refused reading login does not prevent the warning from being sent.
+- **Return to normal**: a successful login removes its kind from `refused_logins`. When the list is
+  empty, `login_refusals` becomes 0 and `retry_login_at` null. Arming and a new valid configuration
+  do the same, because both have just tested reading and sending.
+
+The wait is stored, so restarting the pod does not shorten it. With the default values, attempts are
+made after 5, 10, 20, 40, 80, 160 and 320 minutes, then every 6 hours: 10 checks in the first 24
+hours, then 4 a day.

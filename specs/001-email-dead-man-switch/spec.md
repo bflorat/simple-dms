@@ -44,14 +44,14 @@ can be prepared and tested safely. The switch is always in one of these states:
 
 | State | Meaning | How it is reached |
 |-------|---------|-------------------|
-| **Disarmed** | No countdown is running. No alert or final email is sent | Initial state; when the user disarms the switch; or after a proof of life received during final delivery |
+| **Disarmed** | No countdown is running. No alert or final email is sent | Initial state, even before anything is stored; when the user disarms the switch; or after a proof of life received during final delivery |
 | **Armed** | The countdown is running. Alerts are sent as the deadline approaches, and each proof of life or valid configuration change restarts the countdown | When the user arms the switch |
 | **Delivering** | The deadline has passed and the final email is being sent to each recipient | Automatically, once the deadline has passed and the required notice has been given |
 | **Delivered** | The final email has been sent to every recipient and cannot be recalled | Automatically, after the last successful send |
 
 From "disarmed" or "delivered", only arming the switch again starts a new countdown.
 
-A **check** is the work the tool repeats automatically, every 30 seconds by default: it reads new
+A **check** is the work the tool repeats automatically, every 5 minutes by default: it reads new
 emails, handles proofs of life and status requests, then sends any alert, warning or final email
 that is due. "When a check runs" means the next time this happens.
 
@@ -60,7 +60,6 @@ the deadline, the last proof of life, the alerts already sent and the recipients
 The tool writes it itself, and uses it to resume where it was after a restart. It is separate from
 the configuration, which the user writes, and contains no secret. If it is lost or damaged, nothing
 is sent and the switch must be armed again.
-
 
 Two functions test the switch without waiting for the deadline. Neither changes the countdown:
 
@@ -100,7 +99,8 @@ SECRET_2.
 5. **Given** a missing or invalid setting, **When** the user tries to arm the switch, **Then**
    arming is refused with an error naming the setting.
 6. **Given** a final email already sent to all recipients, **When** further checks run, **Then** no
-   more emails are sent, except replies to status requests.
+   more emails are sent, except replies to status requests and notices about configuration
+   changes.
 7. **Given** an armed switch whose final delivery has not started, even if its deadline has passed,
    **When** the user changes any setting, including durations, to another valid value, **Then** the
    change takes effect immediately, without arming again, and the countdown restarts from that
@@ -202,6 +202,11 @@ absence of a final email, then restore access and verify normal behavior.
    and the minimum notice has been given, **Then** the final email is sent.
 5. **Given** the warning itself cannot be sent, **When** the user requests the status, **Then** both
    errors are shown.
+6. **Given** a mail server that refuses the login, for example because the password has expired,
+   **When** the refusals continue, **Then** the wait before each new attempt doubles, up to the
+   configured maximum, so that the mail provider does not block the account.
+7. **Given** repeated refusals, **When** the login works again, **Then** checks return to their
+   normal rhythm without user action, and emails received in the meantime are read.
 
 ---
 
@@ -219,11 +224,11 @@ contacted.
 **Acceptance Scenarios**:
 
 1. **Given** an armed switch, **When** the user runs the status command, **Then** they see the time
-   remaining, the deadline, the last proof of life, the last successful check, the next alert and
-   any current error, and the countdown is unchanged.
-2. **Given** a configured switch, **When** the user starts a dry run, **Then** the alerts and final
-   email are displayed, or also sent only to the monitored person if requested, no recipient is
-   contacted and the countdown is unchanged.
+   remaining, the deadline, the last proof of life, the last successful mailbox reading, the next
+   alert and any current error, and the countdown is unchanged.
+2. **Given** a configured switch, **When** the user starts a dry run, **Then** every alert and each
+   recipient's final email are displayed, or also sent only to the monitored person if requested,
+   no recipient is contacted and the countdown is unchanged.
 3. **Given** an armed switch, **When** the user disarms it, **Then** no alert or final email is sent
    until it is armed again.
 4. **Given** an armed switch, **When** the user changes the configuration to another valid one,
@@ -306,8 +311,9 @@ command, and verify that the deadline has not moved.
 
 1. **Given** an armed switch, **When** a check finds an email from the monitored person with the
    status title, in uppercase or lowercase, and SECRET_1 in its body, **Then** they receive a reply
-   with the time remaining, the deadline, the last proof of life, the next alert and any current
-   error.
+   with the state of the switch, the time remaining, the deadline, the last proof of life, the
+   next alert, the last successful mailbox reading, any current error and whether the last
+   configuration was rejected.
 2. **Given** a valid status request before the deadline, **When** it is answered, **Then** the
    countdown and the alerts are unchanged.
 3. **Given** a passed deadline and a final email that has not started to be sent, **When** a check
@@ -328,8 +334,15 @@ command, and verify that the deadline has not moved.
 ### Edge Cases
 
 - **Proof of life during partial delivery**: remaining sends are cancelled, the monitored person is
-  told that delivery had started, and the switch is not automatically re-armed.
+  told which recipients had already been contacted, and the switch is not automatically re-armed
+  (FR-060).
 - **Proof of life after complete delivery**: it is logged, and nothing can be recalled.
+- **Status before the first arming**: the command says that no state is stored, either because the
+  switch has never been armed or because its state was lost, and that arming creates it. It also
+  shows whether the configuration is valid.
+- **Mailbox unreadable for a very long time**: the final email stays on hold without a time limit,
+  even if the password expired after the person's death. Sending without reading the mailbox could
+  reveal the message of a living person.
 - **Missing or corrupt state**: an error is reported and the final email is not sent.
 - **System clock earlier than the last recorded check**: an error is reported and no alert or final
   email is sent until the clock is consistent.
@@ -378,14 +391,14 @@ command, and verify that the deadline has not moved.
   time zone, SECRET_1, the title of the final email, the proof-of-life and status titles, the
   minimum status reply interval, the maximum size of a received email, and every timing value:
   countdown duration, number and times of alerts, minimum notice period, check interval, retry
-  interval, mailbox warning interval and mailbox search period.
+  interval, maximum retry interval, mailbox warning interval and mailbox search period.
 - **FR-002**: The system MUST validate the whole configuration, including access to the service
   account for reading and sending, before arming.
 - **FR-003**: Users MUST be able to arm and disarm the switch, start a dry run or a recipient
   rehearsal, and display its status, from the command line.
-- **FR-058**: A dry run MUST display every email that would be sent and, only if requested, send
-  them to the monitored person, marked as a test. It MUST NOT contact recipients or change the
-  countdown.
+- **FR-058**: A dry run MUST display every scheduled alert and the final email of each recipient
+  and, only if requested, send them to the monitored person, marked as a test. It MUST NOT contact
+  recipients or change the countdown.
 - **FR-004**: The system MUST let the user encrypt the final message with SECRET_2 on their own
   computer, before it is added to the configuration, and MUST NOT store the plaintext message.
   Encrypting MUST be refused if SECRET_2 appears in the settings, including titles and notes, or if
@@ -395,12 +408,12 @@ command, and verify that the deadline has not moved.
   asking for it. Encrypting MUST ask for it twice and refuse two different values. The tool MUST
   NOT accept it in any other way, and MUST NOT store or display it. The switch MUST work without
   it, and a configuration that contains it as a setting MUST be refused as invalid.
-- **FR-056**: Encrypting MUST be refused if SECRET_2 is not complex enough. It MUST have at least
-  16 characters, including at least 8 different ones, and at least three of these four categories:
-  lowercase letters, uppercase letters, digits, and other characters, including spaces. It MUST NOT
-  contain the name or an email address given in the settings, ignoring case. The error MUST list
-  the rules that are not met, without displaying SECRET_2. These rules do not apply to SECRET_1 or
-  SECRET_3.
+- **FR-056**: Encrypting MUST be refused if SECRET_2 is not complex enough. It MUST have 16 to 127
+  characters, only unaccented letters, digits, spaces and common symbols (printable ASCII),
+  including at least 8 different ones, and at least three of these four categories: lowercase
+  letters, uppercase letters, digits, and other characters, including spaces. It MUST NOT contain
+  the name or an email address given in the settings, ignoring case. The error MUST list the rules
+  that are not met, without displaying SECRET_2. These rules do not apply to SECRET_1 or SECRET_3.
 - **FR-037**: Encrypting MUST be refused, listing the characters concerned, if the final message
   contains any that recipients would not see correctly.
 - **FR-050**: A configuration without recipients MUST be accepted while the switch is disarmed or
@@ -443,7 +456,12 @@ command, and verify that the deadline has not moved.
   Several found in the same check MUST receive a single confirmation. A failed confirmation MUST NOT
   affect the countdown.
 - **FR-009**: A valid proof of life MUST set the deadline to its mailbox reception time plus the
-  countdown duration, and MUST be counted only once. It MUST NOT move the deadline earlier.
+  countdown duration, and MUST be counted only once. It MUST NOT move the deadline earlier. During
+  final delivery, FR-060 applies instead.
+- **FR-060**: A valid proof of life received once final delivery has started, but before the final
+  email has been sent to every recipient, MUST cancel the remaining sends and disarm the switch.
+  The monitored person MUST be told by email which recipients, if any, had already been contacted.
+  If this email fails, it MUST be retried until it is sent or the switch is armed again.
 - **FR-010**: The system MUST read the mailbox successfully in the same check before sending the
   final email.
 
@@ -453,11 +471,18 @@ command, and verify that the deadline has not moved.
   missed during downtime into one.
 - **FR-012**: The system MUST NOT send the final email until at least one alert of the current
   countdown was accepted for delivery and the minimum notice period has elapsed since then.
-- **FR-013**: When the mailbox cannot be read, the system MUST log the error, retry after the
-  configured retry interval and warn the monitored person at most once per configured warning
-  interval.
-- **FR-014**: Alerts, warnings, proof-of-life confirmations, status replies, and configuration
-  notices MUST be sent only to the monitored person.
+- **FR-013**: When the mailbox cannot be read, whatever the state of the switch, the system MUST
+  log the error and retry after the configured retry interval, or later if the login was refused
+  (FR-059). While the switch is armed or delivering, it MUST also warn the monitored person at most
+  once per configured warning interval.
+- **FR-059**: When the mail server refuses the login, for reading or sending, the system MUST wait
+  before logging in again for either. The wait MUST start at the retry interval and double after
+  each consecutive refusal, up to the configured maximum retry interval. Attempts MUST never stop
+  completely. A successful login of the kind that was refused, arming, or a new valid configuration
+  MUST end the wait. The status command MUST show the number of refusals and the time of the next
+  attempt.
+- **FR-014**: Alerts, warnings, proof-of-life confirmations, status replies, delivery interruption
+  notices, configuration notices and dry-run emails MUST be sent only to the monitored person.
 
 **Final email**
 
@@ -479,7 +504,8 @@ command, and verify that the deadline has not moved.
   configured retry interval, and never record a failed send as successful.
 - **FR-018**: Recipients MUST NOT see each other's addresses.
 - **FR-019**: Once the final email has been sent to all recipients, the system MUST send nothing
-  more until the user explicitly arms it again, except replies to status requests.
+  more automatically until the user explicitly arms it again, except replies to status requests and
+  notices about configuration changes (FR-039).
 
 **Operation**
 
@@ -489,7 +515,8 @@ command, and verify that the deadline has not moved.
 - **FR-022**: SECRET_1, SECRET_2 and SECRET_3 MUST NOT appear in any email sent by the tool, log or
   command output.
 - **FR-023**: The system MUST log every proof of life, rejected email, check, alert, warning, final
-  send and failure with a timestamp, and without secrets or message content.
+  send and failure, and the result of every other email it tries to send, with a timestamp, and
+  without secrets or message content.
 
 **Languages**
 
@@ -542,7 +569,8 @@ command, and verify that the deadline has not moved.
   modifying the tool. The status command MUST show the values in effect.
 - **FR-028**: Arming MUST be refused, with an error naming the setting, if a duration is not
   positive, no alert is configured, an alert falls outside the countdown, or the minimum notice,
-  check interval or retry interval is not shorter than the countdown.
+  check interval, retry interval or maximum retry interval is not shorter than the countdown, or
+  the maximum retry interval is shorter than the retry interval.
 - **FR-029**: Every valid configuration change, including durations, MUST take effect immediately,
   without arming again. If the switch is armed, any such change, whatever the setting, MUST restart
   the countdown: the deadline becomes the time the change takes effect plus the countdown duration,
@@ -569,7 +597,7 @@ command, and verify that the deadline has not moved.
 ### Key Entities
 
 - **Switch**: the countdown and its state (see [States of the Switch](#states-of-the-switch)),
-  deadline, last proof of life, last successful check and last error.
+  deadline, last proof of life, last successful mailbox reading and last error.
 - **Service account**: the mailbox that sends all emails and receives proofs of life.
 - **Monitored person**: the person whose proof of life is expected; has one address and a language.
 - **Recipient**: a person who receives the final email; has an address, a language, an optional
@@ -605,13 +633,15 @@ command, and verify that the deadline has not moved.
 
 ## Assumptions
 
-- **Timing defaults**: the countdown lasts 14 days, alerts are sent 5, 4, 3, 2 and 1 days before the
-  deadline, the minimum notice is 24 hours, checks run every 30 seconds, failed operations are
-  retried after 5 minutes, mailbox warnings are at least 24 hours apart and mailbox searches cover 2
-  days. These are only defaults; each one is a setting (FR-001, FR-027).
+- **Timing defaults**: the countdown lasts 14 days, alerts are sent 5, 4, 3, 2 and 1 days before
+  the deadline, the minimum notice is 24 hours, checks run every 5 minutes, failed operations are
+  retried after 5 minutes, refused logins after at most 6 hours, mailbox warnings are at least 24
+  hours apart and mailbox searches cover 2 days. These are only defaults; each one is a setting
+  (FR-001, FR-027).
 - **User-imposed constraints**: the product is a command-line tool that runs in a Kubernetes pod.
-  This replaces the systemd timer of the original description (changed on 2026-12-22). To allow
-  checks every 30 seconds, the pod runs permanently (changed on 2026-12-23).
+  This replaces the systemd timer of the original description (changed on 2026-12-22). The pod runs
+  permanently, and the default check interval went from 30 seconds to 5 minutes to limit logins to
+  the mail provider (both changed on 2026-12-23).
 - **Host**: the user has access to a cluster with persistent storage and outgoing access to the mail
   servers. If the cluster or its storage is permanently lost, nothing is sent.
 - **Storage of SECRET_2**: the user decided on 2026-12-23 to keep SECRET_2 in their own password
@@ -624,7 +654,8 @@ command, and verify that the deadline has not moved.
 - **Service account**: it is dedicated to simple-dms and supports standard mailbox reading and
   sending. Each installation manages one switch.
 - **Shared failure**: warnings use the same service account, so they may also fail when the account
-  is unavailable. The error then appears only in logs and status.
+  is unavailable. The error then appears only in logs and status. The user should choose a password
+  that does not expire, because the final email cannot be sent without it.
 - **Sharing of SECRET_2**: the same value is shared by all recipients. Giving it to them is the
   user's responsibility.
 - **Contact with recipients**: they receive only the final email and the recipient rehearsals

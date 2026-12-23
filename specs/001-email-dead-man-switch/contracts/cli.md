@@ -13,10 +13,10 @@ Program: `simple-dms`. Results go to stdout and errors to stderr, including erro
 | `seal FILE [--output PDF]` | Reads the final message from a UTF-8 file. Asks for SECRET_2 twice without displaying it, encrypts the message and writes the PDF (`final.pdf` by default) and its verification file (`final.check`). Refuses characters that the PDF cannot display correctly, and lists them. Refuses if the PDF is larger than 700 KiB, or if SECRET_2 breaks a rule of [configuration.md](./configuration.md#rules). Run on the user's computer. |
 | `arm` | Validates everything, tests reading and sending, makes it the active configuration, creates the state if needed and starts a countdown. If already armed, asks for confirmation, then restarts the countdown with the current settings. |
 | `disarm` | Cancels all pending sends. The loop continues but does nothing. |
-| `status [--json]` | Shows everything in the status reply of [emails.md](./emails.md): state, time remaining, deadline, last proof of life, next alert, last successful mailbox reading and current errors. Also shows the timing in effect, earliest final send, delivery to each recipient, and whether the latest configuration was rejected. Does not change the countdown. |
+| `status [--json]` | Shows everything in the status reply of [emails.md](./emails.md): state, time remaining, deadline, last proof of life, next alert, last successful mailbox reading and current errors. Also shows the timing in effect, earliest final send, delivery to each recipient, whether the latest configuration was rejected and, after refused logins, their number and the time of the next attempt. Does not change the countdown. |
 | `run` | Repeats checks at the configured interval until stopped. This is the container's default command. On a termination signal, finishes the current send, then exits. |
 | `check` | Runs one check. Safe to run by hand. |
-| `dry-run [--send]` | For the monitored person. Displays every email that would be sent. With `--send`, also sends them all to the monitored person, marked as a test. Never contacts recipients or changes the countdown. |
+| `dry-run [--send]` | For the monitored person. Displays every scheduled alert and each recipient's final email. With `--send`, also sends them all to the monitored person, marked as a test. Never contacts recipients or changes the countdown. |
 | `rehearse [--recipient ADDRESS]` | For the recipients: recipient rehearsal. Asks for SECRET_2 without displaying it and checks it against `final.pdf` using `final.check`. After confirmation, sends an encrypted test PDF to every recipient, or only to the one given, and displays the code, which is the same for all, and the result for each recipient. Needs no state and does not change the countdown. This is the only way to start one. Run on the user's computer; refused in the pod before asking for SECRET_2, like `seal`. |
 
 ### Where to run each command
@@ -81,7 +81,11 @@ A recipient rehearsal returns 1 if any send fails, and 3 if `final.pdf` or `fina
 missing, SECRET_2 does not match them, there is no terminal, the command runs in a pod, no
 recipient is configured, or `ADDRESS` is not one of them.
 
-Without recipients, `dry-run` shows only the monitored person's emails and says that no recipient
+Before the first arming, `status` says that no state is stored, either because the switch has never
+been armed or because its state was lost, shows whether the configuration is valid, and returns 4.
+With `--json`, `status` is then null.
+
+Without recipients, `dry-run` shows only the alerts and says that no recipient
 is configured. `status` says so too.
 
 ## `arm` refuses when
@@ -102,4 +106,4 @@ final email beyond the deadline.
 Stable keys: `status`, `status_reason`, `armed_at`, `last_proof_at`, `deadline`,
 `remaining_seconds`, `next_alert_at`, `earliest_final_at`, `last_check_at`,
 `last_mailbox_success_at`, `timing`, `config_rejected`, `recipient_count`, `deliveries`,
-`last_errors`. Keys are not translated.
+`last_errors`, `login_refusals`, `retry_login_at`. Keys are not translated.

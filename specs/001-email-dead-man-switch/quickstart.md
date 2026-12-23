@@ -33,20 +33,22 @@ every state write, and every text in all 18 languages.
 Use only your own addresses.
 
 1. Build the image and make it available to the cluster.
-2. From the image, on your computer, run `simple-dms init`. Store a test value of SECRET_2 in your
+2. Copy `deploy/overlays/example` to `deploy/overlays/test` and set the namespace and image. From
+   that directory, run `init` as shown in
+   [cli.md](./contracts/cli.md#where-to-run-each-command). Store a test value of SECRET_2 in your
    vault. Edit the configuration with your test addresses and these timings: `countdown = "30m"`,
-   `alerts = ["20m", "10m"]`, `minimum_notice = "5m"`, `retry_interval = "1m"`,
-   `mailbox_warning_interval = "10m"`. Keep the default 30-second check interval.
-3. Still on your computer, run `simple-dms seal message.txt` with a short test message containing
-   accents, and paste SECRET_2 twice when asked (see
+   `alerts = ["20m", "10m"]`, `minimum_notice = "5m"`, `check_interval = "30s"`,
+   `retry_interval = "1m"`, `max_retry_interval = "4m"`, `mailbox_warning_interval = "10m"`.
+3. Write a short test message containing accents in `~/message.txt`, outside the overlay. From the
+   same directory, run `seal` as shown in [cli.md](./contracts/cli.md#where-to-run-each-command),
+   and paste SECRET_2 twice when asked (see
    [configuration.md](./contracts/configuration.md#secret_2)). **Expected**: `final.pdf` and
    `final.check` are created, and a message in Arabic is refused. With two different values, or a
    value that is too short or too simple, the command is refused and lists the rules not met.
-4. Copy `deploy/overlays/example` to `deploy/overlays/test`, add `config.toml`, `final.pdf` and
-   `final.check` to it, and set the namespace and image. Then deploy:
+4. Deploy, still from the same directory:
 
    ```bash
-   kubectl apply --server-side -k deploy/overlays/test
+   kubectl apply --server-side -k .
    ```
 
    **Expected**: the pod runs, and its log reports a missing state until the switch is first armed.
@@ -72,6 +74,7 @@ Use only your own addresses.
 | Wrong title | Send SECRET_1 with the title `simple-dms`, then `OK` | The deadline does not move |
 | Missing SECRET_1 | Reply without SECRET_1 | The deadline does not move |
 | Unreadable mailbox | Block the pod's access to the IMAP server, for example with a NetworkPolicy, and wait past the deadline | One warning per 10 minutes, and no final email |
+| Refused login | Revoke the app password, then watch `status` for 15 minutes | The time between attempts goes from 1 to 2, then 4 minutes, and stays there. With a new password in `config.toml`, applying the overlay restores access immediately |
 | Recovery | Restore access | The final email is sent once the notice period has passed |
 | Final title | Set `final.subject` before the final email is sent | The recipient's email has exactly that title |
 | Decryption | Open `message.pdf` on a computer and a phone | SECRET_2 reveals the exact message |

@@ -63,8 +63,9 @@ note = "Die Passphrase liegt im blauen Umschlag."   # optional, sent unencrypted
 countdown = "14d"
 alerts = ["5d", "4d", "3d", "2d", "1d"]
 minimum_notice = "24h"
-check_interval = "30s"
+check_interval = "5m"
 retry_interval = "5m"            # wait after a failed read or send
+max_retry_interval = "6h"        # longest wait after repeated refused logins
 mailbox_warning_interval = "24h"
 mailbox_search_period = "2d"     # extended automatically after a longer interruption
 
@@ -89,7 +90,8 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 
 - Durations are a positive whole number followed by `s`, `m`, `h` or `d`. A day is exactly 24 hours.
 - `alerts` contains at least one unique value, each shorter than `countdown`.
-- `minimum_notice`, `check_interval` and `retry_interval` are shorter than `countdown`.
+- `minimum_notice`, `check_interval`, `retry_interval` and `max_retry_interval` are shorter than
+  `countdown`. `max_retry_interval` is not shorter than `retry_interval`.
 - `max_email_size` is a whole number followed by `KiB` or `MiB`, from `100KiB` to `20MiB`.
 - `timezone` is a valid IANA time zone name.
 - No setting contains control characters. Only `note` can contain line breaks.
