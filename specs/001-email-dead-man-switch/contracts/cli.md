@@ -21,14 +21,45 @@ Program: `simple-dms`. Results go to stdout and errors to stderr, including erro
 
 ### Where to run each command
 
-| Where | Commands | How |
-|-------|----------|-----|
-| User's computer | `init`, `seal`, `rehearse` | From the container image, with the configuration directory mounted and a terminal (see [configuration.md](./configuration.md#secret_2)). They need the readable message or SECRET_2, which never enter the cluster |
-| Pod | `arm`, `disarm`, `status`, `check` | `kubectl exec -it deploy/simple-dms -- simple-dms COMMAND`. They need the state, which is in the cluster |
-| Either | `dry-run` | As above |
+The same image runs in two places:
 
-`final.pdf` is not uploaded by a command of its own: `kubectl apply --server-side -k OVERLAY` reads
-`config.toml`, `final.pdf` and `final.check` from the overlay directory and stores them in K8S_1.
+| | On the user's computer | In the pod |
+|---|---|---|
+| **Purpose** | Prepare the files that Kustomize deploys, and test them with the recipients | Control the switch that is running |
+| **Commands** | `init`, `seal`, `rehearse` | `arm`, `disarm`, `status`, `check` |
+| **Started with** | Podman or Docker, without Kubernetes | `kubectl exec` |
+| **Needs** | The readable message or SECRET_2, which never enter the cluster | The state, which is in the cluster |
+
+`dry-run` works in both places.
+
+**1. On the computer**, `init` and `seal` create the files of the Kustomize overlay: `init` creates
+`config.toml`, which the user completes, and `seal` creates `final.pdf` and `final.check`. The rest
+of the overlay is copied from `deploy/overlays/example`. Run them from the overlay directory, so
+that the files are created in the right place:
+
+```bash
+podman run --rm -it --userns=keep-id -v "$PWD:/etc/simple-dms" IMAGE init
+podman run --rm -it --userns=keep-id -v "$PWD:/etc/simple-dms" -v "$HOME/message.txt:/message.txt:ro" \
+  IMAGE seal /message.txt
+```
+
+The readable message stays outside the overlay directory, so that it cannot be deployed or
+committed with it.
+
+**2. Deployment**: Kustomize stores the three files in K8S_1 and starts the pod:
+
+```bash
+kubectl apply --server-side -k .
+```
+
+**3. In the pod**, the command runs in the cluster:
+
+```bash
+kubectl exec -it deploy/simple-dms -- simple-dms arm
+```
+
+With `kubectl exec`, everything typed is sent to the cluster. This is why `seal` and `rehearse`
+refuse to run in the pod.
 
 `--help` and `--version` are available. `seal` reminds the user that the original message file, if
 any, is not deleted.

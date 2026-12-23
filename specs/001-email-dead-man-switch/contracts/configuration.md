@@ -20,8 +20,8 @@ rehearsals ask for it and show nothing while it is typed or pasted. `seal` asks 
 typing error would produce a message that nobody can open. For example, with Podman:
 
 ```bash
-podman run --rm -it --userns=keep-id -v "$PWD:/etc/simple-dms" IMAGE \
-  seal /etc/simple-dms/message.txt
+podman run --rm -it --userns=keep-id -v "$PWD:/etc/simple-dms" \
+  -v "$HOME/message.txt:/message.txt:ro" IMAGE seal /message.txt
 ```
 
 SECRET_2 is never accepted as an argument, setting, file or environment variable, so it cannot be

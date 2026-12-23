@@ -135,7 +135,7 @@ verify that only valid ones move the deadline.
 
 ### Packaging
 
-- [ ] T042 [P] [US2] Create `Containerfile`: locked dependencies, time zone data, non-root user, read-only root filesystem support, default command `run`
+- [ ] T042 [P] [US2] Create `Containerfile`: locked dependencies, time zone data, non-root user, read-only root filesystem support, entry point `simple-dms`, default command `run`
 - [ ] T043 [P] [US2] Create the Deployment, PersistentVolumeClaim, K8S_2 without data, and service account limited to K8S_2, with the settings and readiness probe of research.md R2 and R10, in `deploy/base/`, and the example with `secretGenerator` and its name hash, listing only `config.toml`, `final.pdf` and `final.check`, so that a change to K8S_1 restarts the pod, in `deploy/overlays/example/`
 - [ ] T044 [US2] Validate the manifests with `kubectl kustomize deploy/overlays/example`, then in a local cluster validate the image, `arm`, `status`, `disarm`, a valid and an invalid change to K8S_1, and the preservation of K8S_2 when the overlay is applied again, following `specs/001-email-dead-man-switch/quickstart.md` without its `dry-run` and `rehearse` steps (depends on T041, T042, T043)
 - [ ] T045 [US2] Write installation, configuration, arming, `status`, `disarm`, where to run each command, configuration-change (including that every change postpones the final email, and how to delete the previous version of K8S_1 once the change is confirmed, without deleting the one in use or K8S_2), and instructions for protecting K8S_1, K8S_2 and SECRET_2, which must never be deployed, in `README.md`
