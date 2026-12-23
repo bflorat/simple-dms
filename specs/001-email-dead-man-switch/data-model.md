@@ -81,7 +81,7 @@ configuration files. They show whether the files have changed, without revealing
 |-------|------|---------|
 | `active_digest` | text or null | Digest of the files in use, whether read from K8S_1 or K8S_2 |
 | `rejected_digest` | text or null | Digest of the last rejected files |
-| `notified_digest` | text or null | Digest of the last change notified by email |
+| `notified_digest` | text or null | Digest of the last configuration, applied or rejected, for which the monitored person was sent an email. If it differs from the latest one, the email still has to be sent |
 
 When the user's files differ from `active_digest`:
 
