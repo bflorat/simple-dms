@@ -48,6 +48,12 @@ leak cannot be undone.
   that reproduces the bug.
 - Time-dependent behavior MUST be tested with a controllable clock, never with real waiting.
 - Automated tests MUST NOT send email to real recipients.
+- Test coverage MUST target 100% of the code, including every execution branch and error path. The
+  measured line and branch coverage MUST NOT fall below 98%, and the test run MUST fail if it does.
+- Code that encrypts, handles secrets, validates proofs of life or decides whether to send MUST have
+  100% line and branch coverage.
+- Any code excluded from or missed by coverage MUST be justified by a comment next to it. Tests MUST
+  verify behavior: running code without checking its result does not count as testing it.
 
 **Rationale**: The critical path runs for real only once, when the user can no longer correct it.
 Tests are the only opportunity to see it fail safely.
@@ -77,7 +83,7 @@ Tests are the only opportunity to see it fail safely.
 - An interruption at any point MUST leave the switch in a valid state.
 - Every identified failure mode MUST have an automated test.
 - Invalid configuration MUST be rejected with an explicit error before the switch is armed.
-- A dry-run mode MUST let the user check alerts and the final send without contacting the final
+- A rehearsal mode MUST let the user check alerts and the final send without contacting the final
   recipients.
 
 **Rationale**: Sending too early discloses secrets irreversibly; never sending defeats the
@@ -114,4 +120,4 @@ tool's purpose. Both failures are unacceptable.
   recorded in the plan with its justification and the simpler alternative rejected. Principle III
   admits no deviation.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
+**Version**: 1.2.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
