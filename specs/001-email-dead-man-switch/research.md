@@ -204,11 +204,11 @@ cluster nodes is a documented requirement.
 ## R8. Recipient rehearsal
 
 **Decision**: `rehearse --recipients` or `rehearse --recipient ADDRESS` is the only way to start a
-recipient rehearsal. It runs on the user's computer, which holds SECRET_2 in the `passphrase` file
-and sends the emails directly through the service account. The command uses the verification file
-(R9) to check that SECRET_2 matches `final.pdf`, asks for confirmation, creates one test PDF per
-recipient with the same function and settings as `seal`, sends them and displays the code. One code
-is used for all recipients of a run. It comes from Python's `secrets` module and is not stored.
+recipient rehearsal. It runs on the user's computer, asks for SECRET_2, and sends the emails
+directly through the service account. The command uses the verification file (R9) to check that
+SECRET_2 matches `final.pdf`, asks for confirmation, creates one test PDF per recipient with the
+same function and settings as `seal`, sends them and displays the code. One code is used for all
+recipients of a run. It comes from Python's `secrets` module and is not stored.
 
 **Rationale**:
 
@@ -221,8 +221,8 @@ The explanation inside the PDF uses the recipient's language, or English if the 
 it correctly, for example when no Japanese font was supplied. The email's text is always in their
 language.
 
-**Consequence**: The computer must reach the mail server and hold `config.toml`, `final.pdf`,
-`final.check` and `passphrase`. In the pod, the command is refused because SECRET_2 is not there.
+**Consequence**: The computer must reach the mail server and hold `config.toml`, `final.pdf` and
+`final.check`. In the pod, the command is refused (R9).
 
 **Limits**: The test does not prove that the recipient will still have SECRET_2 later, so it is
 worth repeating from time to time.
@@ -236,7 +236,7 @@ report).
 
 ## R9. Checking the encrypted message
 
-**Decision**: SECRET_2 is kept only on the user's computer, in a file named `passphrase`. `seal`
+**Decision**: SECRET_2 stays in the user's password vault. Commands that need it ask for it. `seal`
 also writes `final.check`, a small JSON file with two independent parts:
 
 - the SHA-256 checksum of `final.pdf`, which the pod checks when validating a configuration and
@@ -251,20 +251,26 @@ damaged PDF or mismatched files, and the HMAC detects a change of SECRET_2, usin
 intended, not custom cryptography. `scrypt` is slower to attack than the PDF's own key derivation,
 so the file does not make SECRET_2 easier to guess.
 
-**Keeping SECRET_2 out of the cluster**: `secretGenerator` lists its three files explicitly. As a
-second protection, `arm`, `run` and `check` treat a `passphrase` file or setting as a configuration
-error, so a mistake is reported instead of silently exposing the message.
+**Providing SECRET_2**: `seal` and recipient rehearsals ask for it with Python's `getpass`, which
+displays nothing. It can be pasted from any password manager or vault, and leaves no trace in files,
+the shell history, the list of processes or the environment. `seal` asks twice to detect typing
+errors, and recipient rehearsals check it against `final.check`. Without a terminal, `getpass` could
+display what is typed, so the commands refuse to run.
 
-**Checks moved to the computer**: `seal` and every form of `rehearse` run there check that SECRET_2
-does not appear in titles, notes or other text sent, and does not conflict with SECRET_1 or
-SECRET_3.
+**Keeping SECRET_2 out of the cluster**: `seal` and recipient rehearsals refuse to run, before
+asking for SECRET_2, if `KUBERNETES_SERVICE_HOST` is set, which Kubernetes does in every container.
+Nothing in `deploy/` refers to it, and a `passphrase` setting is a configuration error.
+
+**Checks moved to the computer**: `seal` and recipient rehearsals check that SECRET_2 does not
+appear in titles, notes or other text sent, and does not conflict with SECRET_1 or SECRET_3.
 
 **Limit**: The HMAC proves that SECRET_2 is the one used by `seal`, not that the PDF opens.
 Automated tests cover this by opening generated PDFs with `pypdf`, a development-only dependency.
 
-**Alternatives considered**: `pypdf` at runtime (one more dependency); asking for SECRET_2 at each
-command (safer on disk, but typing errors would produce a message nobody can open); no check (a
-mistake would be discovered only by the recipients).
+**Alternatives considered**: `pypdf` at runtime (one more dependency); a file on the user's
+computer (first choice, but the user prefers a vault); an environment variable (easy to leave in
+the shell history or session; replaced by a prompt at the user's request); no check (a mistake
+would be discovered only by the recipients).
 
 ## R10. Changing the configuration
 

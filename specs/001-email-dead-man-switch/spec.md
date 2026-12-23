@@ -28,7 +28,7 @@ other design documents.
 | Label | What it is | Who knows it | Used for |
 |-------|------------|--------------|----------|
 | **SECRET_1** | Proof-of-life secret | Monitored person only | Proving they are alive, and requesting the status, by email |
-| **SECRET_2** | PDF passphrase | Monitored person and recipients | Encrypting and opening the final and rehearsal PDFs. Stays on the user's computer: never stored in the cluster or sent by email |
+| **SECRET_2** | PDF passphrase | Monitored person and recipients | Encrypting and opening the final and rehearsal PDFs. Kept by the user, for example in a password vault, and typed or pasted when a command on their computer asks for it. Never stored by the tool, sent to the cluster or sent by email |
 | **SECRET_3** | Service account password | Monitored person only | Reading and sending email from the service account |
 | **K8S_1** | Kubernetes Secret `simple-dms` | – | Holds the configuration supplied by the user: the settings, with SECRET_1 and SECRET_3, and the encrypted final message |
 | **K8S_2** | Kubernetes Secret `simple-dms-active` | – | Holds the last valid copy of K8S_1, saved by the tool |
@@ -60,10 +60,10 @@ that is due. "When a check runs" means the next time this happens.
 ### User Story 1 - Deliver the final message (Priority: P1)
 
 The monitored person writes the settings and encrypts the final message with SECRET_2 (the PDF
-passphrase) on their own computer. SECRET_2 stays on that computer. The settings and the encrypted
-message together form the **configuration**, stored in K8S_1. They then arm the switch. If they give
-no proof of life before the deadline, each recipient receives the encrypted message with
-instructions for reading it.
+passphrase) on their own computer. The command asks for SECRET_2 and does not store it. The
+settings and the encrypted message together form the **configuration**, stored in K8S_1. They then
+arm the switch. If they give no proof of life before the deadline, each recipient receives the
+encrypted message with instructions for reading it.
 
 **Why this priority**: This is the purpose of the product. Nothing else has value without it.
 
@@ -242,11 +242,11 @@ missing text.
 
 ### User Story 7 - Check that recipients can open the message (Priority: P2)
 
-The user starts a recipient rehearsal from the command line, on the computer that holds SECRET_2.
-Each recipient then receives a test email with a small encrypted PDF that opens with SECRET_2, like
-the final message. It contains an explanation and a random 6-digit code, the same for all recipients
-and also displayed to the user. Each recipient gives the code back to the monitored person, which
-shows that they have SECRET_2 and can open the file.
+The user starts a recipient rehearsal from the command line, on their own computer, and enters
+SECRET_2 when asked. Each recipient then receives a test email with a small encrypted PDF that
+opens with SECRET_2, like the final message. It contains an explanation and a random 6-digit code,
+the same for all recipients and also displayed to the user. Each recipient gives the code back to
+the monitored person, which shows that they have SECRET_2 and can open the file.
 
 **Why this priority**: If a recipient has lost SECRET_2, the final message is useless to them, and
 nobody can fix it once the switch has triggered.
@@ -256,10 +256,10 @@ open each PDF with SECRET_2 and check that both contain the code displayed.
 
 **Acceptance Scenarios**:
 
-1. **Given** a user's computer with the configuration and SECRET_2, and a switch that is armed or
-   not, **When** the user starts a recipient rehearsal from the command line and confirms, **Then**
-   each recipient receives a test PDF containing the same new code, and the command displays the
-   code and the result for each recipient.
+1. **Given** a user's computer with the configuration, SECRET_2 entered when asked, and a switch
+   that is armed or not, **When** the user starts a recipient rehearsal from the command line and
+   confirms, **Then** each recipient receives a test PDF containing the same new code, and the
+   command displays the code and the result for each recipient.
 2. **Given** a user who starts a recipient rehearsal for one recipient, **When** they confirm,
    **Then** only that person is contacted. **Given** a user who does not confirm, **Then** nobody is
    contacted.
@@ -338,7 +338,8 @@ command, and verify that the deadline has not moved.
   is left, nothing is sent to recipients, and the error is logged and shown by the status command.
 - **SECRET_2 changed without encrypting the message again**: the switch is not affected, and the
   message still opens with the previous value. A recipient rehearsal is refused.
-- **Recipient rehearsal started in the cluster**: it is refused, because SECRET_2 is not there.
+- **Recipient rehearsal started in the cluster**: it is refused before asking for SECRET_2,
+  which must never be entered there.
 - **Temporary failure while validating a new configuration**: the last valid configuration stays in
   use and validation is retried; this is not reported as an invalid configuration.
 - **No valid configuration yet**: the error is logged and shown by the status command, but cannot be
@@ -367,17 +368,19 @@ command, and verify that the deadline has not moved.
   computer, before it is added to the configuration, and MUST NOT store the plaintext message.
   Encrypting MUST be refused if SECRET_2 appears in the settings, including titles and notes, or if
   the settings conflict with it (FR-041).
-- **FR-052**: SECRET_2 MUST stay on the user's computer, in a file separate from the configuration
-  and readable only by its owner. The switch MUST work without it, and MUST refuse a configuration
-  in the cluster that contains it as a setting or file.
+- **FR-052**: Commands that need SECRET_2 MUST ask for it without displaying what is typed or
+  pasted. They MUST run only on the user's computer, and MUST be refused in the cluster before
+  asking for it. Encrypting MUST ask for it twice and refuse two different values. The tool MUST
+  NOT accept it in any other way, and MUST NOT store or display it. The switch MUST work without
+  it, and a configuration that contains it as a setting MUST be refused as invalid.
 - **FR-037**: Encrypting MUST be refused, listing the characters concerned, if the final message
   contains any that recipients would not see correctly.
 - **FR-050**: A configuration without recipients MUST be accepted while the switch is disarmed or
   delivered. Arming without a recipient MUST be refused. While the switch is armed or delivering, a
   change that removes all recipients MUST be rejected as an invalid change (FR-038, FR-039).
 - **FR-005**: The system MUST NOT accept SECRET_1, SECRET_2 or SECRET_3 as command-line arguments.
-- **FR-006**: SECRET_1, SECRET_3, the stored state and the encrypted message MUST be
-  readable only by the tool and by the people who administer its environment.
+- **FR-006**: SECRET_1, SECRET_3, the stored state and the encrypted message MUST be readable only
+  by the tool and by the people who administer its environment.
 
 **Proof of life**
 
@@ -562,8 +565,8 @@ command, and verify that the deadline has not moved.
 - **SC-005**: A user with an existing service account can configure, rehearse and arm the switch in
   under 15 minutes.
 - **SC-006**: A search of all stored files, logs, outputs and sent emails finds no plaintext
-  message; SECRET_1 and SECRET_3 are found only in the protected configuration, and SECRET_2 only in
-  its own file on the user's computer.
+  message; SECRET_1 and SECRET_3 are found only in the protected configuration, and SECRET_2
+  nowhere.
 - **SC-007**: All 18 languages cover 100% of the tool's text at release, and the decryption
   instructions in each have been reviewed by a fluent speaker.
 
@@ -578,13 +581,12 @@ command, and verify that the deadline has not moved.
   checks every 30 seconds, the pod runs permanently (changed on 2026-12-23).
 - **Host**: the user has access to a cluster with persistent storage and outgoing access to the mail
   servers. If the cluster or its storage is permanently lost, nothing is sent.
-- **Storage of SECRET_2**: the user decided on 2026-12-23 to keep SECRET_2 on their own computer and
-  out of the cluster. Reading the cluster's Secrets or backups is therefore not enough to read the
-  final message, unless SECRET_2 can be guessed. Keeping SECRET_2 safe is the user's responsibility.
-  If they lose it, recipients can still open the current message, but a new one needs a new
-  SECRET_2.
+- **Storage of SECRET_2**: the user decided on 2026-12-23 to keep SECRET_2 in their own password
+  vault and out of the tool and the cluster. Reading the cluster's Secrets or backups is therefore
+  not enough to read the final message, unless SECRET_2 can be guessed. If the user loses it,
+  recipients can still open the current message, but a new one needs a new SECRET_2.
 - **Checks on SECRET_2**: the cluster cannot detect that a title or note contains SECRET_2. This is
-  checked on the user's computer when encrypting and rehearsing, so one of them must be run after
+  checked on the user's computer when encrypting, so the message must be encrypted again after
   changing a title or note.
 - **Service account**: it is dedicated to simple-dms and supports standard mailbox reading and
   sending. Each installation manages one switch.

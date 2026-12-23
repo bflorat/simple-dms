@@ -7,16 +7,31 @@
 | File | Location in the pod | Provided by |
 |------|---------------------|-------------|
 | `config.toml`, `final.pdf`, `final.check` | `/etc/simple-dms/` | K8S_1, read-only, mode `0440` |
-| `passphrase` (SECRET_2) | Never in the pod | Kept on the user's computer, mode `0600` |
-| Last valid copy of the first three files | `/etc/simple-dms-active/` | K8S_2, read-only, mode `0440`, updated by the tool |
+| Last valid copy of the same files | `/etc/simple-dms-active/` | K8S_2, read-only, mode `0440`, updated by the tool |
 | `state.json`, `events.jsonl`, `lock`, `active.json` | `/var/lib/simple-dms/` | PersistentVolumeClaim, mode `0600`; contains no secret |
 
-On the user's computer, `init`, `seal` and `rehearse` use `config.toml`, `final.pdf`, `final.check`
-and `passphrase` in the directory given by `SIMPLE_DMS_CONFIG_DIR`. Only the first three are
-deployed. The `passphrase` file contains SECRET_2 on a single line.
+On the user's computer, `init`, `seal` and `rehearse` use these same three files in the directory
+given by `SIMPLE_DMS_CONFIG_DIR`.
 
-`SIMPLE_DMS_CONFIG_DIR`, `SIMPLE_DMS_ACTIVE_DIR` and `SIMPLE_DMS_STATE_DIR` change these locations.
-The namespace, image, storage class and storage size are set in the user's Kustomize overlay.
+## SECRET_2
+
+SECRET_2 is in none of these files. Keep it in a password manager or vault. `seal` and recipient
+rehearsals ask for it and show nothing while it is typed or pasted. `seal` asks twice, because a
+typing error would produce a message that nobody can open. For example, with Podman:
+
+```bash
+podman run --rm -it --userns=keep-id -v "$PWD:/etc/simple-dms" IMAGE \
+  seal /etc/simple-dms/message.txt
+```
+
+SECRET_2 is never accepted as an argument, setting, file or environment variable, so it cannot be
+left in the shell history, the list of processes or the cluster. These commands need a terminal and
+are refused without one.
+
+## Locations
+
+`SIMPLE_DMS_CONFIG_DIR`, `SIMPLE_DMS_ACTIVE_DIR` and `SIMPLE_DMS_STATE_DIR` change the directories
+above. The namespace, image, storage class and storage size are set in the user's Kustomize overlay.
 
 ## Example
 
@@ -85,9 +100,9 @@ The `[timing]` values shown are the defaults, and each can be omitted.
   language, or in user-supplied text such as names, addresses and titles.
 - SECRET_2 has 16 to 127 printable ASCII characters. After changing it, run `seal` again.
 - SECRET_1 and SECRET_2 are different, and neither contains the other, ignoring case and spaces.
-- Every rule about SECRET_2 is checked by `seal` and `rehearse` on the user's computer, because the
-  pod does not know SECRET_2. After changing a title or note, run one of them before deploying.
-- In the pod, a `passphrase` file is an error, and so is a `passphrase` setting anywhere.
+- Every rule about SECRET_2 is checked by `seal` and recipient rehearsals, because the pod does not
+  know SECRET_2. After changing a title or note, run `seal` again before deploying.
+- A `passphrase` setting is a configuration error.
 - `final.subject` is optional. It is a single line of 1 to 150 characters, does not contain
   SECRET_1, SECRET_2 or SECRET_3, and is not translated. If omitted, a translated default is used.
 - `proof_of_life.subject` and `status_request.subject` are not empty. The second does not contain

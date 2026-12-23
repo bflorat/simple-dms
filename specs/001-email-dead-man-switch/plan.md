@@ -10,13 +10,13 @@
 ## Summary
 
 A Python command-line tool, packaged as a container image and run by a Kubernetes Deployment with
-one pod. Its `run` command performs a check every 30 seconds by default: it reads proofs of life and
-status requests over IMAP, updates a small state file, and sends any due reply, alert, warning or
-final email over SMTP. The final message is turned into a PDF protected by SECRET_2 on the user's
-own computer, so recipients can open it without special software and the plaintext never enters the
-cluster. SECRET_2 also stays on that computer, where recipient rehearsals are run. A configuration
-change takes effect as soon as it is validated; an invalid one leaves the previous configuration in
-use.
+one pod. Its `run` command performs a check every 30 seconds by default: it reads proofs of life
+and status requests over IMAP, updates a small state file, and sends any due reply, alert, warning
+or final email over SMTP. The final message is turned into a PDF protected by SECRET_2 on the
+user's own computer, so recipients can open it without special software and the plaintext never
+enters the cluster. SECRET_2 stays in the user's vault and is entered only when a command run on
+that computer asks for it: `seal` and recipient rehearsals. A configuration change takes effect as
+soon as it is validated; an invalid one leaves the previous configuration in use.
 
 ## Technical Context
 
@@ -24,11 +24,10 @@ use.
 
 **Primary Dependencies**: `fpdf2` (PDF) and `cryptography` (AES-256, used by fpdf2). Everything
 else uses the standard library: `imaplib`, `smtplib`, `email`, `html`, `ssl`, `hashlib`, `hmac`,
-`tomllib`, `json`, `gettext`, `argparse`, `fcntl`, `urllib`.
+`tomllib`, `json`, `gettext`, `argparse`, `getpass`, `fcntl`, `urllib`.
 
 **Storage**: K8S_1 for the TOML configuration and encrypted PDF with its verification file; K8S_2
-for the last valid copy of them; a local file for SECRET_2, never deployed; PersistentVolumeClaim
-for the JSON state and JSON Lines event log
+for the last valid copy of them; PersistentVolumeClaim for the JSON state and JSON Lines event log
 
 **Testing**: `pytest`; development-only `aiosmtpd` and `trustme` (local TLS mail server), `pypdf`
 (opening generated PDFs), `Babel` (translation catalogs), `pytest-cov` (line and branch coverage)
@@ -163,8 +162,8 @@ All text goes through `gettext` from the start, so step 5 adds only catalogs.
 | Final email classified as spam by the recipient's provider | The recipient rehearsal reveals this in advance. Recipients can then trust the service address. |
 | Weak SECRET_2 attacked offline | Minimum length of 16 characters, enforced when sealing. |
 | K8S_1 or K8S_2 exposed in the cluster | The reader gets SECRET_1, SECRET_3 and the encrypted PDF, but not SECRET_2. Restrict access to the namespace, encrypt both at rest, and K8S_1 in Git. |
-| SECRET_2 deployed by mistake | The example overlay does not include it, `.gitignore` excludes it, and the pod reports it as a configuration error. |
-| SECRET_2 lost by the user | Recipients can still open the current message. A new message needs a new SECRET_2, shared again. The README recommends keeping a copy. |
+| SECRET_2 deployed by mistake | It is accepted only at a prompt, on the user's computer. A `passphrase` setting is a configuration error. |
+| SECRET_2 lost by the user | Recipients can still open the current message. A new message needs a new SECRET_2, shared again. The README recommends a vault that is backed up. |
 | Characters that the PDF cannot display correctly | Sealing is refused and the characters are listed. Scripts needing complex layout are not supported. |
 | Pod stopped or failing | The tool cannot report that it is not running. The readiness probe marks the pod as not ready when checks stop, `status` shows the last check, and the README recommends a cluster alert on either condition. |
 | Malicious email sent to the service account | Received content is only compared, never executed, copied or logged. The size is checked before downloading, emails are handled one at a time, and an unreadable one is rejected without stopping the checks. See [R4](./research.md#r4-recognizing-a-proof-of-life). |

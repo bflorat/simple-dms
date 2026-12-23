@@ -33,16 +33,17 @@ every state write, and every text in all 18 languages.
 Use only your own addresses.
 
 1. Build the image and make it available to the cluster.
-2. From the image, on your computer, run `simple-dms init`. Write SECRET_2 in the
-   `passphrase` file. Edit the configuration with your test
-   addresses and these timings: `countdown = "30m"`, `alerts = ["20m", "10m"]`, `minimum_notice =
-   "5m"`, `retry_interval = "1m"`, `mailbox_warning_interval = "10m"`. Keep the default 30-second
-   check interval.
+2. From the image, on your computer, run `simple-dms init`. Store a test value of SECRET_2 in your
+   vault. Edit the configuration with your test addresses and these timings: `countdown = "30m"`,
+   `alerts = ["20m", "10m"]`, `minimum_notice = "5m"`, `retry_interval = "1m"`,
+   `mailbox_warning_interval = "10m"`. Keep the default 30-second check interval.
 3. Still on your computer, run `simple-dms seal message.txt` with a short test message containing
-   accents. **Expected**: `final.pdf` and `final.check` are created, and a message in Arabic is
-   refused. With a value of SECRET_2 shorter than 16 characters, the command is refused.
+   accents, and paste SECRET_2 twice when asked (see
+   [configuration.md](./contracts/configuration.md#secret_2)). **Expected**: `final.pdf` and
+   `final.check` are created, and a message in Arabic is refused. With two different values, or a
+   value shorter than 16 characters, the command is refused.
 4. Copy `deploy/overlays/example` to `deploy/overlays/test`, add `config.toml`, `final.pdf` and
-   `final.check` to it, but not `passphrase`, and set the namespace and image. Then deploy:
+   `final.check` to it, and set the namespace and image. Then deploy:
 
    ```bash
    kubectl apply --server-side -k deploy/overlays/test
@@ -65,9 +66,9 @@ Use only your own addresses.
 | Spontaneous proof of life | Before any alert, send a new email titled `simple-dms OK` with SECRET_1 | A confirmation arrives, and the deadline moves to 30 minutes after reception |
 | Proof of life | After the first alert, reply with SECRET_1 | The deadline moves to 30 minutes after reception |
 | Status request | Send an email titled `simple-dms status` with SECRET_1, then without it, then with it after `disarm` | The first reply shows the countdown and the deadline does not move, the second email gets no reply, and the third reply shows `disarmed` |
-| Recipient rehearsal | Run `simple-dms rehearse --recipients` on your computer and confirm | The recipient gets `test.pdf`, its code matches the one displayed, and the deadline is unchanged |
+| Recipient rehearsal | Run `simple-dms rehearse --recipients` on your computer, enter SECRET_2 and confirm | The recipient gets `test.pdf`, its code matches the one displayed, and the deadline is unchanged |
 | Unconfirmed recipient rehearsal | Run the same command and refuse | Nothing is sent to the recipient |
-| Recipient rehearsal in the pod | Run it with `kubectl exec` | It is refused, because SECRET_2 is not there |
+| Recipient rehearsal in the pod | Run it with `kubectl exec` | It is refused without asking for SECRET_2 |
 | Wrong title | Send SECRET_1 with the title `simple-dms`, then `OK` | The deadline does not move |
 | Missing SECRET_1 | Reply without SECRET_1 | The deadline does not move |
 | Unreadable mailbox | Block the pod's access to the IMAP server, for example with a NetworkPolicy, and wait past the deadline | One warning per 10 minutes, and no final email |
@@ -78,15 +79,14 @@ Use only your own addresses.
 | Valid change | Change a recipient's language and apply the overlay | The pod restarts, the countdown restarts and a confirmation email shows the new deadline |
 | Shorter duration | Reduce `countdown`, then apply | A confirmation arrives, and the new deadline is the time of the change plus the new duration |
 | Invalid change | Set `countdown = "0d"`, then apply | An error email arrives, and the previous configuration stays in use |
-| SECRET_2 deployed by mistake | Add `passphrase` to the overlay, then apply | An error email arrives, and the previous configuration stays in use. Remove it afterwards and choose a new SECRET_2 |
+| SECRET_2 deployed by mistake | Add `passphrase` with a fake value to `config.toml`, then apply | An error email arrives, and the previous configuration stays in use. Remove it afterwards |
 | Disarm | Run `simple-dms disarm` and wait past the deadline | No email is sent |
 
 ## Leak check
 
-Search K8S_1, K8S_2, the persistent volume, the pod logs and the sent emails for SECRET_1, SECRET_2,
-SECRET_3 and a distinctive phrase from the message. **Expected**: SECRET_1 and SECRET_3 appear
-only in the `config.toml` of K8S_1 and K8S_2. SECRET_2 and the phrase appear nowhere. Do this before
-the scenario that deploys SECRET_2 by mistake, or remove the resulting K8S_1 first.
+Search K8S_1, K8S_2, the persistent volume, the pod logs and the sent emails for SECRET_1,
+SECRET_2, SECRET_3 and a distinctive phrase from the message. **Expected**: SECRET_1 and SECRET_3
+appear only in the `config.toml` of K8S_1 and K8S_2. SECRET_2 and the phrase appear nowhere.
 
 ## Before release
 

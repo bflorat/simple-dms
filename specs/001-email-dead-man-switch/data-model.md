@@ -69,9 +69,9 @@ Kubernetes API. The persistent volume holds no secret. SECRET_2 is in none of th
 
 When the user's files differ from `active_digest`:
 
-1. Validate them offline, including the checksum of `final.pdf` and the absence of SECRET_2's file
-   and setting, then test reading and sending. If the status is `armed` or `delivering`, or the
-   state exists but cannot be read, a configuration without recipients is invalid.
+1. Validate them offline, including the checksum of `final.pdf` and the absence of a `passphrase`
+   setting, then test reading and sending. If the status is `armed` or `delivering`, or the state
+   exists but cannot be read, a configuration without recipients is invalid.
 2. If valid, set `active_digest`, use them immediately, save them in K8S_2 and send the
    confirmation.
 3. If invalid, or if the mail server rejects the login, keep the previous files from K8S_2, log
