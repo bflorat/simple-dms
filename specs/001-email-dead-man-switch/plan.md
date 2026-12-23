@@ -162,6 +162,7 @@ All text goes through `gettext` from the start, so step 5 adds only catalogs.
 | Final email classified as spam by the recipient's provider | The recipient rehearsal reveals this in advance. Recipients can then trust the service address. |
 | Weak SECRET_2 attacked offline | Minimum length of 16 characters and complexity rules (FR-056), enforced when sealing. A known quotation can still meet them, so the README recommends several words chosen at random. |
 | K8S_1 or K8S_2 exposed in the cluster | The reader gets SECRET_1, SECRET_3 and the encrypted PDF, but not SECRET_2. Restrict access to the namespace, encrypt both at rest, and K8S_1 in Git. |
+| Old versions of K8S_1 left in the cluster | Each change leaves the previous Secret, with its SECRET_1, SECRET_3 and encrypted message. The README gives the cleanup step to follow after each confirmed change. |
 | SECRET_2 deployed by mistake | It is accepted only at a prompt, on the user's computer. A `passphrase` setting is a configuration error. |
 | SECRET_2 lost by the user | Recipients can still open the current message. A new message needs a new SECRET_2, shared again. The README recommends a vault that is backed up. |
 | Characters that the PDF cannot display correctly | Sealing is refused and the characters are listed. Scripts needing complex layout are not supported. |

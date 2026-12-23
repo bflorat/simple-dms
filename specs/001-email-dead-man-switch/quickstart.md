@@ -77,6 +77,7 @@ Use only your own addresses.
 | Decryption | Open `message.pdf` on a computer and a phone | SECRET_2 reveals the exact message |
 | Interruption | Arm again, then restart the cluster node | The state is kept and `last_check_at` advances again |
 | Valid change | Change a recipient's language and apply the overlay | The pod restarts, the countdown restarts and a confirmation email shows the new deadline |
+| Cleanup | List the Secrets, then delete the previous `simple-dms-<hash>` but not the one in use or `simple-dms-active` | The pod keeps running and `status` shows no error |
 | Shorter duration | Reduce `countdown`, then apply | A confirmation arrives, and the new deadline is the time of the change plus the new duration |
 | Invalid change | Set `countdown = "0d"`, then apply | An error email arrives, and the previous configuration stays in use |
 | SECRET_2 deployed by mistake | Add `passphrase` with a fake value to `config.toml`, then apply | An error email arrives, and the previous configuration stays in use. Remove it afterwards |

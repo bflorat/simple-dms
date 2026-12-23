@@ -88,6 +88,12 @@ to 256 KiB. A Secret is itself limited to 1 MiB, so `seal` refuses a PDF larger 
 source files are ignored by Git; users who deploy from Git must encrypt K8S_1, for example with SOPS
 or Sealed Secrets.
 
+**Old Secrets**: Because the name changes with the content, each change creates a new Secret, for
+example `simple-dms-b4h8tc`, and Kubernetes keeps the previous one with its SECRET_1, SECRET_3 and
+encrypted message. Once the change is confirmed by email, the user deletes the previous Secret.
+They must keep the one used by the Deployment and `simple-dms-active` (K8S_2). This is not
+automated, because the pod would need permission to list and delete Secrets.
+
 `seal` runs on the user's computer, so neither the plaintext nor SECRET_2 reaches the cluster.
 Kubernetes Secrets are not necessarily encrypted in the cluster's database; the README must
 recommend enabling encryption at rest and restricting access to the namespace.
