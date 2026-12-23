@@ -1,15 +1,20 @@
 # Contract: Configuration and Files
 
+> **SECRET_1**: proof-of-life secret. **SECRET_2**: PDF passphrase. **SECRET_3**: service account
+> password. **K8S_1**: Kubernetes Secret supplied by the user. **K8S_2**: last valid copy of K8S_1,
+> saved by the tool. Details in [spec.md](../spec.md#names-of-the-secrets).
+
 | File | Location in the pod | Provided by |
 |------|---------------------|-------------|
-| `config.toml`, `final.pdf`, `final.check` | `/etc/simple-dms/` | Secret `simple-dms`, read-only, mode `0440` |
-| `state.json`, `events.jsonl`, `lock` | `/var/lib/simple-dms/` | PersistentVolumeClaim, mode `0600` |
+| `config.toml`, `final.pdf`, `final.check` | `/etc/simple-dms/` | K8S_1, read-only, mode `0440` |
+| Last valid copy of the same files | `/etc/simple-dms-active/` | K8S_2, read-only, mode `0440`, updated by the tool |
+| `state.json`, `events.jsonl`, `lock`, `active.json` | `/var/lib/simple-dms/` | PersistentVolumeClaim, mode `0600`; contains no secret |
 
-On the user's computer, `init` and `seal` read and write these same files in the
-directory given by `SIMPLE_DMS_CONFIG_DIR`.
+On the user's computer, `init` and `seal` read and write these same files in the directory given by
+`SIMPLE_DMS_CONFIG_DIR`.
 
-`SIMPLE_DMS_CONFIG_DIR` and `SIMPLE_DMS_STATE_DIR` change these locations. The namespace, image,
-storage class and storage size are set in the user's Kustomize overlay.
+`SIMPLE_DMS_CONFIG_DIR`, `SIMPLE_DMS_ACTIVE_DIR` and `SIMPLE_DMS_STATE_DIR` change these locations.
+The namespace, image, storage class and storage size are set in the user's Kustomize overlay.
 
 ## Example
 
@@ -17,7 +22,7 @@ storage class and storage size are set in the user's Kustomize overlay.
 [service_account]
 address = "switch@example.org"
 username = "switch@example.org"
-password = "app-password"
+password = "app-password"        # SECRET_3
 imap_host = "imap.example.org"
 imap_port = 993
 smtp_host = "smtp.example.org"
@@ -30,7 +35,7 @@ name = "Alex"
 address = "alex@example.org"
 language = "fr"
 timezone = "Europe/Paris"        # used to display times; default "UTC"
-secret = "a phrase only Alex knows"
+secret = "blue horse"            # SECRET_1: may be simple, but never SECRET_2
 
 [[recipients]]
 address = "sam@example.org"
@@ -43,13 +48,22 @@ minimum_notice = "24h"
 check_interval = "30s"
 retry_interval = "5m"            # wait after a failed read or send
 mailbox_warning_interval = "24h"
+mailbox_search_period = "2d"     # extended automatically after a longer interruption
 
 [final]
-passphrase = "the passphrase given to recipients"
+subject = "A message from Alex"   # title of the final email; optional, not encrypted
+passphrase = "the passphrase given to recipients"   # SECRET_2
 extra_fonts = []                 # needed for Chinese, Japanese or Korean messages
 
-[dry_run]
-subject = "simple-dms dry run"   # default
+[proof_of_life]
+subject = "simple-dms OK"         # default; each word must appear in the title, in any order
+
+[rehearsal]
+subject = "simple-dms rehearsal"   # default
+
+[status_request]
+subject = "simple-dms status"      # default
+minimum_reply_interval = "5m"      # default
 ```
 
 The `[timing]` values shown are the defaults, and each can be omitted.
@@ -60,10 +74,18 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 - `alerts` contains at least one unique value, each shorter than `countdown`.
 - `minimum_notice`, `check_interval` and `retry_interval` are shorter than `countdown`.
 - `timezone` is a valid IANA time zone name.
-- `secret` has at least 12 characters, not counting spaces.
-- `passphrase` has 16 to 127 printable ASCII characters and differs from `secret`. After changing it,
-  run `seal` again.
-- `dry_run.subject` is not empty.
+- SECRET_1 (`secret`) has at least 6 characters, not counting spaces, including at least 4 letters.
+  It can be simple, for example "blue horse". Digits alone are refused because they could match a
+  date or a rehearsal code, which would block the email that contains it.
+- SECRET_1, SECRET_2 and SECRET_3 are refused if they appear in any text that the tool sends, in any
+  language, or in user-supplied text such as names, addresses and titles.
+- SECRET_2 (`passphrase`) has 16 to 127 printable ASCII characters. After changing it, run `seal`
+  again.
+- SECRET_1 and SECRET_2 are different, and neither contains the other, ignoring case and spaces.
+- `final.subject` is optional. It is a single line of 1 to 150 characters, does not contain
+  SECRET_1, SECRET_2 or SECRET_3, and is not translated. If omitted, a translated default is used.
+- `proof_of_life.subject`, `rehearsal.subject` and `status_request.subject` are not empty and are
+  different. The last two do not contain all the words of the first.
 - There is at least one recipient, and recipient addresses are unique.
 - The service account's address differs from the monitored person's and all recipients' addresses.
 - Languages: `en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `cs`, `ro`, `sv`, `da`, `el`, `uk`,
@@ -72,9 +94,14 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 
 ## When changes apply
 
-Changes in `[timing]` apply when the switch is armed again. Other changes apply at the next check,
-once Kubernetes has updated the Secret in the pod, which can take a minute or two.
-If the file becomes invalid while armed, nothing is sent and the error appears in `status`.
+All changes, including those in `[timing]`, apply immediately, without arming again. Applying the
+Kustomize overlay after any change restarts the pod, which then validates all three files:
+
+- **Valid**: they become the active configuration, and the monitored person receives a confirmation.
+- **Invalid**: the previous configuration stays active, the error is logged and shown by `status`,
+  and the monitored person receives an error email.
+
+See [data-model.md](../data-model.md#active-configuration-k8s_2).
 
 Before a valid configuration exists, command output uses the system language if supported, and
 English otherwise.

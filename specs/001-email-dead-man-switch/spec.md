@@ -9,40 +9,54 @@
 **Input**: User description: "CLI dead man's switch that sends a final encrypted email after a
 configurable time without proof of life, preceded by several alert emails. There are three email
 roles: (1) the service account, used by simple-dms to send all emails and receive proofs of life;
-(2) the monitored person, who receives alerts and warnings and sends proofs of life; (3) one or
-more recipients, who are contacted only by the final email. A proof of life is an email from the
-monitored person to the service account whose body contains a preconfigured secret. The secret
-never appears in any email sent by the tool. Bounces and automatic replies are ignored. If the
-service account mailbox cannot be read, the tool warns the monitored person by email, logs the
-error and keeps retrying; the final email is held until a mailbox check succeeds. Checks are run
-periodically by a systemd timer, with no permanent process, and catch up after downtime. The final
-message is encrypted at setup with a passphrase shared with recipients in advance; neither the
-passphrase nor the plaintext is stored by the tool. The final email never contains the passphrase
-and includes decryption instructions using free, widely available tools. All CLI output and email
-text is internationalized, with English as fallback, in 20 languages: English, French, Spanish,
-German, Italian, Portuguese, Dutch, Polish, Czech, Romanian, Swedish, Danish, Greek, Ukrainian,
-Turkish, Arabic, Hindi, Simplified Chinese, Japanese, Korean. The language is configurable for the
-monitored person and for each recipient; the user's own message is not translated."
+(2) the monitored person, who receives alerts and warnings and sends proofs of life; (3) one or more
+recipients, who are contacted only by the final email. A proof of life is an email from the
+monitored person to the service account whose body contains a preconfigured secret. The secret never
+appears in any email sent by the tool. Bounces and automatic replies are ignored. If the service
+account mailbox cannot be read, the tool warns the monitored person by email, logs the error and
+keeps retrying; the final email is held until a mailbox check succeeds. Checks are run periodically
+by a systemd timer, with no permanent process, and catch up after downtime. The final message is
+encrypted at setup with a passphrase shared with recipients in advance; neither the passphrase nor
+the plaintext is stored by the tool. The final email never contains the passphrase and includes
+decryption instructions using free, widely available tools. All CLI output and email text is
+internationalized, with English as fallback, in 20 languages: English, French, Spanish, German,
+Italian, Portuguese, Dutch, Polish, Czech, Romanian, Swedish, Danish, Greek, Ukrainian, Turkish,
+Arabic, Hindi, Simplified Chinese, Japanese, Korean. The language is configurable for the monitored
+person and for each recipient; the user's own message is not translated."
+
+## Names of the Secrets
+
+This table lists every secret. The labels below are used in the rest of this document and in all
+other design documents.
+
+| Label | What it is | Who knows it | Used for |
+|-------|------------|--------------|----------|
+| **SECRET_1** | Proof-of-life secret | Monitored person only | Proving they are alive, and requesting the status or a recipient rehearsal, by email |
+| **SECRET_2** | PDF passphrase | Monitored person and recipients | Opening the final and rehearsal PDFs. Never sent by email |
+| **SECRET_3** | Service account password | Monitored person only | Reading and sending email from the service account |
+| **K8S_1** | Kubernetes Secret `simple-dms` | – | Holds the configuration supplied by the user (SECRET_1, SECRET_2, SECRET_3) and the encrypted final message |
+| **K8S_2** | Kubernetes Secret `simple-dms-active` | – | Holds the last valid copy of K8S_1, saved by the tool |
+
+People who can read K8S_1 or K8S_2 in the cluster can also read SECRET_1, SECRET_2 and SECRET_3.
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Deliver the final message (Priority: P1)
 
-The monitored person configures the switch and its passphrase, enters a final message, and arms it.
-If they give no proof of life before the deadline, each recipient receives the encrypted message
-with instructions for reading it.
+The monitored person configures the switch and SECRET_2 (the PDF passphrase), enters a final
+message, and arms it. If they give no proof of life before the deadline, each recipient receives the
+encrypted message with instructions for reading it.
 
 **Why this priority**: This is the purpose of the product. Nothing else has value without it.
 
-**Independent Test**: Arm a switch with test addresses, advance a controlled clock past the
-deadline with no proof of life, then decrypt the received message using only the email's
-instructions and the passphrase.
+**Independent Test**: Arm a switch with test addresses, advance a controlled clock past the deadline
+with no proof of life, then decrypt the received message using only the email's instructions and
+SECRET_2.
 
 **Acceptance Scenarios**:
 
-1. **Given** a valid configuration including the passphrase, **When** the user enters a final message
-   and arms the switch, **Then** the countdown starts and the message is stored only in encrypted
-   form.
+1. **Given** a valid configuration including SECRET_2, **When** the user enters a final message and
+   arms the switch, **Then** the countdown starts and the message is stored only in encrypted form.
 2. **Given** an armed switch whose deadline has passed and whose required notice has been given,
    **When** a check reads the mailbox and finds no valid proof of life, **Then** every recipient
    receives the encrypted message and decryption instructions.
@@ -51,19 +65,26 @@ instructions and the passphrase.
 4. **Given** a missing or invalid setting, **When** the user tries to arm the switch, **Then**
    arming is refused with an error naming the setting.
 5. **Given** a final email already sent to all recipients, **When** further checks run, **Then** no
-   more emails are sent.
-6. **Given** custom values for every timing setting, **When** the switch is armed, **Then** checks,
-   alerts, warnings and the deadline all follow those values.
+   more emails are sent, except replies to status requests.
+6. **Given** an armed switch, **When** the user changes any setting, including durations, to another
+   valid value, **Then** it takes effect immediately, without arming again: checks, alerts, warnings
+   and the deadline all follow the new values.
+7. **Given** a configured title for the final email, **When** it is sent, **Then** every recipient
+   sees exactly that title. **Given** none, **Then** each sees the default title in their language.
+8. **Given** an armed switch, **When** a duration is shortened so that the new deadline has already
+   passed, **Then** the monitored person receives a new alert, and the final email waits for the
+   full minimum notice.
 
 ---
 
 ### User Story 2 - Prove being alive by email (Priority: P1)
 
-The monitored person sends an email containing their secret to the service account, from any
-device. The countdown restarts.
+The monitored person sends an email containing SECRET_1 (their proof-of-life secret) to the service
+account, from any device and at any time while the switch is armed. They do not need to wait for an
+alert or reply to one. The countdown restarts.
 
-**Why this priority**: Without a reliable way to reset the countdown, the switch would disclose
-the message of a living person.
+**Why this priority**: Without a reliable way to reset the countdown, the switch would disclose the
+message of a living person.
 
 **Independent Test**: Place valid and invalid emails in a test mailbox, run a check for each, and
 verify that only the valid ones move the deadline.
@@ -71,25 +92,33 @@ verify that only the valid ones move the deadline.
 **Acceptance Scenarios**:
 
 1. **Given** an armed switch, **When** a check finds an email from the monitored person whose body
-   contains the secret, **Then** the deadline is recalculated from the time the mailbox received
-   it, and pending alerts are cancelled.
-2. **Given** an email from the monitored person without the secret, **When** a check runs, **Then**
+   contains SECRET_1, **Then** the deadline is recalculated from the time the mailbox received it,
+   and pending alerts are cancelled.
+2. **Given** an email from the monitored person without SECRET_1, **When** a check runs, **Then**
    the deadline is unchanged and the rejection is logged without the email's content.
-3. **Given** an email with the secret from another address, **When** a check runs, **Then** the
+3. **Given** an email with SECRET_1 from another address, **When** a check runs, **Then** the
    deadline is unchanged.
 4. **Given** a bounce or automatic reply, **When** a check runs, **Then** it is ignored, even if it
-   contains the secret.
+   contains SECRET_1.
 5. **Given** a proof of life that has already been counted, **When** later checks see it again,
    **Then** it does not move the deadline.
 6. **Given** a passed deadline and a valid proof of life in the mailbox, **When** the check runs
    before the final email is sent, **Then** the final email is not sent and the countdown restarts.
+7. **Given** an armed switch and no alert sent yet in the current countdown, **When** the monitored
+   person sends a new email with a title such as "simple-dms OK" and SECRET_1, **Then** the full
+   countdown restarts from its reception, exactly as for a reply to an alert.
+8. **Given** a proof of life that has just been accepted, **When** the countdown restarts, **Then**
+   the monitored person receives one confirmation email with the reception time, the new deadline
+   and the date of the first alert, without SECRET_1.
+9. **Given** a confirmation email that cannot be sent, **When** the check ends, **Then** the
+   countdown has still restarted, and the confirmation is retried after the retry interval.
 
 ---
 
 ### User Story 3 - Be alerted before the deadline (Priority: P2)
 
-The monitored person receives several alerts as the deadline approaches, so that forgetting to
-give a proof of life does not trigger the final email.
+The monitored person receives several alerts as the deadline approaches, so that forgetting to give
+a proof of life does not trigger the final email.
 
 **Why this priority**: Alerts prevent the most likely false trigger: a living person who forgot.
 
@@ -98,13 +127,13 @@ alert is sent once, to the monitored person only.
 
 **Acceptance Scenarios**:
 
-1. **Given** alerts configured daily over the last 5 days, **When** each time is
-   reached without proof of life, **Then** one alert is sent stating the deadline, its time zone
-   and how to give a proof of life, without revealing the secret.
+1. **Given** alerts configured daily over the last 5 days, **When** each time is reached without
+   proof of life, **Then** one alert is sent stating the deadline, its time zone and how to give a
+   proof of life, without revealing SECRET_1.
 2. **Given** a first alert already sent, **When** a valid proof of life is received, **Then** the
    remaining alerts are cancelled and the schedule restarts from the new deadline.
-3. **Given** downtime covering several alert times, **When** checks resume, **Then** a single
-   alert is sent, not one for each missed time.
+3. **Given** downtime covering several alert times, **When** checks resume, **Then** a single alert
+   is sent, not one for each missed time.
 4. **Given** downtime that lasted beyond the deadline with no alert sent, **When** checks resume,
    **Then** an alert is sent first and the final email waits for the minimum notice period.
 
@@ -112,13 +141,13 @@ alert is sent once, to the monitored person only.
 
 ### User Story 4 - Handle an unreadable mailbox safely (Priority: P2)
 
-If the service account mailbox cannot be read, the monitored person is warned and the final email
-is held, because a proof of life may be waiting there.
+If the service account mailbox cannot be read, the monitored person is warned and the final email is
+held, because a proof of life may be waiting there.
 
 **Why this priority**: It prevents an irreversible disclosure caused by a technical failure.
 
-**Independent Test**: Make the test mailbox unreadable past the deadline, verify the warning and
-the absence of a final email, then restore access and verify normal behavior.
+**Independent Test**: Make the test mailbox unreadable past the deadline, verify the warning and the
+absence of a final email, then restore access and verify normal behavior.
 
 **Acceptance Scenarios**:
 
@@ -153,6 +182,12 @@ contacted.
    alerts and final email, no recipient is contacted and the countdown is unchanged.
 3. **Given** an armed switch, **When** the user disarms it, **Then** no alert or final email is sent
    until it is armed again.
+4. **Given** an armed switch, **When** the user changes the configuration to another valid one,
+   **Then** it is applied immediately and the monitored person receives a confirmation email that
+   includes the new deadline.
+5. **Given** an armed switch, **When** the new configuration is invalid or SECRET_2 does not match
+   the final message, **Then** the previous one stays in use, the error is logged and the monitored
+   person is told by email.
 
 ---
 
@@ -160,8 +195,8 @@ contacted.
 
 The monitored person and each recipient read the tool's text in their configured language.
 
-**Why this priority**: Recipients who cannot understand the instructions may not be able to read
-the message, but the switch can first be delivered in English.
+**Why this priority**: Recipients who cannot understand the instructions may not be able to read the
+message, but the switch can first be delivered in English.
 
 **Independent Test**: Generate every output and email in each supported language and check for
 missing text.
@@ -181,33 +216,62 @@ missing text.
 
 ### User Story 7 - Check that recipients can open the message (Priority: P2)
 
-The monitored person sends the service account an email with a special subject and their
-proof-of-life secret in the body. Each recipient then receives a test email with a small encrypted
-PDF that opens with the same passphrase as the final message. It contains an explanation and a
-random 6-digit code. The recipient gives the code back to the monitored person, which proves they
-have the passphrase and can open the file.
+The monitored person sends the service account an email with a special subject and SECRET_1 in the
+body. Each recipient then receives a test email with a small encrypted PDF that opens with SECRET_2,
+like the final message. It contains an explanation and a random 6-digit code. The recipient gives
+the code back to the monitored person, which proves they have SECRET_2 and can open the file.
 
-**Why this priority**: If a recipient has lost the passphrase, the final message is useless to them,
-and nobody can fix it once the switch has triggered.
+**Why this priority**: If a recipient has lost SECRET_2, the final message is useless to them, and
+nobody can fix it once the switch has triggered.
 
-**Independent Test**: Request a dry run by email with two test recipients, open each PDF with the
-passphrase and compare the codes with those in the report.
+**Independent Test**: Request a recipient rehearsal by email with two test recipients, open each PDF
+with SECRET_2 and compare the codes with those in the report.
 
 **Acceptance Scenarios**:
 
 1. **Given** an armed switch, **When** a check finds an email from the monitored person with the
-   dry-run subject and the secret in its body, **Then** each recipient receives a test PDF with their
-   own code, and the monitored person receives a report of which code was sent to whom.
-2. **Given** an email with the dry-run subject but without the secret, or from another address,
-   **When** a check runs, **Then** no dry run is sent and the rejection is logged.
-3. **Given** a stored passphrase that does not match the final message, **When** a dry run is
-   requested, **Then** recipients receive nothing and the monitored person is told why.
-4. **Given** a test email, **When** the recipient reads it, **Then** it clearly states that this is a
-   test, that nothing has happened to the monitored person, and how to give the code back.
-5. **Given** a request that has already been handled, **When** later checks see it again, **Then** no
-   further dry run is sent.
-6. **Given** a user at the command line, **When** they start a dry run for one recipient and confirm,
-   **Then** only that person is contacted and the code is displayed.
+   rehearsal subject and SECRET_1 in its body, **Then** each recipient receives a test PDF with
+   their own code, and the monitored person receives a report of which code was sent to whom.
+2. **Given** an email with the rehearsal subject but without SECRET_1, or from another address,
+   **When** a check runs, **Then** no recipient rehearsal is sent and the rejection is logged.
+3. **Given** a value of SECRET_2 that does not match the final message, **When** a recipient
+   rehearsal is requested, **Then** recipients receive nothing and the monitored person is told why.
+4. **Given** a test email, **When** the recipient reads it, **Then** it clearly states that this is
+   a test, that nothing has happened to the monitored person, and how to give the code back.
+5. **Given** a request that has already been handled, **When** later checks see it again, **Then**
+   no further recipient rehearsal is sent.
+6. **Given** a user at the command line, **When** they start a recipient rehearsal for one recipient
+   and confirm, **Then** only that person is contacted and the code is displayed.
+
+---
+
+### User Story 8 - Ask for the status by email (Priority: P2)
+
+The monitored person sends the service account an email with a special title and SECRET_1 in the
+body, and receives a reply showing the countdown. This does not reset it.
+
+**Why this priority**: It lets them check from any device that the switch works and how much time
+remains, without access to the command line.
+
+**Independent Test**: Send a status request to a test switch, compare the reply with the status
+command, and verify that the deadline has not moved.
+
+**Acceptance Scenarios**:
+
+1. **Given** an armed switch, **When** a check finds an email from the monitored person with the
+   status title and SECRET_1 in its body, **Then** they receive a reply with the time remaining, the
+   deadline, the last proof of life, the next alert and any current error.
+2. **Given** a valid status request before the deadline, **When** it is answered, **Then** the
+   countdown and the alerts are unchanged.
+3. **Given** a valid status request found after the deadline or during final delivery, **When** a
+   check runs, **Then** it counts as a proof of life, because it shows that the person is alive, and
+   the reply says so.
+4. **Given** a status request without SECRET_1 or from another address, **When** a check runs,
+   **Then** nobody receives a reply and the rejection is logged.
+5. **Given** a switch that is disarmed or has delivered the final message, **When** a status request
+   is received, **Then** the reply says so.
+6. **Given** several requests within the minimum reply interval, **When** checks run, **Then** a
+   single reply is sent once the interval has passed.
 
 ### Edge Cases
 
@@ -220,17 +284,25 @@ passphrase and compare the codes with those in the report.
 - **Two checks running at once**: only one acts, so no email is duplicated.
 - **Interruption during a send**: if it is unknown whether a final email was accepted, it is sent
   again. A duplicate is preferable to a lost message.
-- **Secret split or reformatted by the email client**: line wrapping and HTML formatting do not
-  prevent recognition of the secret.
-- **Secret present in the user's texts**: arming is refused if the secret appears in any
+- **SECRET_1 split or reformatted by the email client**: line wrapping and HTML formatting do not
+  prevent recognition of SECRET_1.
+- **SECRET_1 present in the user's texts**: arming is refused if SECRET_1 appears in any
   user-supplied text that would be sent unencrypted.
-- **Dry run failing for one recipient**: the others are still sent, and the failure is reported.
-  Nothing is retried automatically.
-- **Final message not matching the passphrase at delivery**: nothing is sent to recipients, the error is
+- **Recipient rehearsal failing for one recipient**: the others are still sent, and the failure is
+  reported. Nothing is retried automatically.
+- **Final message not matching SECRET_2 at delivery**: nothing is sent to recipients, the error is
   logged, and the monitored person is warned.
-- **Several dry-run requests waiting**: only one dry run is sent.
-- **Dry-run request while the switch is not armed, or during final delivery**: no dry run is sent. The
-  command line can still be used.
+- **Temporary failure while validating a new configuration**: the last valid configuration stays in
+  use and validation is retried; this is not reported as an invalid configuration.
+- **No valid configuration yet**: the error is logged and shown by the status command, but cannot be
+  emailed.
+- **Proof of life without `simple-dms` and `OK` in its title**: it is rejected and logged. The title
+  of every alert contains both, so replying to an alert keeps them.
+- **Rehearsal request received while sending is suspended after a failure**: it is kept and handled
+  when sending resumes.
+- **Several rehearsal requests waiting**: only one recipient rehearsal is sent.
+- **Rehearsal request while the switch is not armed, or during final delivery**: no recipient
+  rehearsal is sent. The command line can still be used.
 - **Emails received before arming**: they do not count as proof of life.
 
 ## Requirements *(mandatory)*
@@ -239,28 +311,43 @@ passphrase and compare the codes with those in the report.
 
 **Setup and control**
 
-- **FR-001**: Users MUST be able to configure the service account, one monitored person, one or
-  more recipients, the secret and every timing value: countdown duration, number and times of
-  alerts, minimum notice period, check interval, retry interval and mailbox warning interval.
+- **FR-001**: Users MUST be able to configure the service account, one monitored person, one or more
+  recipients, their languages, the display time zone, SECRET_1, SECRET_2, the title of the final
+  email, the proof-of-life, rehearsal and status titles, the minimum status reply interval, and
+  every timing value: countdown duration, number and times of alerts, minimum notice period, check
+  interval, retry interval, mailbox warning interval and mailbox search period.
 - **FR-002**: The system MUST validate the whole configuration, including access to the service
   account for reading and sending, before arming.
 - **FR-003**: Users MUST be able to arm, disarm, query and rehearse the switch from the command
   line.
-- **FR-004**: The system MUST encrypt the final message at setup with the configured passphrase, and
-  MUST NOT store the plaintext message. The passphrase MUST be stored only in the protected
-  configuration. Arming MUST be refused if it is not the one used to encrypt the final message.
+- **FR-004**: The system MUST encrypt the final message at setup with SECRET_2, and MUST NOT store
+  the plaintext message. SECRET_2 MUST be stored only in the protected configuration. Arming MUST be
+  refused if it is not the one used to encrypt the final message.
 - **FR-037**: Encrypting MUST be refused, listing the characters concerned, if the final message
   contains any that recipients would not see correctly.
-- **FR-005**: The system MUST NOT accept the passphrase, the secret or the account credentials as
-  command-line arguments.
-- **FR-006**: Stored credentials, secret, passphrase, state and encrypted message MUST be readable only by the
-  tool and by the people who administer its environment.
+- **FR-005**: The system MUST NOT accept SECRET_1, SECRET_2 or SECRET_3 as command-line arguments.
+- **FR-006**: SECRET_1, SECRET_2, SECRET_3, the stored state and the encrypted message MUST be
+  readable only by the tool and by the people who administer its environment.
 
 **Proof of life**
 
 - **FR-007**: The system MUST accept a proof of life only if its sender address is the monitored
-  person's, its body contains the secret, and the mailbox received it after arming.
+  person's, its title is one of those in FR-048, its body contains SECRET_1, and the mailbox
+  received it after arming.
+- **FR-048**: The title of an email MUST determine its purpose, ignoring case: a rehearsal request
+  or status request if it equals the configured title, otherwise a proof of life if it contains
+  every word of the configured proof-of-life title (`simple-dms` and `OK` by default), as whole
+  words and in any order. Any other title MUST be rejected.
+- **FR-041**: SECRET_1 MUST be different from SECRET_2. A configuration where they are the same, or
+  where one contains the other, MUST be refused, ignoring case and spaces. SECRET_1 MAY be short and
+  simple, but MUST contain letters, and MUST be recognized regardless of case.
 - **FR-008**: The system MUST ignore bounces and automatic replies.
+- **FR-042**: A proof of life MUST be accepted at any time while the switch is armed, whether or not
+  an alert has been sent, and whether it is a new email or a reply. An email with the status title
+  is the only exception (FR-045).
+- **FR-043**: Each accepted proof of life MUST be confirmed by email to the monitored person.
+  Several found in the same check MUST receive a single confirmation. A failed confirmation MUST NOT
+  affect the countdown.
 - **FR-009**: A valid proof of life MUST set the deadline to its mailbox reception time plus the
   countdown duration, and MUST be counted only once. It MUST NOT move the deadline earlier.
 - **FR-010**: The system MUST read the mailbox successfully in the same check before sending the
@@ -273,28 +360,34 @@ passphrase and compare the codes with those in the report.
 - **FR-012**: The system MUST NOT send the final email until at least one alert of the current
   countdown was accepted for delivery and the minimum notice period has elapsed since then.
 - **FR-013**: When the mailbox cannot be read, the system MUST log the error, retry after the
-  configured retry interval and warn the monitored person at most once per configured warning interval.
-- **FR-014**: Alerts, warnings and dry-run reports MUST be sent only to the monitored person.
+  configured retry interval and warn the monitored person at most once per configured warning
+  interval.
+- **FR-014**: Alerts, warnings, proof-of-life confirmations, status replies, configuration notices
+  and rehearsal reports MUST be sent only to the monitored person.
 
 **Final email**
 
 - **FR-015**: The system MUST send the final email to every recipient once the deadline has passed
   and FR-010 and FR-012 are met.
 - **FR-016**: The final email MUST contain the encrypted message and decryption instructions that
-  use free tools available on common desktop systems. It MUST state that the passphrase was shared
-  in advance, without including it.
-- **FR-017**: The system MUST track delivery separately for each recipient, retry failures after
-  the configured retry interval, and never record a failed send as successful.
+  use free tools available on common desktop systems. It MUST state that SECRET_2 was shared in
+  advance, without including it.
+- **FR-049**: The title of the final email MUST be configurable. It MUST be sent exactly as written,
+  in every recipient's email, without translation. If it is not set, a default title in each
+  recipient's language MUST be used. A title that contains SECRET_1, SECRET_2 or SECRET_3 MUST be
+  refused, because titles are not encrypted.
+- **FR-017**: The system MUST track delivery separately for each recipient, retry failures after the
+  configured retry interval, and never record a failed send as successful.
 - **FR-018**: Recipients MUST NOT see each other's addresses.
 - **FR-019**: Once the final email has been sent to all recipients, the system MUST send nothing
-  more until the user explicitly arms it again.
+  more until the user explicitly arms it again, except replies to status requests.
 
 **Operation**
 
-- **FR-020**: Checks MUST run automatically at the configured interval, and resume after a restart or
-  downtime without user action.
+- **FR-020**: Checks MUST run automatically at the configured interval, and resume after a restart
+  or downtime without user action.
 - **FR-021**: All emails MUST be sent from the service account.
-- **FR-022**: The secret and the passphrase MUST NOT appear in any email sent by the tool, log or
+- **FR-022**: SECRET_1, SECRET_2 and SECRET_3 MUST NOT appear in any email sent by the tool, log or
   command output.
 - **FR-023**: The system MUST log every proof of life, rejected email, check, alert, warning, final
   send and failure with a timestamp, and without secrets or message content.
@@ -309,25 +402,38 @@ passphrase and compare the codes with those in the report.
 - **FR-026**: Missing translations MUST fall back to English, and the user's final message MUST NOT
   be translated or altered.
 
-**Recipient dry run**
+**Recipient rehearsal**
 
-- **FR-030**: A dry run MUST start when a check finds an email that meets the proof-of-life
-  conditions and has the configured dry-run subject. That email also counts as a proof of life.
-- **FR-031**: Users MUST also be able to start a dry run from the command line, for all recipients or
-  one, after confirmation. A dry run MUST never be scheduled.
-- **FR-032**: The test PDF MUST use the same passphrase and encryption settings as the final message.
-  The system MUST first verify that the passphrase is the one used for the final message, and
-  otherwise send nothing to recipients and report the error.
+- **FR-030**: A recipient rehearsal MUST start when a check finds an email that meets the
+  proof-of-life conditions and has the configured rehearsal subject. That email also counts as a
+  proof of life.
+- **FR-031**: Users MUST also be able to start a recipient rehearsal from the command line, for all
+  recipients or one, after confirmation. A recipient rehearsal MUST never be scheduled.
+- **FR-032**: The test PDF MUST use SECRET_2 and the same encryption settings as the final message.
+  The system MUST first verify that SECRET_2 is the one used for the final message, and otherwise
+  send nothing to recipients and report the error.
 - **FR-033**: Each test PDF MUST contain an explanation and a new random 6-digit code, different for
   each recipient. The code MUST NOT appear in the email's text or in logs.
-- **FR-034**: The dry-run email MUST be in the recipient's language, state clearly that it is a test,
-  include the same decryption instructions as the final email, and direct replies to the monitored
-  person. It MUST NOT contain the final message.
-- **FR-035**: After a dry run requested by email, the monitored person MUST receive a report with each
-  recipient's code and any failure. After one started from the command line, the same information
-  MUST be displayed.
-- **FR-036**: Each request email MUST be handled at most once. Apart from the proof of life in FR-030,
-  a dry run MUST NOT change the countdown, alerts or final delivery.
+- **FR-034**: The rehearsal email MUST be in the recipient's language, state clearly that it is a
+  test, include the same decryption instructions as the final email, and direct replies to the
+  monitored person. It MUST NOT contain the final message.
+- **FR-035**: After a recipient rehearsal requested by email, the monitored person MUST receive a
+  report with each recipient's code and any failure. After one started from the command line, the
+  same information MUST be displayed.
+- **FR-036**: Each request email MUST be handled at most once. Apart from the proof of life in
+  FR-030, a recipient rehearsal MUST NOT change the countdown, alerts or final delivery.
+
+**Status request**
+
+- **FR-044**: An email that meets the proof-of-life conditions, including SECRET_1, and whose title
+  is the configured status title MUST receive a reply with the content listed in User Story 8.
+  Without SECRET_1, it MUST be rejected without a reply.
+- **FR-045**: A status request MUST NOT change the countdown or alerts, except after the deadline or
+  during final delivery, when it MUST count as a proof of life.
+- **FR-046**: The reply MUST be sent only to the monitored person's configured address, whatever
+  reply address the request contains, and MUST NOT name the recipients.
+- **FR-047**: Status requests MUST be answered in every state once the switch has been armed for the
+  first time, and at most once per configured minimum reply interval.
 
 **Timing settings**
 
@@ -336,8 +442,25 @@ passphrase and compare the codes with those in the report.
 - **FR-028**: Arming MUST be refused, with an error naming the setting, if a duration is not
   positive, no alert is configured, an alert falls outside the countdown, or the minimum notice,
   check interval or retry interval is not shorter than the countdown.
-- **FR-029**: Timing changes made while the switch is armed MUST take effect only when it is armed
-  again, and the status command MUST report that changes are pending.
+- **FR-029**: Every valid configuration change, including durations, MUST take effect immediately,
+  without arming again. A timing change MUST recalculate the deadline from the last proof of life,
+  or from arming if there is none, and MUST restart the alerts, so that the final email always
+  follows a new alert and the full minimum notice.
+
+**Configuration changes**
+
+- **FR-038**: When the configuration or final message changes, the system MUST validate the whole of
+  it, including the match between SECRET_2 and the final message, before using it. Until then, and
+  if it is invalid, the last valid configuration MUST stay in use, even after a restart.
+- **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After an
+  invalid one, they MUST receive an error email and the error MUST be logged. Each change MUST be
+  notified once, without revealing any secret.
+
+**Mailbox reading**
+
+- **FR-040**: The system MUST examine only new emails from the configured search period, and MUST
+  download an email's body only if its sender and title match. After an interruption longer than
+  that period, the search MUST go back to the last successful reading.
 
 ### Key Entities
 
@@ -350,7 +473,7 @@ passphrase and compare the codes with those in the report.
 - **Proof of life**: a valid email from the monitored person, with its mailbox reception time.
 - **Alert**: a scheduled reminder, relative to the deadline, with its sending status.
 - **Final message**: the encrypted content and its creation date.
-- **Dry run**: a one-time test for one recipient, with a random code. It is not kept.
+- **Recipient rehearsal**: a one-time test for one recipient, with a random code. It is not kept.
 
 ## Success Criteria *(mandatory)*
 
@@ -362,12 +485,12 @@ passphrase and compare the codes with those in the report.
   final email within two check intervals after the deadline.
 - **SC-003**: 100% of simulated outages and restarts resume without user action and without
   repeating an alert or a confirmed final send.
-- **SC-004**: At least 9 out of 10 non-technical testers with the passphrase can read the final
-  message within 15 minutes, using only the email's instructions.
+- **SC-004**: At least 9 out of 10 non-technical testers with SECRET_2 can read the final message
+  within 15 minutes, using only the email's instructions.
 - **SC-005**: A user with an existing service account can configure, rehearse and arm the switch in
   under 15 minutes.
-- **SC-006**: A search of all stored files, logs, outputs and sent emails finds no plaintext message;
-  the secret and the passphrase are found only in the protected configuration.
+- **SC-006**: A search of all stored files, logs, outputs and sent emails finds no plaintext
+  message; SECRET_1, SECRET_2 and SECRET_3 are found only in the protected configuration.
 - **SC-007**: All 18 languages cover 100% of the tool's text at release, and the decryption
   instructions in each have been reviewed by a fluent speaker.
 
@@ -375,29 +498,32 @@ passphrase and compare the codes with those in the report.
 
 - **Timing defaults**: the countdown lasts 14 days, alerts are sent 5, 4, 3, 2 and 1 days before the
   deadline, the minimum notice is 24 hours, checks run every 30 seconds, failed operations are
-  retried after 5 minutes and mailbox warnings are at least 24 hours apart. These are only defaults; each one is a setting (FR-001, FR-027).
+  retried after 5 minutes, mailbox warnings are at least 24 hours apart and mailbox searches cover 2
+  days. These are only defaults; each one is a setting (FR-001, FR-027).
 - **User-imposed constraints**: the product is a command-line tool that runs in a Kubernetes pod.
   This replaces the systemd timer of the original description (changed on 2026-12-22). To allow
   checks every 30 seconds, the pod runs permanently (changed on 2026-12-23).
 - **Host**: the user has access to a cluster with persistent storage and outgoing access to the mail
   servers. If the cluster or its storage is permanently lost, nothing is sent.
-- **Stored passphrase**: the user chose on 2026-12-23 to let the tool keep the passphrase, which
+- **Storage of SECRET_2**: the user chose on 2026-12-23 to let the tool keep SECRET_2, which
   replaces the original description. Anyone who can read the protected configuration, including
   cluster administrators, can therefore read the final message.
 - **Service account**: it is dedicated to simple-dms and supports standard mailbox reading and
   sending. Each installation manages one switch.
 - **Shared failure**: warnings use the same service account, so they may also fail when the account
   is unavailable. The error then appears only in logs and status.
-- **Passphrase**: one passphrase is shared by all recipients. Giving it to them is the user's
-  responsibility.
-- **Contact with recipients**: they receive only the final email and the dry runs requested by the
-  monitored person or user. The dry run was added on 2026-12-23 and extends the original description.
-- **Dry-run code**: the recipient gives it to the monitored person, who compares it. The tool
-  does not process the answer.
+- **Sharing of SECRET_2**: the same value is shared by all recipients. Giving it to them is the
+  user's responsibility.
+- **Contact with recipients**: they receive only the final email and the recipient rehearsals
+  requested by the monitored person or user. The recipient rehearsal was added on 2026-12-23 and
+  extends the original description.
+- **Rehearsal code**: the recipient gives it to the monitored person, who compares it. The tool does
+  not process the answer.
 - **Supported scripts**: Arabic and Hindi were removed from the original list of 20 languages on
   2026-12-23, to keep dependencies to a minimum. The final message cannot use scripts that need
   complex or right-to-left layout.
 - **Final message**: it is text only; attachments are out of scope for this version.
-- **Confirmation**: no email confirms a proof of life; the user can check it with the status command.
-- **Secret strength**: the secret travels by email and protects against accidental or forged resets,
+- **Confirmation**: the absence of a confirmation email is the sign that a proof of life was not
+  accepted. Rejected emails receive no answer, so that a stranger learns nothing from the tool.
+- **Strength of SECRET_1**: it travels by email and protects against accidental or forged resets,
   not against someone who can read the monitored person's or service account's mailbox.

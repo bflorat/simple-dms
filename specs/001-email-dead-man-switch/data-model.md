@@ -1,5 +1,9 @@
 # Data Model: Email Dead Man's Switch
 
+> **SECRET_1**: proof-of-life secret. **SECRET_2**: PDF passphrase. **SECRET_3**: service account
+> password. **K8S_1**: Kubernetes Secret supplied by the user. **K8S_2**: last valid copy of K8S_1,
+> saved by the tool. Details in [spec.md](./spec.md#names-of-the-secrets).
+
 All times are stored in UTC as ISO 8601. Configuration fields are defined in
 [contracts/configuration.md](./contracts/configuration.md).
 
@@ -11,14 +15,19 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
 | `status` | enum | `disarmed`, `armed`, `delivering`, `delivered` |
 | `status_reason` | text or null | Why the status last changed |
 | `armed_at` | time or null | When the switch was armed |
-| `timing` | object or null | Timing values copied when arming |
+| `timing` | object or null | Timing values used to calculate the current `deadline`, compared with the active configuration to detect a change |
 | `last_proof_at` | time or null | Reception time of the latest valid proof of life |
 | `deadline` | time or null | Later of `armed_at` and `last_proof_at`, plus the countdown |
 | `alerts_sent` | list of durations | Alert offsets already handled in this countdown |
 | `first_alert_at` | time or null | When this countdown's first alert was accepted for delivery |
 | `last_mailbox_warning_at` | time or null | When the last mailbox warning was accepted |
-| `last_message_error_at` | time or null | When the monitored person was last warned that the final message does not match the passphrase |
-| `last_dry_run_request_at` | time or null | Reception time of the latest dry-run request handled |
+| `last_message_error_at` | time or null | When the monitored person was last warned that the final message does not match SECRET_2 |
+| `mailbox_positions` | object | For each folder: its `UIDVALIDITY` and the last UID examined |
+| `handled_requests` | list | Identifier and reception time of each handled rehearsal or status request, kept for the search period |
+| `pending_rehearsal_at` | time or null | Reception time of a request accepted but not yet carried out |
+| `pending_status_at` | time or null | Reception time of a status request not answered yet |
+| `last_status_reply_at` | time or null | When the last status reply was attempted, successfully or not |
+| `pending_confirmation_at` | time or null | Reception time of an accepted proof of life whose confirmation has not been sent yet |
 | `retry_mailbox_at` | time or null | After a failure, when the mailbox may be read again |
 | `retry_sending_at` | time or null | After a failure, when sending may be tried again |
 | `last_check_at` | time or null | Last check, successful or not |
@@ -34,35 +43,75 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
 - A missing file, unknown version or inconsistent field is an error. The tool sends nothing. Only
   `arm` can create the state, after confirmation if the file is missing.
 - `armed`, `delivering` and `delivered` require `armed_at`, `timing` and `deadline`.
-- `deadline` can only move later during an armed period.
+- `deadline` can only move later during an armed period, except when a timing value changes.
 
 ## Sealed message (`final.pdf`)
 
-The encrypted PDF, created on the user's computer and supplied through the Secret. Replacing it while
+The encrypted PDF, created on the user's computer and supplied through K8S_1. Replacing it while
 armed is allowed and takes effect on the next final send. It comes with `final.check`, which ties it
-to the configured passphrase (see [R9](./research.md#r9-checking-the-passphrase-without-a-pdf-reader)).
+to SECRET_2 (see [R9](./research.md#r9-checking-secret_2-without-a-pdf-reader)).
+
+## Active configuration (K8S_2)
+
+The last valid `config.toml`, `final.pdf` and `final.check`. The tool saves them in K8S_2, separate
+from K8S_1, which the user supplies. Both are mounted read-only; the tool updates K8S_2 through the
+Kubernetes API. The persistent volume holds no secret.
+
+`active.json`, on the persistent volume, contains only digests:
+
+| Field | Type | Meaning |
+|-------|------|---------|
+| `active_digest` | text or null | Digest of the files in use, whether read from K8S_1 or K8S_2 |
+| `rejected_digest` | text or null | Digest of the last rejected files |
+| `notified_digest` | text or null | Digest of the last change notified by email |
+
+When the user's files differ from `active_digest`:
+
+1. Validate them offline, including `final.check`, then test reading and sending.
+2. If valid, set `active_digest`, use them immediately, save them in K8S_2 and send the
+   confirmation.
+3. If invalid, or if the mail server rejects the login, keep the previous files from K8S_2, log
+   `config_error` and send the error using that configuration.
+4. After a temporary network failure, keep the previous files and try again after the retry
+   interval.
+
+If saving to K8S_2 fails, checks continue with the valid files from K8S_1, the error is logged and
+shown by `status`, and saving is retried after the retry interval. Files read from K8S_1 or K8S_2
+are used only if they match `active_digest`; if neither matches, it is an error and nothing is sent.
+
+Every setting applies as soon as the new files become active. If a timing value changed while the
+switch is `armed`, the tool, in a single state write, updates `timing`, recalculates `deadline`, and
+clears `alerts_sent` and `first_alert_at`. A new alert and the full minimum notice are therefore
+always required before the final email, even if the new deadline has already passed. A timing change
+does not stop a delivery that has started.
+
+If recipients change while the status is `delivering`, a new recipient receives a `pending`
+delivery, a removed one is no longer contacted, and those already `sent` are unchanged.
 
 ## Event (`events.jsonl`)
 
-`run` and `check` write every event to stdout, so that the cluster can collect it. The file on the
-persistent volume omits `check_started`, `check_finished` and repetitions of the same error, which
-would otherwise fill the volume at one check every 30 seconds.
+`run` and `check` write information events to stdout and error events to stderr; the cluster
+collects both. The file on the persistent volume omits `check_started`, `check_finished` and
+repetitions of the same error, which would otherwise fill the volume at one check every 30 seconds.
+
 One JSON object per line: `time`, `level`, `event`, and optional `email_role`, `recipient`,
 `attempt`, `error` and `deadline`.
 
 Events: `armed`, `disarmed`, `check_started`, `check_finished`, `proof_accepted`,
-`email_rejected`, `alert_sent`, `mailbox_failed`, `warning_sent`, `final_started`, `final_sent`,
-`final_cancelled`, `dry_run_sent`, `send_failed`, `state_error`, `clock_error`.
+`confirmation_sent`, `email_rejected`, `alert_sent`, `mailbox_failed`, `warning_sent`,
+`final_started`, `final_sent`, `final_cancelled`, `rehearsal_sent`, `rehearsal_refused`,
+`status_sent`, `config_applied`, `config_error`, `message_error`, `send_failed`, `state_error`,
+`clock_error`.
 
-The secret, credentials, passphrase, dry-run codes and email contents are never recorded. Errors
-returned by a mail server are redacted before being logged. An `email_rejected` event is written only for emails
-received since the last successful mailbox reading, so it is not repeated at every check.
+SECRET_1, SECRET_2, SECRET_3, rehearsal codes and email contents are never recorded. Errors returned
+by a mail server are redacted before being logged.
 
 ## State transitions
 
 ```text
 disarmed   -- arm ----------------------------------> armed
 armed      -- valid proof of life ------------------> armed (new countdown)
+armed      -- timing change ------------------------> armed (new deadline, alerts restarted)
 armed      -- final conditions met -----------------> delivering
 delivering -- all recipients sent ------------------> delivered
 delivering -- valid proof of life ------------------> disarmed (remaining sends cancelled)
@@ -74,19 +123,39 @@ A new countdown clears `alerts_sent` and `first_alert_at`.
 
 ## Decision for one check
 
-1. Take the lock, then load the configuration and state. On error, record it and stop.
+1. Take the lock. If the mounted files have changed, process them as described in "Active
+   configuration". Then load the active configuration and the state. On error, record it and stop.
 2. Stop if the clock is earlier than `last_check_at`.
-3. Stop if the status is `disarmed` or `delivered`.
-4. Unless waiting for `retry_mailbox_at`, read the mailbox and apply any valid proof of life. If armed and a new dry-run request is among
-   them, save it as handled, then send the dry run and its report. A failure here never blocks the
-   following steps.
+3. If the status is `disarmed` or `delivered`, read the new emails, unless waiting for
+   `retry_mailbox_at`. Only status requests are handled; proofs of life and rehearsal requests are
+   logged as rejected because the switch is not armed. Then do step 7, save the state and stop.
+4. Unless waiting for `retry_mailbox_at`, read the new emails (see
+   [R4](./research.md#r4-recognizing-a-proof-of-life)) and apply any valid proof of life, setting
+   `pending_confirmation_at` if the switch is still armed. If armed and one is a new rehearsal
+   request, add it to `handled_requests` and set `pending_rehearsal_at`. If one is a new status
+   request, add it to `handled_requests` and set `pending_status_at`; it is applied as a proof of
+   life only if the deadline has passed or the status is `delivering`. Save the state, including
+   `mailbox_positions`, in the same write.
 5. If reading failed, set `retry_mailbox_at` and send a warning if the warning interval has passed.
-6. If armed and one or more alerts are due, send one alert and mark them all as handled. If sending
-   fails, none is marked. Any failed send sets `retry_sending_at`, and no email is sent before that time.
-7. Start or continue the final delivery only if **all** of these are true:
+6. If `pending_confirmation_at` is set and sending is not suspended, send the confirmation, then
+   clear it. If sending fails, it stays set and `retry_sending_at` is set.
+7. If `pending_status_at` is set, sending is not suspended and the minimum reply interval has passed
+   since `last_status_reply_at`, send the status, then clear it. A failure leaves it set, so that it
+   is retried after the minimum reply interval. It never blocks the following steps and does not set
+   `retry_sending_at`.
+8. If armed, `pending_rehearsal_at` is set and sending is not suspended, clear it, save the state,
+   then send the rehearsal and its report. A failure here never blocks the following steps and does
+   not set `retry_sending_at`.
+9. If armed and one or more alerts are due, send one alert and mark them all as handled. If sending
+   fails, none is marked. Any failed alert, warning or final email sets `retry_sending_at`, and no
+   email is sent before that time.
+10. Start or continue the final delivery only if **all** of these are true:
    - the mailbox was read successfully in this check;
-   - `final.check` matches the PDF and the configured passphrase;
+   - `final.check` matches the PDF and SECRET_2;
    - the current time is at or after `deadline`;
    - the current time is at or after `first_alert_at` plus the minimum notice;
    - no valid proof of life moved the deadline.
-8. Save the state and log the result.
+11. Save the state and log the result.
+
+Arming sets `mailbox_positions` to the latest email in each folder. Arming, disarming and starting
+the final delivery clear `pending_rehearsal_at` and `pending_confirmation_at`.
