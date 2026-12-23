@@ -83,7 +83,7 @@ Tests are the only opportunity to see it fail safely.
 - An interruption at any point MUST leave the switch in a valid state.
 - Every identified failure mode MUST have an automated test.
 - Invalid configuration MUST be rejected with an explicit error before the switch is armed.
-- A rehearsal mode MUST let the user check alerts and the final send without contacting the final
+- A dry-run mode MUST let the user check alerts and the final send without contacting the final
   recipients.
 
 **Rationale**: Sending too early discloses secrets irreversibly; never sending defeats the
@@ -120,4 +120,4 @@ tool's purpose. Both failures are unacceptable.
   recorded in the plan with its justification and the simpler alternative rejected. Principle III
   admits no deviation.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
+**Version**: 1.2.1 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
