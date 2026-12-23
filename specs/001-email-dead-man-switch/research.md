@@ -303,9 +303,13 @@ of the persistent volume and its backups. The same validation detects a damaged 
 while the user can still correct it.
 
 **Refused login**: If the mail server refuses the login of a new configuration, the tool warns the
-user once and stops everything. The user chose this simple rule on 2026-12-23, instead of retrying
-the new configuration automatically. The user has just deployed it, so they are available to correct
-it. Until they do, the final email cannot be sent.
+user once, stores the status `failed` and does nothing more. The user chose this simple rule on
+2026-12-23, instead of retrying the new configuration automatically. The user has just deployed it,
+so they are available to correct it. Until they do, the final email cannot be sent.
+
+**No usable files**: If neither K8S_1 nor K8S_2 provides usable files, the switch becomes `failed`
+in the same way, also at the user's request. An invalid change alone does not: the last valid copy
+stays in use.
 
 **Immediate effect**: All settings, including durations, apply as soon as they are validated.
 Every valid change also restarts the countdown from that moment, at the user's request. One rule

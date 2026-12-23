@@ -11,9 +11,9 @@ Program: `simple-dms`. Results go to stdout and errors to stderr, including erro
 |---------|----------|
 | `init` | Creates a commented configuration file, readable only by its owner. Never overwrites an existing file. Run on the user's computer. |
 | `seal FILE [--output PDF]` | Reads the final message from a UTF-8 file. Asks for SECRET_2 twice without displaying it, encrypts the message and writes the PDF (`final.pdf` by default) and its verification file (`final.check`). Refuses characters that the PDF cannot display correctly, and lists them. Refuses if the PDF is larger than 700 KiB, or if SECRET_2 breaks a rule of [configuration.md](./configuration.md#rules). Run on the user's computer. |
-| `arm` | Validates everything, tests reading and sending, makes it the active configuration, creates the state if needed and starts a countdown. If already armed, asks for confirmation, then restarts the countdown with the current settings. Also ends a clock error, and the stop that follows a refused login. |
+| `arm` | Validates everything, tests reading and sending, makes it the active configuration, creates the state if needed and starts a countdown. If already armed, asks for confirmation, then restarts the countdown with the current settings. Also ends a clock error, and leaves the `failed` state. |
 | `disarm` | Cancels all pending sends. The loop continues but does nothing. |
-| `status [--json]` | Shows everything in the status reply of [emails.md](./emails.md): state, time remaining, deadline, last proof of life, next alert, last successful mailbox reading and current errors. Also shows the timing in effect, earliest final send, delivery to each recipient, whether the latest configuration was rejected and, after refused logins, their number and the time of the next attempt. If everything is stopped, says so first, with the reason and what to do. Does not change the countdown. |
+| `status [--json]` | Shows everything in the status reply of [emails.md](./emails.md): state, time remaining, deadline, last proof of life, next alert, last successful mailbox reading and current errors. Also shows the timing in effect, earliest final send, delivery to each recipient, whether the latest configuration was rejected and, after refused logins, their number and the time of the next attempt. If the switch is `failed`, says so first, with the reason and what to do. Does not change the countdown. |
 | `run` | Repeats checks at the configured interval until stopped. This is the container's default command. On a termination signal, finishes the current send, then exits. |
 | `check` | Runs one check. Safe to run by hand. |
 | `dry-run [--send]` | For the monitored person. Displays every scheduled alert and each recipient's final email, with the dates of the current countdown or, if there is none or no state, as if the switch were armed now. With `--send`, also sends them all to the monitored person, marked as a test. Never contacts recipients or changes the countdown. |
@@ -106,5 +106,4 @@ final email beyond the deadline.
 Stable keys: `status`, `status_reason`, `armed_at`, `last_proof_at`, `deadline`,
 `remaining_seconds`, `next_alert_at`, `earliest_final_at`, `last_check_at`,
 `last_mailbox_success_at`, `timing`, `config_rejected`, `recipient_count`, `deliveries`,
-`last_errors`, `login_refusals`, `retry_login_at`,
-`stopped_at`. Keys are not translated.
+`last_errors`, `login_refusals`, `retry_login_at`. Keys are not translated.

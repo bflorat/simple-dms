@@ -16,7 +16,7 @@ Every email is sent from the service account as plain UTF-8 text, with a unique 
 | Delivery interrupted | Monitored person | Theirs | Which recipients had already been contacted, or may have been if a send was interrupted, and that the switch is now disarmed |
 | Recipient rehearsal | Each selected recipient | Theirs | That this is a test and the monitored person is fine, decryption instructions, the recipient's note if any, how to give the code back, and the encrypted test PDF |
 | Configuration applied | Monitored person | Theirs | Names of the changed settings without their values, the switch's status, the timing values and deadline now in effect, that the countdown has restarted if the switch is armed, and a notice if no recipient is configured |
-| Configuration error | Monitored person | Theirs | Names of the settings in error, and that the previous configuration stays in use. If all recipients were removed: that the previous ones will still receive the final email unless the switch is disarmed. If the login was refused: instead, that everything is stopped, that the final email will not be sent, and how to restart |
+| Configuration error | Monitored person | Theirs | Names of the settings in error, and that the previous configuration stays in use. If all recipients were removed: that the previous ones will still receive the final email unless the switch is disarmed. If the login was refused: instead, that the switch has failed and does nothing more, that the final email will not be sent, and how to restart |
 | Final | Each recipient | Theirs | Who the message is from, decryption instructions, the recipient's note if any, and the encrypted PDF |
 
 ## Rules
@@ -72,9 +72,9 @@ Sent by the monitored person to the service account:
 - **Subject**: exactly `status_request.subject`, ignoring surrounding spaces. Case-insensitive
 - **Body**: contains SECRET_1
 
-It is answered at the next check, in every state after the first arming. It does not restart the
-countdown, unless the deadline has passed and the final email has not yet been sent to everyone.
-Automatic emails are ignored.
+It is answered at the next check, in every state except `failed`, after the first arming. It does
+not restart the countdown, unless the deadline has passed and the final email has not yet been sent
+to everyone. Automatic emails are ignored.
 
 ## Size limit
 

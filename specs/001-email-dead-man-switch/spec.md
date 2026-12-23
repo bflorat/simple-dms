@@ -48,8 +48,10 @@ can be prepared and tested safely. The switch is always in one of these states:
 | **Armed** | The countdown is running. Alerts are sent as the deadline approaches, and each proof of life or valid configuration change restarts the countdown | When the user arms the switch |
 | **Delivering** | The deadline has passed and the final email is being sent to each recipient | Automatically, once the deadline has passed and the required notice has been given |
 | **Delivered** | The final email has been sent to every recipient and cannot be recalled | Automatically, after the last successful send |
+| **Failed** | The configuration cannot be used. The tool does nothing more: no login, alert, reply or final email | Automatically, when no usable configuration is left, or when the mail server refuses the login of a new one (FR-061) |
 
-From "disarmed" or "delivered", only arming the switch again starts a new countdown.
+From "disarmed" or "delivered", only arming the switch again starts a new countdown. The switch
+leaves "failed" only when the user deploys other files that are valid, or arms it again.
 
 A **check** is the work the tool repeats automatically, every 5 minutes by default: it reads new
 emails, handles proofs of life and status requests, then sends any alert, warning or final email
@@ -240,8 +242,10 @@ contacted.
    missing or damaged, **Then** the previous one stays in use, the error is logged and the monitored
    person is told by email.
 6. **Given** a new configuration whose login the mail server refuses, **When** it is deployed,
-   **Then** the user is warned and everything stops: no login, alert or final email, until they
-   deploy other files or arm the switch again.
+   **Then** the user is warned and the switch becomes failed: no login, alert or final email, until
+   they deploy other valid files or arm it again.
+7. **Given** an armed switch, **When** neither the user's files nor the last valid copy can be used,
+   **Then** the switch becomes failed, and the logs and the status command say so.
 
 ---
 
@@ -373,18 +377,18 @@ command, and verify that the deadline has not moved.
   rejected and logged, and never stops the checks or prevents other emails from being read.
 - **Recipient rehearsal failing for one recipient**: the others are still sent, and the failure is
   reported. Nothing is retried automatically.
-- **Encrypted message damaged in the cluster**: if no undamaged copy of the last valid configuration
-  is left, nothing is sent to recipients, and the error is logged and shown by the status command.
+- **Encrypted message damaged in the cluster**: if no undamaged copy of the last valid
+  configuration is left, the switch becomes failed (FR-061).
 - **SECRET_2 changed without encrypting the message again**: the switch is not affected, and the
   message still opens with the previous value. A recipient rehearsal is refused.
 - **Recipient rehearsal started in the cluster**: it is refused before asking for SECRET_2,
   which must never be entered there.
 - **Temporary failure while validating a new configuration**: the last valid configuration stays in
   use and validation is retried; this is not reported as an invalid configuration.
-- **New configuration refused at login**: everything stops, even if the refusal is temporary or the
-  previous configuration still works (FR-061). If the previous password no longer works either, the
-  warning cannot be emailed: it appears in the logs and the status command, and the pod is reported
-  as not ready.
+- **New configuration refused at login**: the switch becomes failed, even if the refusal is
+  temporary or the previous configuration still works (FR-061). If the previous password no longer
+  works either, the warning cannot be emailed: it appears in the logs and the status command, and
+  the pod is reported as not ready.
 - **No valid configuration yet**: the error is logged and shown by the status command, but cannot be
   emailed.
 - **Proof of life without `simple-dms` and `OK` in its title**: it is rejected and logged. The title
@@ -573,8 +577,8 @@ command, and verify that the deadline has not moved.
   proof of life.
 - **FR-046**: The reply MUST be sent only to the monitored person's configured address, whatever
   reply address the request contains, and MUST NOT name the recipients.
-- **FR-047**: Status requests MUST be answered in every state once the switch has been armed for the
-  first time, and at most once per configured minimum reply interval.
+- **FR-047**: Status requests MUST be answered in every state except failed, once the switch has
+  been armed for the first time, and at most once per configured minimum reply interval.
 
 **Timing settings**
 
@@ -597,12 +601,15 @@ command, and verify that the deadline has not moved.
   final message, the system MUST validate the whole of it, including that the encrypted message is
   undamaged, before using it. Until then, and if it is invalid, the last valid configuration MUST
   stay in use, even after a restart. The only exception is FR-061.
-- **FR-061**: If the mail server refuses the login of a new configuration, for reading or sending,
-  the system MUST try to warn the monitored person once by email, using the previous configuration,
-  then stop everything: no login, alert, reply or final email. The error MUST be logged and shown
-  by the status command. Only deploying other files whose login is accepted, or arming the switch,
-  MUST end the stop. If the switch was armed, the countdown MUST then restart in full. A mail
-  server that cannot be reached is not a refusal.
+- **FR-061**: The switch MUST become failed if neither the user's files nor the last valid copy can
+  be used, or if the mail server refuses the login of a new configuration, for reading or sending.
+  This state MUST be stored, so that it survives a restart, and nothing more MUST be done: no
+  login, alert, reply or final email. The error MUST be logged and shown by the status command.
+  After a refused login, the system MUST first try once to warn the monitored person by email,
+  using the previous configuration. Only deploying other files that are valid and whose login is
+  accepted, or arming the switch, MUST end this state. If the switch was armed, the countdown MUST
+  then restart in full. A mail server that cannot be reached is not a refusal, and an invalid
+  change does not make the switch failed while the last valid copy can be used.
 - **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After an
   invalid one, they MUST receive an error email and the error MUST be logged. Each change MUST be
   notified once, without revealing any secret.
