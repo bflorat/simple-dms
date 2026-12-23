@@ -14,8 +14,8 @@ person has given no proof of life for a configurable time, after several alerts.
 of email address:
 
 1. **Service account**: sends all emails and receives those of the monitored person.
-2. **Monitored person**: receives alerts and warnings, and sends proofs of life, status requests and
-   rehearsal requests.
+2. **Monitored person**: receives alerts and warnings, and sends proofs of life and status
+   requests.
 3. **Recipients**: receive only the final email and recipient rehearsals. There can be any number of
    them, including none while the configuration is being prepared. At least one is required to arm
    the switch.
@@ -27,13 +27,14 @@ other design documents.
 
 | Label | What it is | Who knows it | Used for |
 |-------|------------|--------------|----------|
-| **SECRET_1** | Proof-of-life secret | Monitored person only | Proving they are alive, and requesting the status or a recipient rehearsal, by email |
-| **SECRET_2** | PDF passphrase | Monitored person and recipients | Opening the final and rehearsal PDFs. Never sent by email |
+| **SECRET_1** | Proof-of-life secret | Monitored person only | Proving they are alive, and requesting the status, by email |
+| **SECRET_2** | PDF passphrase | Monitored person and recipients | Encrypting and opening the final and rehearsal PDFs. Stays on the user's computer: never stored in the cluster or sent by email |
 | **SECRET_3** | Service account password | Monitored person only | Reading and sending email from the service account |
-| **K8S_1** | Kubernetes Secret `simple-dms` | – | Holds the configuration supplied by the user: the settings, with SECRET_1, SECRET_2 and SECRET_3, and the encrypted final message |
+| **K8S_1** | Kubernetes Secret `simple-dms` | – | Holds the configuration supplied by the user: the settings, with SECRET_1 and SECRET_3, and the encrypted final message |
 | **K8S_2** | Kubernetes Secret `simple-dms-active` | – | Holds the last valid copy of K8S_1, saved by the tool |
 
-People who can read K8S_1 or K8S_2 in the cluster can also read SECRET_1, SECRET_2 and SECRET_3.
+People who can read K8S_1 or K8S_2 in the cluster can also read SECRET_1 and SECRET_3, but not the
+final message: they have only its encrypted form, and SECRET_2 is not there.
 
 ## States of the Switch
 
@@ -44,7 +45,7 @@ can be prepared and tested safely. The switch is always in one of these states:
 | State | Meaning | How it is reached |
 |-------|---------|-------------------|
 | **Disarmed** | No countdown is running. No alert or final email is sent | Initial state; when the user disarms the switch; or after a proof of life received during final delivery |
-| **Armed** | The countdown is running. Alerts are sent as the deadline approaches, and each proof of life restarts the countdown | When the user arms the switch |
+| **Armed** | The countdown is running. Alerts are sent as the deadline approaches, and each proof of life or valid configuration change restarts the countdown | When the user arms the switch |
 | **Delivering** | The deadline has passed and the final email is being sent to each recipient | Automatically, once the deadline has passed and the required notice has been given |
 | **Delivered** | The final email has been sent to every recipient and cannot be recalled | Automatically, after the last successful send |
 
@@ -54,10 +55,11 @@ From "disarmed" or "delivered", only arming the switch again starts a new countd
 
 ### User Story 1 - Deliver the final message (Priority: P1)
 
-The monitored person writes the settings, including SECRET_2 (the PDF passphrase), and encrypts the
-final message with SECRET_2 on their own computer. The settings and the encrypted message together
-form the **configuration**, stored in K8S_1. They then arm the switch. If they give no proof of life
-before the deadline, each recipient receives the encrypted message with instructions for reading it.
+The monitored person writes the settings and encrypts the final message with SECRET_2 (the PDF
+passphrase) on their own computer. SECRET_2 stays on that computer. The settings and the encrypted
+message together form the **configuration**, stored in K8S_1. They then arm the switch. If they give
+no proof of life before the deadline, each recipient receives the encrypted message with
+instructions for reading it.
 
 **Why this priority**: This is the purpose of the product. Nothing else has value without it.
 
@@ -68,8 +70,8 @@ SECRET_2.
 **Acceptance Scenarios**:
 
 1. **Given** a final message written by the user, **When** they encrypt it with SECRET_2 on their
-   own computer, **Then** they obtain an encrypted message to add to the configuration, and the
-   readable message is never sent to the cluster.
+   own computer, **Then** they obtain an encrypted message to add to the configuration, and neither
+   the readable message nor SECRET_2 is ever sent to the cluster.
 2. **Given** a valid configuration containing the settings and the encrypted final message, **When**
    the user arms the switch, **Then** the countdown starts.
 3. **Given** an armed switch whose deadline has passed and whose required notice has been given,
@@ -81,18 +83,17 @@ SECRET_2.
    arming is refused with an error naming the setting.
 6. **Given** a final email already sent to all recipients, **When** further checks run, **Then** no
    more emails are sent, except replies to status requests.
-7. **Given** an armed switch, **When** the user changes any setting, including durations, to another
-   valid value, **Then** it takes effect immediately, without arming again: checks, alerts, warnings
-   and the deadline all follow the new values.
+7. **Given** an armed switch whose final delivery has not started, even if its deadline has passed,
+   **When** the user changes any setting, including durations, to another valid value, **Then** the
+   change takes effect immediately, without arming again, and the countdown restarts from that
+   moment: the new deadline is the time of the change plus the countdown duration, and checks,
+   alerts and warnings follow the new values.
 8. **Given** a configured title for the final email, **When** it is sent, **Then** every recipient
    sees exactly that title. **Given** none, **Then** each sees the default title in their language.
-9. **Given** an armed switch, **When** a duration is shortened so that the new deadline has already
-   passed, **Then** the monitored person receives a new alert, and the final email waits for the
-   full minimum notice.
-10. **Given** a configuration without recipients that is otherwise valid, **When** the user prepares
-    the switch, **Then** the configuration is accepted, but arming is refused with an error saying
-    that a recipient is needed.
-11. **Given** a note configured for one recipient, **When** the final email or a recipient
+9. **Given** a configuration without recipients that is otherwise valid, **When** the user prepares
+   the switch, **Then** the configuration is accepted, but arming is refused with an error saying
+   that a recipient is needed.
+10. **Given** a note configured for one recipient, **When** the final email or a recipient
     rehearsal is sent, **Then** only that recipient sees the note, exactly as written, after the
     decryption instructions.
 
@@ -206,8 +207,8 @@ contacted.
 4. **Given** an armed switch, **When** the user changes the configuration to another valid one,
    **Then** it is applied immediately and the monitored person receives a confirmation email that
    includes the new deadline.
-5. **Given** an armed switch, **When** the new configuration is invalid or SECRET_2 does not match
-   the final message, **Then** the previous one stays in use, the error is logged and the monitored
+5. **Given** an armed switch, **When** the new configuration is invalid, or its encrypted message is
+   missing or damaged, **Then** the previous one stays in use, the error is logged and the monitored
    person is told by email.
 
 ---
@@ -237,32 +238,33 @@ missing text.
 
 ### User Story 7 - Check that recipients can open the message (Priority: P2)
 
-The monitored person sends the service account an email with a special subject and SECRET_1 in the
-body. Each recipient then receives a test email with a small encrypted PDF that opens with SECRET_2,
-like the final message. It contains an explanation and a random 6-digit code. The recipient gives
-the code back to the monitored person, which proves they have SECRET_2 and can open the file.
+The user starts a recipient rehearsal from the command line, on the computer that holds SECRET_2.
+Each recipient then receives a test email with a small encrypted PDF that opens with SECRET_2, like
+the final message. It contains an explanation and a random 6-digit code, the same for all recipients
+and also displayed to the user. Each recipient gives the code back to the monitored person, which
+shows that they have SECRET_2 and can open the file.
 
 **Why this priority**: If a recipient has lost SECRET_2, the final message is useless to them, and
 nobody can fix it once the switch has triggered.
 
-**Independent Test**: Request a recipient rehearsal by email with two test recipients, open each PDF
-with SECRET_2 and compare the codes with those in the report.
+**Independent Test**: Start a recipient rehearsal from the command line with two test recipients,
+open each PDF with SECRET_2 and check that both contain the code displayed.
 
 **Acceptance Scenarios**:
 
-1. **Given** an armed switch, **When** a check finds an email from the monitored person with the
-   rehearsal subject and SECRET_1 in its body, **Then** each recipient receives a test PDF with
-   their own code, and the monitored person receives a report of which code was sent to whom.
-2. **Given** an email with the rehearsal subject but without SECRET_1, or from another address,
-   **When** a check runs, **Then** no recipient rehearsal is sent and the rejection is logged.
-3. **Given** a value of SECRET_2 that does not match the final message, **When** a recipient
-   rehearsal is requested, **Then** recipients receive nothing and the monitored person is told why.
+1. **Given** a user's computer with the configuration and SECRET_2, and a switch that is armed or
+   not, **When** the user starts a recipient rehearsal from the command line and confirms, **Then**
+   each recipient receives a test PDF containing the same new code, and the command displays the
+   code and the result for each recipient.
+2. **Given** a user who starts a recipient rehearsal for one recipient, **When** they confirm,
+   **Then** only that person is contacted. **Given** a user who does not confirm, **Then** nobody is
+   contacted.
+3. **Given** a value of SECRET_2 that does not match the final message, **When** the user starts a
+   recipient rehearsal, **Then** recipients receive nothing and the command displays the reason.
 4. **Given** a test email, **When** the recipient reads it, **Then** it clearly states that this is
    a test, that nothing has happened to the monitored person, and how to give the code back.
-5. **Given** a request that has already been handled, **When** later checks see it again, **Then**
-   no further recipient rehearsal is sent.
-6. **Given** a user at the command line, **When** they start a recipient rehearsal for one recipient
-   and confirm, **Then** only that person is contacted and the code is displayed.
+5. **Given** an armed switch, **When** a recipient rehearsal is run, **Then** the countdown and
+   alerts are unchanged.
 
 ---
 
@@ -316,19 +318,17 @@ command, and verify that the deadline has not moved.
   user-supplied text that would be sent unencrypted.
 - **Recipient rehearsal failing for one recipient**: the others are still sent, and the failure is
   reported. Nothing is retried automatically.
-- **Final message not matching SECRET_2 at delivery**: nothing is sent to recipients, the error is
-  logged, and the monitored person is warned.
+- **Encrypted message damaged in the cluster**: if no undamaged copy of the last valid configuration
+  is left, nothing is sent to recipients, and the error is logged and shown by the status command.
+- **SECRET_2 changed without encrypting the message again**: the switch is not affected, and the
+  message still opens with the previous value. A recipient rehearsal is refused.
+- **Recipient rehearsal started in the cluster**: it is refused, because SECRET_2 is not there.
 - **Temporary failure while validating a new configuration**: the last valid configuration stays in
   use and validation is retried; this is not reported as an invalid configuration.
 - **No valid configuration yet**: the error is logged and shown by the status command, but cannot be
   emailed.
 - **Proof of life without `simple-dms` and `OK` in its title**: it is rejected and logged. The title
   of every alert contains both, so replying to an alert keeps them.
-- **Rehearsal request received while sending is suspended after a failure**: it is kept and handled
-  when sending resumes.
-- **Several rehearsal requests waiting**: only one recipient rehearsal is sent.
-- **Rehearsal request while the switch is not armed, or during final delivery**: no recipient
-  rehearsal is sent. The command line can still be used.
 - **Emails received before arming**: they do not count as proof of life.
 
 ## Requirements *(mandatory)*
@@ -339,25 +339,28 @@ command, and verify that the deadline has not moved.
 
 - **FR-001**: Users MUST be able to configure the service account, one monitored person, any number
   of recipients, including none while preparing, their languages and optional notes, the display
-  time zone, SECRET_1, SECRET_2, the title of the final email, the proof-of-life, rehearsal and
-  status titles, the minimum status reply interval, and every timing value: countdown duration,
-  number and times of alerts, minimum notice period, check interval, retry interval, mailbox warning
-  interval and mailbox search period.
+  time zone, SECRET_1, the title of the final email, the proof-of-life and status titles,
+  the minimum status reply interval, and every timing value: countdown duration, number and times
+  of alerts, minimum notice period, check interval, retry interval, mailbox warning interval and
+  mailbox search period.
 - **FR-002**: The system MUST validate the whole configuration, including access to the service
   account for reading and sending, before arming.
 - **FR-003**: Users MUST be able to arm, disarm, query and rehearse the switch from the command
   line.
 - **FR-004**: The system MUST let the user encrypt the final message with SECRET_2 on their own
   computer, before it is added to the configuration, and MUST NOT store the plaintext message.
-  SECRET_2 MUST be stored only in the protected configuration. Arming MUST be refused if it is not
-  the one used to encrypt the final message.
+  Encrypting MUST be refused if SECRET_2 appears in the settings, including titles and notes, or if
+  the settings conflict with it (FR-041).
+- **FR-052**: SECRET_2 MUST stay on the user's computer, in a file separate from the configuration
+  and readable only by its owner. The switch MUST work without it, and MUST refuse a configuration
+  in the cluster that contains it as a setting or file.
 - **FR-037**: Encrypting MUST be refused, listing the characters concerned, if the final message
   contains any that recipients would not see correctly.
 - **FR-050**: A configuration without recipients MUST be accepted while the switch is disarmed or
   delivered. Arming without a recipient MUST be refused. While the switch is armed or delivering, a
   change that removes all recipients MUST be rejected as an invalid change (FR-038, FR-039).
 - **FR-005**: The system MUST NOT accept SECRET_1, SECRET_2 or SECRET_3 as command-line arguments.
-- **FR-006**: SECRET_1, SECRET_2, SECRET_3, the stored state and the encrypted message MUST be
+- **FR-006**: SECRET_1, SECRET_3, the stored state and the encrypted message MUST be
   readable only by the tool and by the people who administer its environment.
 
 **Proof of life**
@@ -365,13 +368,13 @@ command, and verify that the deadline has not moved.
 - **FR-007**: The system MUST accept a proof of life only if its sender address is the monitored
   person's, its title is one of those in FR-048, its body contains SECRET_1, and the mailbox
   received it after arming.
-- **FR-048**: The title of an email MUST determine its purpose, ignoring case: a rehearsal request
-  or status request if it equals the configured title, otherwise a proof of life if it contains
-  every word of the configured proof-of-life title (`simple-dms` and `OK` by default), as whole
-  words and in any order. Any other title MUST be rejected.
-- **FR-041**: SECRET_1 MUST be different from SECRET_2. A configuration where they are the same, or
-  where one contains the other, MUST be refused, ignoring case and spaces. SECRET_1 MAY be short and
-  simple, but MUST contain letters, and MUST be recognized regardless of case.
+- **FR-048**: The title of an email MUST determine its purpose, ignoring case: a status request if
+  it equals the configured status title, otherwise a proof of life if it contains every word of the
+  configured proof-of-life title (`simple-dms` and `OK` by default), as whole words and in any
+  order. Any other title MUST be rejected.
+- **FR-041**: SECRET_1 MUST be different from SECRET_2. Encrypting and recipient rehearsals MUST be
+  refused if they are the same or if one contains the other, ignoring case and spaces. SECRET_1 MAY
+  be short and simple, but MUST contain letters, and MUST be recognized regardless of case.
 - **FR-008**: The system MUST ignore bounces and automatic replies.
 - **FR-042**: A proof of life MUST be accepted at any time while the switch is armed, whether or not
   an alert has been sent, and whether it is a new email or a reply. An email with the status title
@@ -393,8 +396,8 @@ command, and verify that the deadline has not moved.
 - **FR-013**: When the mailbox cannot be read, the system MUST log the error, retry after the
   configured retry interval and warn the monitored person at most once per configured warning
   interval.
-- **FR-014**: Alerts, warnings, proof-of-life confirmations, status replies, configuration notices
-  and rehearsal reports MUST be sent only to the monitored person.
+- **FR-014**: Alerts, warnings, proof-of-life confirmations, status replies, and configuration
+  notices MUST be sent only to the monitored person.
 
 **Final email**
 
@@ -440,24 +443,21 @@ command, and verify that the deadline has not moved.
 
 **Recipient rehearsal**
 
-- **FR-030**: A recipient rehearsal MUST start when a check finds an email that meets the
-  proof-of-life conditions and has the configured rehearsal subject. That email also counts as a
-  proof of life.
-- **FR-031**: Users MUST also be able to start a recipient rehearsal from the command line, for all
-  recipients or one, after confirmation. A recipient rehearsal MUST never be scheduled.
+- **FR-031**: Users MUST be able to start a recipient rehearsal for all recipients or one, after
+  confirmation. It MUST start only from the command line, never from an email or a schedule.
 - **FR-032**: The test PDF MUST use SECRET_2 and the same encryption settings as the final message.
   The system MUST first verify that SECRET_2 is the one used for the final message, and otherwise
   send nothing to recipients and report the error.
-- **FR-033**: Each test PDF MUST contain an explanation and a new random 6-digit code, different for
-  each recipient. The code MUST NOT appear in the email's text or in logs.
+- **FR-033**: Each test PDF MUST contain an explanation and a random 6-digit code. The code MUST be
+  new for each recipient rehearsal and the same for all its recipients. It MUST NOT appear in the
+  email's text or in logs.
 - **FR-034**: The rehearsal email MUST be in the recipient's language, state clearly that it is a
   test, include the same decryption instructions as the final email, and direct replies to the
   monitored person. It MUST NOT contain the final message.
-- **FR-035**: After a recipient rehearsal requested by email, the monitored person MUST receive a
-  report with each recipient's code and any failure. After one started from the command line, the
-  same information MUST be displayed.
-- **FR-036**: Each request email MUST be handled at most once. Apart from the proof of life in
-  FR-030, a recipient rehearsal MUST NOT change the countdown, alerts or final delivery.
+- **FR-035**: After a recipient rehearsal, the command MUST display the code and, for each
+  recipient, whether the email was sent. The code MUST NOT be stored or emailed outside the
+  encrypted test PDF.
+- **FR-036**: A recipient rehearsal MUST NOT change the countdown, alerts or final delivery.
 
 **Status request**
 
@@ -479,16 +479,18 @@ command, and verify that the deadline has not moved.
   positive, no alert is configured, an alert falls outside the countdown, or the minimum notice,
   check interval or retry interval is not shorter than the countdown.
 - **FR-029**: Every valid configuration change, including durations, MUST take effect immediately,
-  without arming again. A timing change MUST recalculate the deadline from the last proof of life,
-  or from arming if there is none, and MUST restart the alerts, so that the final email always
-  follows a new alert and the full minimum notice.
+  without arming again. If the switch is armed, any such change, whatever the setting, MUST restart
+  the countdown: the deadline becomes the time the change takes effect plus the countdown duration,
+  and the alerts start again. The final email therefore always follows a new alert and the full
+  minimum notice. An invalid change, or applying an identical configuration again, MUST NOT restart
+  it. A change made during final delivery MUST NOT stop the delivery.
 
 **Configuration changes**
 
 - **FR-038**: When any part of the configuration changes, whether the settings or the encrypted
-  final message, the system MUST validate the whole of it, including the match between SECRET_2 and
-  the final message, before using it. Until then, and if it is invalid, the last valid configuration
-  MUST stay in use, even after a restart.
+  final message, the system MUST validate the whole of it, including that the encrypted message is
+  undamaged, before using it. Until then, and if it is invalid, the last valid configuration MUST
+  stay in use, even after a restart.
 - **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After an
   invalid one, they MUST receive an error email and the error MUST be logged. Each change MUST be
   notified once, without revealing any secret.
@@ -509,11 +511,12 @@ command, and verify that the deadline has not moved.
   note and a delivery status.
 - **Proof of life**: a valid email from the monitored person, with its mailbox reception time.
 - **Alert**: a scheduled reminder, relative to the deadline, with its sending status.
-- **Configuration**: the settings, including SECRET_1, SECRET_2 and SECRET_3, and the encrypted
-  final message. The user supplies them together in K8S_1.
+- **Configuration**: the settings, including SECRET_1 and SECRET_3, and the encrypted final message,
+  but not SECRET_2. The user supplies them together in K8S_1.
 - **Final message**: the text for the recipients, encrypted by the user before it is added to the
   configuration, and its creation date.
-- **Recipient rehearsal**: a one-time test for one recipient, with a random code. It is not kept.
+- **Recipient rehearsal**: a one-time test for one or all recipients, with one random code. It is
+  not kept.
 
 ## Success Criteria *(mandatory)*
 
@@ -530,7 +533,8 @@ command, and verify that the deadline has not moved.
 - **SC-005**: A user with an existing service account can configure, rehearse and arm the switch in
   under 15 minutes.
 - **SC-006**: A search of all stored files, logs, outputs and sent emails finds no plaintext
-  message; SECRET_1, SECRET_2 and SECRET_3 are found only in the protected configuration.
+  message; SECRET_1 and SECRET_3 are found only in the protected configuration, and SECRET_2 only in
+  its own file on the user's computer.
 - **SC-007**: All 18 languages cover 100% of the tool's text at release, and the decryption
   instructions in each have been reviewed by a fluent speaker.
 
@@ -545,9 +549,14 @@ command, and verify that the deadline has not moved.
   checks every 30 seconds, the pod runs permanently (changed on 2026-12-23).
 - **Host**: the user has access to a cluster with persistent storage and outgoing access to the mail
   servers. If the cluster or its storage is permanently lost, nothing is sent.
-- **Storage of SECRET_2**: the user chose on 2026-12-23 to let the tool keep SECRET_2, which
-  replaces the original description. Anyone who can read the protected configuration, including
-  cluster administrators, can therefore read the final message.
+- **Storage of SECRET_2**: the user decided on 2026-12-23 to keep SECRET_2 on their own computer and
+  out of the cluster. Reading the cluster's Secrets or backups is therefore not enough to read the
+  final message, unless SECRET_2 can be guessed. Keeping SECRET_2 safe is the user's responsibility.
+  If they lose it, recipients can still open the current message, but a new one needs a new
+  SECRET_2.
+- **Checks on SECRET_2**: the cluster cannot detect that a title or note contains SECRET_2. This is
+  checked on the user's computer when encrypting and rehearsing, so one of them must be run after
+  changing a title or note.
 - **Service account**: it is dedicated to simple-dms and supports standard mailbox reading and
   sending. Each installation manages one switch.
 - **Shared failure**: warnings use the same service account, so they may also fail when the account
@@ -555,10 +564,11 @@ command, and verify that the deadline has not moved.
 - **Sharing of SECRET_2**: the same value is shared by all recipients. Giving it to them is the
   user's responsibility.
 - **Contact with recipients**: they receive only the final email and the recipient rehearsals
-  requested by the monitored person or user. The recipient rehearsal was added on 2026-12-23 and
-  extends the original description.
-- **Rehearsal code**: the recipient gives it to the monitored person, who compares it. The tool does
-  not process the answer.
+  started by the user. The recipient rehearsal was added on 2026-12-23 and extends the original
+  description.
+- **Rehearsal code**: each recipient gives it to the monitored person, who compares it. The tool
+  does not process the answer. Because the code is shared, a recipient could get it from another
+  one instead of opening the PDF. The user asked for a single code on 2026-12-23.
 - **Supported scripts**: Arabic and Hindi were removed from the original list of 20 languages on
   2026-12-23, to keep dependencies to a minimum. The final message cannot use scripts that need
   complex or right-to-left layout.

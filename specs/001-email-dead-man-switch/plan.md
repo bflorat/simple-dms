@@ -10,13 +10,13 @@
 ## Summary
 
 A Python command-line tool, packaged as a container image and run by a Kubernetes Deployment with
-one pod. Its `run` command performs a check every 30 seconds by default: it reads proofs of life,
-status requests and rehearsal requests over IMAP, updates a small state file, and sends any due
-reply, alert, warning or final email over SMTP. The final message is turned into a PDF protected by
-SECRET_2 on the user's own computer, so recipients can open it without special software and the
-plaintext never enters the cluster. SECRET_2 is kept in K8S_1, so that recipient rehearsals can be
-requested by email. A configuration change takes effect as soon as it is validated; an invalid one
-leaves the previous configuration in use.
+one pod. Its `run` command performs a check every 30 seconds by default: it reads proofs of life and
+status requests over IMAP, updates a small state file, and sends any due reply, alert, warning or
+final email over SMTP. The final message is turned into a PDF protected by SECRET_2 on the user's
+own computer, so recipients can open it without special software and the plaintext never enters the
+cluster. SECRET_2 also stays on that computer, where recipient rehearsals are run. A configuration
+change takes effect as soon as it is validated; an invalid one leaves the previous configuration in
+use.
 
 ## Technical Context
 
@@ -27,13 +27,14 @@ uses the standard library: `imaplib`, `smtplib`, `email`, `ssl`, `hashlib`, `hma
 `json`, `gettext`, `argparse`, `fcntl`, `urllib`.
 
 **Storage**: K8S_1 for the TOML configuration and encrypted PDF with its verification file; K8S_2
-for the last valid copy of them; PersistentVolumeClaim for the JSON state and JSON Lines event log
+for the last valid copy of them; a local file for SECRET_2, never deployed; PersistentVolumeClaim
+for the JSON state and JSON Lines event log
 
 **Testing**: `pytest`; development-only `aiosmtpd` and `trustme` (local TLS mail server), `pypdf`
 (opening generated PDFs), `Babel` (translation catalogs), `pytest-cov` (line and branch coverage)
 
-**Target Platform**: Kubernetes, as a single-replica Deployment running a Linux container. `init`
-and `seal` run on the user's computer from the same image.
+**Target Platform**: Kubernetes, as a single-replica Deployment running a Linux container. `init`,
+`seal` and recipient rehearsals run on the user's computer from the same image.
 
 **Project Type**: CLI
 
@@ -55,7 +56,7 @@ arguments, logs or output; safe after an interruption at any point
 | II. Security and Privacy | Pass | Pass with one justified deviation | Message encrypted at setup by an established library; verified TLS; redacted logs. One recorded deviation on the file permissions of K8S_1 and K8S_2, see Complexity Tracking. |
 | III. Test-First | Pass | Pass | Line and branch coverage measured on every test run: 98% minimum overall, 100% for critical modules. Clock, mailbox and sender are injected, so all behavior is testable without waiting or real email. |
 | IV. Observability | Pass | Pass | JSON Lines event log, `status` command, status by email and readiness probe, see [contracts/cli.md](./contracts/cli.md). |
-| V. Trigger Safety and Robustness | Pass | Pass | Final-send conditions are held in one pure function; state is written atomically; `rehearse` contacts no recipient unless a recipient rehearsal is explicitly requested; an invalid configuration change never replaces the last valid one; a timing change always requires a new alert and the full minimum notice. |
+| V. Trigger Safety and Robustness | Pass | Pass | Final-send conditions are held in one pure function; state is written atomically; `rehearse` contacts no recipient unless a recipient rehearsal is explicitly requested; an invalid configuration change never replaces the last valid one; a valid one restarts the countdown, so a new alert and the full minimum notice are always required. |
 
 The tool updates K8S_2 through the Kubernetes API. This is accepted under Principle I because it
 keeps secrets out of the volume and its backups (Principle II), needs no dependency, and normal
@@ -160,12 +161,15 @@ All text goes through `gettext` from the start, so step 5 adds only catalogs.
 | Provider refuses password-based IMAP or SMTP | `arm` tests both. OAuth2 is out of scope; see [R3](./research.md#r3-mail-access). |
 | Proof of life classified as spam | The junk folder is also read. |
 | Final email classified as spam by the recipient's provider | The recipient rehearsal reveals this in advance. Recipients can then trust the service address. |
-| Weak SECRET_2 attacked offline | Minimum length of 16 characters, enforced by the configuration. |
-| K8S_1 or K8S_2 exposed in the cluster | Each holds both the PDF and SECRET_2, so whoever reads one can read the message. Restrict access to the namespace, encrypt both at rest, and K8S_1 in Git. Accepted by the user. |
+| Weak SECRET_2 attacked offline | Minimum length of 16 characters, enforced when sealing. |
+| K8S_1 or K8S_2 exposed in the cluster | The reader gets SECRET_1, SECRET_3 and the encrypted PDF, but not SECRET_2. Restrict access to the namespace, encrypt both at rest, and K8S_1 in Git. |
+| SECRET_2 deployed by mistake | The example overlay does not include it, `.gitignore` excludes it, and the pod reports it as a configuration error. |
+| SECRET_2 lost by the user | Recipients can still open the current message. A new message needs a new SECRET_2, shared again. The README recommends keeping a copy. |
 | Characters that the PDF cannot display correctly | Sealing is refused and the characters are listed. Scripts needing complex layout are not supported. |
 | Pod stopped or failing | The tool cannot report that it is not running. The readiness probe marks the pod as not ready when checks stop, `status` shows the last check, and the README recommends a cluster alert on either condition. |
 | SECRET_1 guessed | The attacker can only delay the final email. Each unexpected proof-of-life confirmation reveals it. |
-| Duration shortened by mistake | A new alert and the full minimum notice are always required, and the confirmation shows the new deadline. |
+| Duration shortened by mistake | The countdown restarts at the change, a new alert and the full minimum notice are always required, and the confirmation shows the new deadline. |
+| Automated process changing K8S_1 regularly, such as password rotation | Each change postpones the final email. The README warns against it, and each change is confirmed by email. |
 | K8S_2 cannot be updated | Checks continue with K8S_1, the error is logged and saving is retried. |
 | Provider limits frequent logins | 30 seconds means about 2,900 logins a day. The interval is a setting, and failures wait for the retry interval. |
 | State volume lost | `check` fails with an explicit error and sends nothing. Back up the volume. |

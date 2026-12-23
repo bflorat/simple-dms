@@ -82,12 +82,15 @@ lock coordinates the loop with commands run in the same pod.
 **Kustomize**: `deploy/base` holds the Deployment and volume claim. The user copies
 `deploy/overlays/example` to set the namespace, image and storage. Its `secretGenerator` builds
 K8S_1 from `config.toml`, `final.pdf` and `final.check`, and adds a hash of their content to its
-name. Any change therefore restarts the pod automatically. These source files are ignored by Git;
-users who deploy from Git must encrypt K8S_1, for example with SOPS or Sealed Secrets.
+name. Any change therefore restarts the pod automatically. The overlay is applied with
+`--server-side`, because a normal `kubectl apply` copies the whole Secret into an annotation limited
+to 256 KiB. A Secret is itself limited to 1 MiB, so `seal` refuses a PDF larger than 700 KiB. These
+source files are ignored by Git; users who deploy from Git must encrypt K8S_1, for example with SOPS
+or Sealed Secrets.
 
-`seal` runs on the user's computer, so the plaintext never reaches the cluster. Kubernetes Secrets
-are not necessarily encrypted in the cluster's database; the README must recommend enabling
-encryption at rest and restricting access to the namespace.
+`seal` runs on the user's computer, so neither the plaintext nor SECRET_2 reaches the cluster.
+Kubernetes Secrets are not necessarily encrypted in the cluster's database; the README must
+recommend enabling encryption at rest and restricting access to the namespace.
 
 **Alternatives considered**: a CronJob every minute that checks twice (two scheduling mechanisms for
 the same job); IMAP IDLE for immediate notification (`imaplib` supports it only in recent Python
@@ -118,8 +121,8 @@ unattended, and more dependencies). It can be specified later if needed.
    than `no`, an empty `Return-Path`, a `multipart/report` type, or an automatic-reply `Precedence`
    or `X-Autoreply` header.
 3. Require exactly one `From` address, equal to the monitored person's, ignoring case.
-4. Use the title to determine the purpose, ignoring case: `rehearsal.subject` or
-   `status_request.subject` if it is equal, otherwise a proof of life if it contains every word of
+4. Use the title to determine the purpose, ignoring case: a status request if it equals
+   `status_request.subject`, otherwise a proof of life if it contains every word of
    `proof_of_life.subject` (`simple-dms OK` by default) as whole words, in any order. Whole words
    prevent "token" from matching "OK". The titles of alerts contain these words, so replies do too.
 5. Only then, download the body (at most the first 1 MiB) and look for SECRET_1 in the decoded text
@@ -131,7 +134,7 @@ unattended, and more dependencies). It can be specified later if needed.
 The latest valid reception time is kept, and a proof of life can only move the deadline later. The
 position in each folder advances only after its emails have been examined successfully.
 
-Rehearsal and status requests are recognized by their `Message-ID`, or by folder, `UIDVALIDITY` and
+Status requests are recognized by their `Message-ID`, or by folder, `UIDVALIDITY` and
 UID if they have none. Reception time is not used for this: with a mail server clock running ahead,
 it would make the same request look new at each check.
 
@@ -180,58 +183,68 @@ cluster nodes is a documented requirement.
 
 ## R8. Recipient rehearsal
 
-**Decision**: SECRET_2 is stored in `config.toml`, inside K8S_1, as decided by the user on
-2026-12-23. When a check finds a valid proof of life whose subject equals the configured rehearsal
-subject (ignoring case and surrounding spaces), it uses the verification file (R9) to check that
-SECRET_2 matches `final.pdf`. It then creates one test PDF per recipient with the same function and
-settings as `seal`, and sends the monitored person a report. Codes come from Python's `secrets`
-module and are not stored.
+**Decision**: `rehearse --recipients` or `rehearse --recipient ADDRESS` is the only way to start a
+recipient rehearsal. It runs on the user's computer, which holds SECRET_2 in the `passphrase` file
+and sends the emails directly through the service account. The command uses the verification file
+(R9) to check that SECRET_2 matches `final.pdf`, asks for confirmation, creates one test PDF per
+recipient with the same function and settings as `seal`, sends them and displays the code. One code
+is used for all recipients of a run. It comes from Python's `secrets` module and is not stored.
 
 **Rationale**:
 
-- The request contains SECRET_1, not SECRET_2, which never travels by email.
-- Requiring an exact subject means that replies to alerts cannot start a recipient rehearsal by
-  accident.
-- The request is saved as handled before sending. A crash can lose a test, which the user can
-  request again, but cannot repeat it at every check.
-- The `rehearse --recipients` command provides the same function from the command line, as the
-  constitution requires, and is available before the switch is first armed.
+- The user chose the command line only on 2026-12-23. No email can cause recipients to be contacted,
+  even if SECRET_1 is known to someone else.
+- Nothing has to be remembered between checks, so a crash cannot repeat a test.
+- It is available before the switch is first armed.
 
 The explanation inside the PDF uses the recipient's language, or English if the PDF cannot display
 it correctly, for example when no Japanese font was supplied. The email's text is always in their
 language.
 
-**Consequence**: K8S_1 and K8S_2 each hold both the encrypted PDF and SECRET_2. The encryption still
-protects the message in recipients' mailboxes and in transit, but no longer from someone who can
-read K8S_1 or K8S_2.
+**Consequence**: The computer must reach the mail server and hold `config.toml`, `final.pdf`,
+`final.check` and `passphrase`. In the pod, the command is refused because SECRET_2 is not there.
 
 **Limits**: The test does not prove that the recipient will still have SECRET_2 later, so it is
 worth repeating from time to time.
 
-**Alternatives considered**: preparing test PDFs during `seal` without storing SECRET_2 (protects
-the message from cluster administrators, but needs a limited stock of codes); sending SECRET_2 in
-the request (leaves it readable in two mailboxes).
+**Alternatives considered**: keeping SECRET_2 in K8S_1 to run rehearsals in the pod (whoever
+reads the Secret can then read the message; chosen first for rehearsals by email, then dropped with
+them); a different code for
+each recipient (detects a code passed between recipients, but the user prefers a single one);
+starting it by email (removed by the user: needs a special title, request tracking and an emailed
+report).
 
-## R9. Checking SECRET_2 without a PDF reader
+## R9. Checking the encrypted message
 
-**Decision**: `seal` also writes `final.check`, a small JSON file containing a random salt, the
-`scrypt` parameters and an HMAC-SHA256 of `final.pdf`. The HMAC key is derived from SECRET_2 with
-`scrypt`. `arm`, configuration changes, recipient rehearsals and the final delivery recompute the
-HMAC and compare it in constant time.
+**Decision**: SECRET_2 is kept only on the user's computer, in a file named `passphrase`. `seal`
+also writes `final.check`, a small JSON file with two independent parts:
 
-**Rationale**: It detects a change of SECRET_2, a replaced or damaged PDF, and mismatched files,
-using only `hashlib` and `hmac`. That avoids a runtime dependency on a PDF reader. These are
-standard building blocks used as intended, not custom cryptography. `scrypt` is slower to attack
-than the PDF's own key derivation, so the file does not make SECRET_2 easier to guess.
+- the SHA-256 checksum of `final.pdf`, which the pod checks when validating a configuration and
+  before the final delivery;
+- a random salt, the `scrypt` parameters and an HMAC-SHA256 of `final.pdf`, whose key is derived
+  from SECRET_2. `rehearse --recipients` and `--recipient` use it, on the user's computer, to check
+  that SECRET_2 is the one used by `seal`.
 
-**Limit**: It proves that SECRET_2 is the one used by `seal`, not that the PDF opens. Automated
-tests cover this by opening generated PDFs with `pypdf`, a development-only dependency.
+**Rationale**: The pod only sends the PDF, so it does not need SECRET_2. The checksum detects a
+damaged PDF or mismatched files, and the HMAC detects a change of SECRET_2, using only `hashlib` and
+`hmac`. That avoids a runtime dependency on a PDF reader. These are standard building blocks used as
+intended, not custom cryptography. `scrypt` is slower to attack than the PDF's own key derivation,
+so the file does not make SECRET_2 easier to guess.
 
-**During final delivery**: A mismatch blocks the send, is logged and is reported to the monitored
-person, because recipients could not read the file.
+**Keeping SECRET_2 out of the cluster**: `secretGenerator` lists its three files explicitly. As a
+second protection, `arm`, `run` and `check` treat a `passphrase` file or setting as a configuration
+error, so a mistake is reported instead of silently exposing the message.
 
-**Alternatives considered**: `pypdf` at runtime (one more dependency); no check (a mistake would be
-discovered only by the recipients).
+**Checks moved to the computer**: `seal` and every form of `rehearse` run there check that SECRET_2
+does not appear in titles, notes or other text sent, and does not conflict with SECRET_1 or
+SECRET_3.
+
+**Limit**: The HMAC proves that SECRET_2 is the one used by `seal`, not that the PDF opens.
+Automated tests cover this by opening generated PDFs with `pypdf`, a development-only dependency.
+
+**Alternatives considered**: `pypdf` at runtime (one more dependency); asking for SECRET_2 at each
+command (safer on disk, but typing errors would produce a message nobody can open); no check (a
+mistake would be discovered only by the recipients).
 
 ## R10. Changing the configuration
 
@@ -240,14 +253,17 @@ they are valid, it saves them in K8S_2. Otherwise it keeps using the files alrea
 monitored person is told the result by email.
 
 **Rationale**: A typing mistake must not silently disable the switch. Because the pod restarts, the
-last valid configuration must be stored outside its memory. K8S_2 keeps SECRET_1, SECRET_2 and
-SECRET_3 out of the persistent volume and its backups. The same validation detects a value of
-SECRET_2 that does not match the final message while the user can still correct it.
+last valid configuration must be stored outside its memory. K8S_2 keeps SECRET_1 and SECRET_3 out
+of the persistent volume and its backups. The same validation detects a damaged encrypted message
+while the user can still correct it.
 
 **Immediate effect**: All settings, including durations, apply as soon as they are validated.
-Shortening a duration by mistake could put the deadline in the past, so every timing change restarts
-the alerts and the minimum notice. The confirmation email shows the new deadline, which lets the
-monitored person notice the mistake and send a proof of life or correct it.
+Every valid change also restarts the countdown from that moment, at the user's request. One rule
+for all settings is simpler than treating durations separately, and the new deadline can never be
+in the past. The confirmation email shows it, which lets the monitored person notice a mistake.
+
+**Limit**: Anyone, or any automated process, that changes the configuration postpones the final
+email. Applying identical files does not, because the change is detected from their content.
 
 **Kubernetes API access**: A pod cannot write to a mounted Secret, so the update is one HTTPS
 request made with `urllib` and the pod's service account, with the cluster's certificate verified

@@ -9,15 +9,26 @@ Program: `simple-dms`. Results go to stdout and errors to stderr, including erro
 
 | Command | Behavior |
 |---------|----------|
-| `init` | Creates a commented configuration file. Never overwrites an existing file. Run on the user's computer. |
-| `seal [FILE] [--output PDF]` | Reads the final message from a UTF-8 file, or from stdin if omitted. Encrypts it with SECRET_2 and writes the PDF (`final.pdf` by default) and its verification file (`final.check`). Refuses characters that the PDF cannot display correctly, and lists them. Run on the user's computer. |
+| `init` | Creates a commented configuration file and an empty `passphrase` file for SECRET_2, readable only by its owner. Never overwrites an existing file. Run on the user's computer. |
+| `seal [FILE] [--output PDF]` | Reads the final message from a UTF-8 file, or from stdin if omitted. Encrypts it with SECRET_2, read from the `passphrase` file, and writes the PDF (`final.pdf` by default) and its verification file (`final.check`). Refuses characters that the PDF cannot display correctly, and lists them. Refuses if the PDF is larger than 700 KiB, or if SECRET_2 breaks a rule of [configuration.md](./configuration.md#rules). Run on the user's computer. |
 | `arm` | Validates everything, tests reading and sending, makes it the active configuration, creates the state if needed and starts a countdown. If already armed, asks for confirmation, then restarts the countdown with the current settings. |
 | `disarm` | Cancels all pending sends. The loop continues but does nothing. |
 | `status [--json]` | Shows the state, timing in effect, next alert, earliest final send, deliveries, latest errors, and whether the latest configuration was rejected. |
 | `run` | Repeats checks at the configured interval until stopped. This is the container's default command. On a termination signal, finishes the current send, then exits. |
 | `check` | Runs one check. Safe to run by hand. |
-| `rehearse [--send]` | Displays every email that would be sent. With `--send`, sends them all to the monitored person, marked as a test. Never contacts recipients or changes the countdown. |
-| `rehearse --recipients` or `rehearse --recipient ADDRESS` | Recipient rehearsal. Checks SECRET_2 against `final.pdf` using `final.check`. After confirmation, sends an encrypted test PDF to every recipient, or to the one given, and displays each person's code. Needs no state. Can also be requested by email, see [emails.md](./emails.md#rehearsal-request). |
+| `rehearse [--send]` | Displays every email that would be sent. With `--send`, sends them all to the monitored person, marked as a test. Never contacts recipients or changes the countdown. If the `passphrase` file is present, also checks that no email contains SECRET_2. |
+| `rehearse --recipients` or `rehearse --recipient ADDRESS` | Recipient rehearsal. Checks SECRET_2 against `final.pdf` using `final.check`. After confirmation, sends an encrypted test PDF to every recipient, or to the one given, and displays the code, which is the same for all, and the result for each recipient. Needs no state and does not change the countdown. This is the only way to start one. Run on the user's computer; refused in the pod, where SECRET_2 is not available. |
+
+### Where to run each command
+
+| Where | Commands | How |
+|-------|----------|-----|
+| User's computer | `init`, `seal`, `rehearse --recipients`, `rehearse --recipient` | From the container image, with the configuration directory mounted. They need the readable message or SECRET_2, which never enter the cluster |
+| Pod | `arm`, `disarm`, `status`, `check` | `kubectl exec -it deploy/simple-dms -- simple-dms COMMAND`. They need the state, which is in the cluster |
+| Either | `rehearse`, `rehearse --send` | As above |
+
+`final.pdf` is not uploaded by a command of its own: `kubectl apply --server-side -k OVERLAY` reads
+`config.toml`, `final.pdf` and `final.check` from the overlay directory and stores them in K8S_1.
 
 `--help` and `--version` are available. `seal` reminds the user that the original message file, if
 any, is not deleted.
@@ -35,8 +46,9 @@ any, is not deleted.
 
 `run` does not exit on errors 1, 3 and 4: it logs them and continues.
 
-A recipient rehearsal returns 1 if any send fails, and 3 if `final.pdf` or `final.check` is missing
-or does not match SECRET_2, no recipient is configured, or `ADDRESS` is not one of them.
+A recipient rehearsal returns 1 if any send fails, and 3 if `final.pdf`, `final.check` or
+`passphrase` is missing, if they do not match, no recipient is configured, or `ADDRESS` is not one
+of them.
 
 Without recipients, `rehearse` shows only the monitored person's emails and says that no recipient
 is configured. `status` says so too.
@@ -45,9 +57,10 @@ is configured. `status` says so too.
 
 - the configuration is invalid (see [configuration.md](./configuration.md));
 - no recipient is configured;
-- no sealed message exists, or it does not match SECRET_2;
+- no sealed message exists, or it does not match the checksum in `final.check`;
+- a `passphrase` file is present, because SECRET_2 must not be in the cluster;
 - reading any configured folder or authenticating for sending fails;
-- SECRET_1, SECRET_2 or SECRET_3 appears in text that would be sent unencrypted;
+- SECRET_1 or SECRET_3 appears in text that would be sent unencrypted;
 - the state directory is not writable;
 - a configuration or state file is accessible to users outside its owner and group.
 

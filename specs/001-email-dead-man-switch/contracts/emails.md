@@ -15,16 +15,15 @@ Every email is sent from the service account as plain UTF-8 text, with a unique 
 | Mailbox warning | Monitored person | Theirs | Time of the failure, a redacted error, and that the final email is on hold |
 | Delivery interrupted | Monitored person | Theirs | Which recipients had already been contacted, and that the switch is now disarmed |
 | Recipient rehearsal | Each selected recipient | Theirs | That this is a test and the monitored person is fine, decryption instructions, the recipient's note if any, how to give the code back, and the encrypted test PDF |
-| Configuration applied | Monitored person | Theirs | Names of the changed settings without their values, the switch's status, the timing values and deadline now in effect, and a notice if no recipient is configured |
+| Configuration applied | Monitored person | Theirs | Names of the changed settings without their values, the switch's status, the timing values and deadline now in effect, that the countdown has restarted if the switch is armed, and a notice if no recipient is configured |
 | Configuration error | Monitored person | Theirs | Names of the settings in error, and that the previous configuration stays in use. If all recipients were removed: that the previous ones will still receive the final email unless the switch is disarmed |
-| Message error | Monitored person | Theirs | That the final message does not match SECRET_2 and must be sealed again. Sent at most once per mailbox warning interval |
-| Rehearsal report | Monitored person | Theirs | Each recipient's code and any failure, or why the recipient rehearsal was refused |
 | Final | Each recipient | Theirs | Who the message is from, decryption instructions, the recipient's note if any, and the encrypted PDF |
 
 ## Rules
 
 - No email contains SECRET_1, SECRET_2 or SECRET_3. This is checked on the complete text just before
-  sending; a match blocks the send and records an error.
+  sending; a match blocks the send and records an error. The pod does not know SECRET_2, so for
+  SECRET_2 this check runs only on the user's computer.
 - The title of the final email is `final.subject`, sent exactly as written, or a translated default.
   Every other title contains `simple-dms`. Only alert titles also contain every word of
   `proof_of_life.subject`, in all languages, for example "[simple-dms] OK? 3 days left", so that a
@@ -63,17 +62,6 @@ Sent by the monitored person to the service account, at any time while the switc
   whole words, in any order and ignoring case. Examples: "simple-dms OK", "Re: [simple-dms] OK? 3
   days left"
 - **Body**: contains SECRET_1
-
-## Rehearsal request
-
-Sent by the monitored person to the service account:
-
-- **From**: the monitored person's address
-- **Subject**: exactly `rehearsal.subject`, ignoring case and surrounding spaces
-- **Body**: contains SECRET_1. SECRET_2 must not be sent.
-
-It is handled at the next check while the switch is armed, contacts all recipients, and also counts
-as a proof of life.
 
 ## Status request
 

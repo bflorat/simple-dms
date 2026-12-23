@@ -7,11 +7,13 @@
 | File | Location in the pod | Provided by |
 |------|---------------------|-------------|
 | `config.toml`, `final.pdf`, `final.check` | `/etc/simple-dms/` | K8S_1, read-only, mode `0440` |
-| Last valid copy of the same files | `/etc/simple-dms-active/` | K8S_2, read-only, mode `0440`, updated by the tool |
+| `passphrase` (SECRET_2) | Never in the pod | Kept on the user's computer, mode `0600` |
+| Last valid copy of the first three files | `/etc/simple-dms-active/` | K8S_2, read-only, mode `0440`, updated by the tool |
 | `state.json`, `events.jsonl`, `lock`, `active.json` | `/var/lib/simple-dms/` | PersistentVolumeClaim, mode `0600`; contains no secret |
 
-On the user's computer, `init` and `seal` read and write these same files in the directory given by
-`SIMPLE_DMS_CONFIG_DIR`.
+On the user's computer, `init`, `seal` and `rehearse` use `config.toml`, `final.pdf`, `final.check`
+and `passphrase` in the directory given by `SIMPLE_DMS_CONFIG_DIR`. Only the first three are
+deployed. The `passphrase` file contains SECRET_2 on a single line.
 
 `SIMPLE_DMS_CONFIG_DIR`, `SIMPLE_DMS_ACTIVE_DIR` and `SIMPLE_DMS_STATE_DIR` change these locations.
 The namespace, image, storage class and storage size are set in the user's Kustomize overlay.
@@ -53,14 +55,10 @@ mailbox_search_period = "2d"     # extended automatically after a longer interru
 
 [final]
 subject = "A message from Alex"   # title of the final email; optional, not encrypted
-passphrase = "the passphrase given to recipients"   # SECRET_2
 extra_fonts = []                 # needed for Chinese, Japanese or Korean messages
 
 [proof_of_life]
 subject = "simple-dms OK"         # default; each word must appear in the title, in any order
-
-[rehearsal]
-subject = "simple-dms rehearsal"   # default
 
 [status_request]
 subject = "simple-dms status"      # default
@@ -77,16 +75,18 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 - `timezone` is a valid IANA time zone name.
 - SECRET_1 (`secret`) has at least 6 characters, not counting spaces, including at least 4 letters.
   It can be simple, for example "blue horse". Digits alone are refused because they could match a
-  date or a rehearsal code, which would block the email that contains it.
+  date, which would block the email that contains it.
 - SECRET_1, SECRET_2 and SECRET_3 are refused if they appear in any text that the tool sends, in any
   language, or in user-supplied text such as names, addresses and titles.
-- SECRET_2 (`passphrase`) has 16 to 127 printable ASCII characters. After changing it, run `seal`
-  again.
+- SECRET_2 has 16 to 127 printable ASCII characters. After changing it, run `seal` again.
 - SECRET_1 and SECRET_2 are different, and neither contains the other, ignoring case and spaces.
+- Every rule about SECRET_2 is checked by `seal` and `rehearse` on the user's computer, because the
+  pod does not know SECRET_2. After changing a title or note, run one of them before deploying.
+- In the pod, a `passphrase` file is an error, and so is a `passphrase` setting anywhere.
 - `final.subject` is optional. It is a single line of 1 to 150 characters, does not contain
   SECRET_1, SECRET_2 or SECRET_3, and is not translated. If omitted, a translated default is used.
-- `proof_of_life.subject`, `rehearsal.subject` and `status_request.subject` are not empty and are
-  different. The last two do not contain all the words of the first.
+- `proof_of_life.subject` and `status_request.subject` are not empty. The second does not contain
+  all the words of the first.
 - `[[recipients]]` can be omitted while preparing the configuration. At least one recipient is
   required to arm, and while the switch is `armed` or `delivering`. Recipient addresses are unique.
 - `note` is optional for each recipient. It has 1 to 1000 characters, can have several lines, does
@@ -99,8 +99,9 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 
 ## When changes apply
 
-All changes, including those in `[timing]`, apply immediately, without arming again. Applying the
-Kustomize overlay after any change restarts the pod, which then validates all three files:
+All changes, including those in `[timing]`, apply immediately, without arming again. If the
+switch is armed, every valid change also restarts the countdown, whatever the setting. Applying the
+Kustomize overlay after any change restarts the pod, which then validates the three deployed files:
 
 - **Valid**: they become the active configuration, and the monitored person receives a confirmation.
 - **Invalid**: the previous configuration stays active, the error is logged and shown by `status`,
