@@ -52,7 +52,7 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
 | `retry_login_at` | time or null | After a refused login, when the tool may log in again, for reading or sending |
 | `last_check_at` | time or null | Last check, successful or not. Not changed by a check stopped by a clock error, so that the next one detects it too |
 | `last_mailbox_success_at` | time or null | Last successful mailbox reading |
-| `last_errors` | object | Latest unresolved error for `config`, `mailbox`, `sending` and `clock`, each with the time it was first seen |
+| `last_errors` | object | Latest unresolved error for `config`, `mailbox`, `sending` and `clock`, each with the time it was first seen. A different error in the same category replaces the previous one and its time |
 | `deliveries` | list of Delivery | One entry per recipient, created when delivery starts and kept until the next arming |
 
 **Delivery**: `address`, `status` (`pending`, `sending`, `sent`), `attempts`, `sent_at`,
@@ -117,7 +117,8 @@ When the user's files differ from `active_digest`:
    a previous configuration exists, try once to send it. Set `notified_digest` even if this fails,
    so that no later check logs in to retry it.
 5. After a temporary network failure, keep the previous files and try again after the retry
-   interval.
+   interval. The time of this attempt is kept only in memory, including while the status is
+   `failed`, so restarting the pod only causes an immediate attempt.
 
 **Failed switch**: the status becomes `failed` when the mail server refuses the login of new files,
 or when neither K8S_1 nor K8S_2 provides usable files. The tool writes `status`, `status_reason`,
