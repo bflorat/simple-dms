@@ -11,7 +11,7 @@ Every email is sent from the service account as plain UTF-8 text, with a unique 
 |-------|---------|----------|--------------|
 | Alert | Monitored person | Theirs | Deadline with UTC offset, remaining time, and how to reply with SECRET_1 |
 | Proof-of-life confirmation | Monitored person | Theirs | That the proof of life was accepted, its reception time, the new deadline and the date of the first alert, and what to do if they did not send it (change SECRET_1) |
-| Status reply | Monitored person | Theirs | State of the switch, time remaining, deadline, last proof of life, next alert, last successful mailbox reading, current errors, and whether the last configuration was rejected. Never names recipients |
+| Status reply | Monitored person | Theirs | State of the switch, time remaining, deadline, last proof of life, next alert, last successful mailbox reading, current errors, and whether the last configuration was rejected. If the request counted as a proof of life: that the countdown has restarted, or that the remaining sends were cancelled and the switch is disarmed. Never names recipients |
 | Mailbox warning | Monitored person | Theirs | Time of the failure, a redacted error, and that the final email is on hold |
 | Delivery interrupted | Monitored person | Theirs | Which recipients had already been contacted, and that the switch is now disarmed |
 | Recipient rehearsal | Each selected recipient | Theirs | That this is a test and the monitored person is fine, decryption instructions, the recipient's note if any, how to give the code back, and the encrypted test PDF |
@@ -71,6 +71,6 @@ Sent by the monitored person to the service account:
 - **Subject**: exactly `status_request.subject`, ignoring case and surrounding spaces
 - **Body**: contains SECRET_1
 
-It is answered at the next check, in every state after the first arming. It does not reset the
-countdown, unless the deadline has passed or final delivery has started. Automatic emails are
-ignored.
+It is answered at the next check, in every state after the first arming. It does not restart the
+countdown, unless the deadline has passed and the final email has not yet been sent to everyone.
+Automatic emails are ignored.

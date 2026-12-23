@@ -51,6 +51,10 @@ can be prepared and tested safely. The switch is always in one of these states:
 
 From "disarmed" or "delivered", only arming the switch again starts a new countdown.
 
+A **check** is the work the tool repeats automatically, every 30 seconds by default: it reads new
+emails, handles proofs of life and status requests, then sends any alert, warning or final email
+that is due. "When a check runs" means the next time this happens.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Deliver the final message (Priority: P1)
@@ -271,7 +275,8 @@ open each PDF with SECRET_2 and check that both contain the code displayed.
 ### User Story 8 - Ask for the status by email (Priority: P2)
 
 The monitored person sends the service account an email with a special title and SECRET_1 in the
-body, and receives a reply showing the countdown. This does not reset it.
+body, and receives a reply showing the countdown. This does not restart it, unless the deadline has
+passed and the final email has not yet been sent to everyone.
 
 **Why this priority**: It lets them check from any device that the switch works and how much time
 remains, without access to the command line.
@@ -286,14 +291,19 @@ command, and verify that the deadline has not moved.
    deadline, the last proof of life, the next alert and any current error.
 2. **Given** a valid status request before the deadline, **When** it is answered, **Then** the
    countdown and the alerts are unchanged.
-3. **Given** a valid status request found after the deadline or during final delivery, **When** a
-   check runs, **Then** it counts as a proof of life, because it shows that the person is alive, and
-   the reply says so.
-4. **Given** a status request without SECRET_1 or from another address, **When** a check runs,
+3. **Given** a passed deadline and a final email that has not started to be sent, **When** a check
+   finds a valid status request, **Then** it counts as a proof of life: the final email is not sent,
+   the countdown restarts, and the reply says so.
+4. **Given** a final email already sent to some recipients but not all, **When** a check finds a
+   valid status request, **Then** it counts as a proof of life: the remaining sends are cancelled,
+   the switch is disarmed, and the reply says so.
+5. **Given** a final email already sent to all recipients, **When** a check finds a valid status
+   request, **Then** the reply says that the message has been delivered, and nothing else changes.
+6. **Given** a status request without SECRET_1 or from another address, **When** a check runs,
    **Then** nobody receives a reply and the rejection is logged.
-5. **Given** a switch that is disarmed or has delivered the final message, **When** a status request
-   is received, **Then** the reply says so.
-6. **Given** several requests within the minimum reply interval, **When** checks run, **Then** a
+7. **Given** a disarmed switch, **When** a check finds a valid status request, **Then** the reply
+   says that the switch is disarmed, and it stays disarmed.
+8. **Given** several requests within the minimum reply interval, **When** checks run, **Then** a
    single reply is sent once the interval has passed.
 
 ### Edge Cases
@@ -464,8 +474,9 @@ command, and verify that the deadline has not moved.
 - **FR-044**: An email that meets the proof-of-life conditions, including SECRET_1, and whose title
   is the configured status title MUST receive a reply with the content listed in User Story 8.
   Without SECRET_1, it MUST be rejected without a reply.
-- **FR-045**: A status request MUST NOT change the countdown or alerts, except after the deadline or
-  during final delivery, when it MUST count as a proof of life.
+- **FR-045**: A status request MUST NOT change the countdown or alerts, except when the deadline
+  has passed and the final email has not yet been sent to all recipients. It MUST then count as a
+  proof of life.
 - **FR-046**: The reply MUST be sent only to the monitored person's configured address, whatever
   reply address the request contains, and MUST NOT name the recipients.
 - **FR-047**: Status requests MUST be answered in every state once the switch has been armed for the
