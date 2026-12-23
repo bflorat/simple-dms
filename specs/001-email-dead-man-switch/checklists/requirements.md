@@ -32,7 +32,7 @@
 ## Notes
 
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
-- The command-line interface and systemd timer are mentioned because the user imposed them. They are
+- The command-line interface and Kubernetes are mentioned because the user imposed them. They are
   recorded as constraints in Assumptions, not as design choices.
 - "Feature meets measurable outcomes" confirms that the requirements support the success criteria.
   The outcomes themselves can only be measured after implementation.
