@@ -137,7 +137,7 @@ verify that only valid ones move the deadline.
 
 - [ ] T042 [P] [US2] Create `Containerfile`: locked dependencies, time zone data, non-root user, read-only root filesystem support, default command `run`
 - [ ] T043 [P] [US2] Create the Deployment, PersistentVolumeClaim, K8S_2 without data, and service account limited to K8S_2, with the settings and readiness probe of research.md R2 and R10, in `deploy/base/`, and the example with `secretGenerator` and its name hash, listing only `config.toml`, `final.pdf` and `final.check`, so that a change to K8S_1 restarts the pod, in `deploy/overlays/example/`
-- [ ] T044 [US2] Validate the manifests with `kubectl kustomize deploy/overlays/example`, then in a local cluster validate the image, `arm`, `status`, `disarm`, a valid and an invalid change to K8S_1, and the preservation of K8S_2 when the overlay is applied again, following `specs/001-email-dead-man-switch/quickstart.md` without its `rehearse` steps (depends on T041, T042, T043)
+- [ ] T044 [US2] Validate the manifests with `kubectl kustomize deploy/overlays/example`, then in a local cluster validate the image, `arm`, `status`, `disarm`, a valid and an invalid change to K8S_1, and the preservation of K8S_2 when the overlay is applied again, following `specs/001-email-dead-man-switch/quickstart.md` without its `dry-run` and `rehearse` steps (depends on T041, T042, T043)
 - [ ] T045 [US2] Write installation, configuration, arming, `status`, `disarm`, where to run each command, configuration-change (including that every change postpones the final email, and how to delete the previous version of K8S_1 once the change is confirmed, without deleting the one in use or K8S_2), and instructions for protecting K8S_1, K8S_2 and SECRET_2, which must never be deployed, in `README.md`
 
 **Checkpoint**: MVP. The switch can be used in English.
@@ -176,20 +176,20 @@ verify that only valid ones move the deadline.
 
 **Goal**: The user tests every recipient, or one, from the command line.
 
-**Independent Test**: Run `rehearse --recipients`, open each `test.pdf`, and check that each contains the
+**Independent Test**: Run `rehearse`, open each `test.pdf`, and check that each contains the
 code displayed.
 
 ### Tests for User Story 7
 
 - [ ] T052 [P] [US7] Write tests for code format, the same code for all recipients, a new code for each run, SECRET_2 mismatch, failure for one recipient, and absence of the code from emails to recipients and from logs in `tests/unit/test_rehearsal.py`
 - [ ] T053 [P] [US7] Write tests for the rehearsal email, including `Reply-To`, the test marker and each recipient's own note, in `tests/contract/test_emails_rehearsal.py`
-- [ ] T054 [P] [US7] Write tests for `rehearse --recipients` and `--recipient`, their confirmation and its refusal, the hidden prompt for SECRET_2, a wrong value, refusal without a terminal or in a pod, displayed code and result for each recipient, exit codes, unchanged state and refusal without recipients in `tests/contract/test_cli_rehearsal.py`
+- [ ] T054 [P] [US7] Write tests for `rehearse` with and without `--recipient`, their confirmation and its refusal, the hidden prompt for SECRET_2, a wrong value, refusal without a terminal or in a pod, displayed code and result for each recipient, exit codes, unchanged state and refusal without recipients in `tests/contract/test_cli_rehearsal.py`
 
 ### Implementation for User Story 7
 
 - [ ] T055 [P] [US7] Add the rehearsal email to `src/simple_dms/messages.py`
 - [ ] T056 [US7] Implement the recipient rehearsal in `src/simple_dms/rehearsal.py`, reusing `src/simple_dms/sealed.py` (depends on T055)
-- [ ] T057 [US7] Add `rehearse --recipients` and `--recipient` to `src/simple_dms/cli.py` and document them, including that they run on the user's computer and ask for SECRET_2, in `README.md` (depends on T056)
+- [ ] T057 [US7] Add `rehearse` and its `--recipient` option to `src/simple_dms/cli.py` and document it, including that it runs on the user's computer and asks for SECRET_2, in `README.md` (depends on T056)
 
 **Checkpoint**: Recipients can be tested at any time
 
@@ -215,10 +215,10 @@ deadline has not moved.
 
 **Goal**: The user can review every email without contacting recipients. The rest of US5 is in Phase 4.
 
-**Independent Test**: Run each form of `rehearse` on a test switch and verify that no recipient is contacted.
+**Independent Test**: Run each form of `dry-run` on a test switch and verify that no recipient is contacted.
 
-- [ ] T062 [P] [US5] Write tests for `rehearse` and `rehearse --send`, including the absence of contact with recipients, an unchanged state, and a configuration without recipients, in `tests/contract/test_cli_control.py`
-- [ ] T063 [US5] Implement `rehearse` and `rehearse --send` in `src/simple_dms/cli.py`, and document them in `README.md`
+- [ ] T062 [P] [US5] Write tests for `dry-run` and `dry-run --send`, including the absence of contact with recipients, an unchanged state, and a configuration without recipients, in `tests/contract/test_cli_control.py`
+- [ ] T063 [US5] Implement `dry-run` and `dry-run --send` in `src/simple_dms/cli.py`, and document them in `README.md`
 
 **Checkpoint**: All functions are available in English
 
@@ -300,5 +300,5 @@ Task: "Tests for the final email in tests/contract/test_emails_final.py"
    because it cannot see proofs of life.
 2. **Safe daily use**: US3 and US4 (T046 to T051), before entrusting it with a real message.
 3. **Recipient tests and status by email**: US7 and US8 (T052 to T061).
-4. **Rehearsal preview and languages**: rest of US5, then US6 (T062 to T070).
+4. **Dry run and languages**: rest of US5, then US6 (T062 to T070).
 5. **Release**: Polish (T071 to T076), including the human tasks.

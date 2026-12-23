@@ -119,8 +119,7 @@ delivery, a removed one is no longer contacted, and those already `sent` are unc
 collects both. The file on the persistent volume omits `check_started`, `check_finished` and
 repetitions of the same error, which would otherwise fill the volume at one check every 30 seconds.
 
-`rehearse --recipients` and `--recipient` run on the user's computer, so they write their events
-only to stderr.
+`rehearse` runs on the user's computer, so it writes its events only to stderr.
 
 One JSON object per line: `time`, `level`, `event`, and optional `email_role`, `recipient`,
 `attempt`, `error`, `reason`, `folder`, `uid` and `deadline`. An `email_rejected` event has only a

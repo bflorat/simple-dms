@@ -38,7 +38,7 @@ Every email is sent from the service account as plain UTF-8 text, with a unique 
   type `application/pdf`.
 - The rehearsal email has the translated `[TEST]` marker and a `Reply-To` set to the monitored
   person. To the recipient, the code appears only inside the PDF.
-- Test emails sent by `rehearse --send` have a translated `[TEST]` marker in the subject and first
+- Test emails sent by `dry-run --send` have a translated `[TEST]` marker in the subject and first
   line.
 
 ## Decryption instructions

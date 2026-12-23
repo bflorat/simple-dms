@@ -10,8 +10,8 @@
 | Last valid copy of the same files | `/etc/simple-dms-active/` | K8S_2, read-only, mode `0440`, updated by the tool |
 | `state.json`, `events.jsonl`, `lock`, `active.json` | `/var/lib/simple-dms/` | PersistentVolumeClaim, mode `0600`; contains no secret |
 
-On the user's computer, `init`, `seal` and `rehearse` use these same three files in the directory
-given by `SIMPLE_DMS_CONFIG_DIR`.
+On the user's computer, `init`, `seal`, `dry-run` and `rehearse` use these same three files in the
+directory given by `SIMPLE_DMS_CONFIG_DIR`.
 
 ## SECRET_2
 

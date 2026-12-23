@@ -53,7 +53,7 @@ Use only your own addresses.
 5. Run these commands in the pod:
 
    ```bash
-   kubectl exec -it deploy/simple-dms -- simple-dms rehearse --send
+   kubectl exec -it deploy/simple-dms -- simple-dms dry-run --send
    kubectl exec -it deploy/simple-dms -- simple-dms arm
    kubectl exec -it deploy/simple-dms -- simple-dms status
    ```
@@ -66,7 +66,7 @@ Use only your own addresses.
 | Spontaneous proof of life | Before any alert, send a new email titled `Simple-DMS ok` with SECRET_1 | A confirmation arrives, and the deadline moves to 30 minutes after reception |
 | Proof of life | After the first alert, reply with SECRET_1 | The deadline moves to 30 minutes after reception |
 | Status request | Send an email titled `SIMPLE-DMS Status` with SECRET_1, then without it, then with it after `disarm` | The first reply shows the countdown and the deadline does not move, the second email gets no reply, and the third reply shows `disarmed` |
-| Recipient rehearsal | Run `simple-dms rehearse --recipients` on your computer, enter SECRET_2 and confirm | The recipient gets `test.pdf`, its code matches the one displayed, and the deadline is unchanged |
+| Recipient rehearsal | Run `simple-dms rehearse` on your computer, enter SECRET_2 and confirm | The recipient gets `test.pdf`, its code matches the one displayed, and the deadline is unchanged |
 | Unconfirmed recipient rehearsal | Run the same command and refuse | Nothing is sent to the recipient |
 | Recipient rehearsal in the pod | Run it with `kubectl exec` | It is refused without asking for SECRET_2 |
 | Wrong title | Send SECRET_1 with the title `simple-dms`, then `OK` | The deadline does not move |
@@ -93,5 +93,5 @@ appear only in the `config.toml` of K8S_1 and K8S_2. SECRET_2 and the phrase app
 
 - A fluent speaker has reviewed the decryption instructions in each language (SC-007).
 - Ten non-technical testers have tried to open a final message (SC-004).
-- Configuring, rehearsing and arming the switch took less than 15 minutes with an existing service
+- Configuring, testing and arming the switch took less than 15 minutes with an existing service
   account (SC-005).

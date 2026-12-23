@@ -16,16 +16,16 @@ Program: `simple-dms`. Results go to stdout and errors to stderr, including erro
 | `status [--json]` | Shows everything in the status reply of [emails.md](./emails.md): state, time remaining, deadline, last proof of life, next alert, last successful mailbox reading and current errors. Also shows the timing in effect, earliest final send, delivery to each recipient, and whether the latest configuration was rejected. Does not change the countdown. |
 | `run` | Repeats checks at the configured interval until stopped. This is the container's default command. On a termination signal, finishes the current send, then exits. |
 | `check` | Runs one check. Safe to run by hand. |
-| `rehearse [--send]` | Displays every email that would be sent. With `--send`, sends them all to the monitored person, marked as a test. Never contacts recipients or changes the countdown.  |
-| `rehearse --recipients` or `rehearse --recipient ADDRESS` | Recipient rehearsal. Asks for SECRET_2 without displaying it and checks it against `final.pdf` using `final.check`. After confirmation, sends an encrypted test PDF to every recipient, or to the one given, and displays the code, which is the same for all, and the result for each recipient. Needs no state and does not change the countdown. This is the only way to start one. Run on the user's computer; refused in the pod before asking for SECRET_2, like `seal`. |
+| `dry-run [--send]` | For the monitored person. Displays every email that would be sent. With `--send`, also sends them all to the monitored person, marked as a test. Never contacts recipients or changes the countdown. |
+| `rehearse [--recipient ADDRESS]` | For the recipients: recipient rehearsal. Asks for SECRET_2 without displaying it and checks it against `final.pdf` using `final.check`. After confirmation, sends an encrypted test PDF to every recipient, or only to the one given, and displays the code, which is the same for all, and the result for each recipient. Needs no state and does not change the countdown. This is the only way to start one. Run on the user's computer; refused in the pod before asking for SECRET_2, like `seal`. |
 
 ### Where to run each command
 
 | Where | Commands | How |
 |-------|----------|-----|
-| User's computer | `init`, `seal`, `rehearse --recipients`, `rehearse --recipient` | From the container image, with the configuration directory mounted and a terminal (see [configuration.md](./configuration.md#secret_2)). They need the readable message or SECRET_2, which never enter the cluster |
+| User's computer | `init`, `seal`, `rehearse` | From the container image, with the configuration directory mounted and a terminal (see [configuration.md](./configuration.md#secret_2)). They need the readable message or SECRET_2, which never enter the cluster |
 | Pod | `arm`, `disarm`, `status`, `check` | `kubectl exec -it deploy/simple-dms -- simple-dms COMMAND`. They need the state, which is in the cluster |
-| Either | `rehearse`, `rehearse --send` | As above |
+| Either | `dry-run` | As above |
 
 `final.pdf` is not uploaded by a command of its own: `kubectl apply --server-side -k OVERLAY` reads
 `config.toml`, `final.pdf` and `final.check` from the overlay directory and stores them in K8S_1.
@@ -50,7 +50,7 @@ A recipient rehearsal returns 1 if any send fails, and 3 if `final.pdf` or `fina
 missing, SECRET_2 does not match them, there is no terminal, the command runs in a pod, no
 recipient is configured, or `ADDRESS` is not one of them.
 
-Without recipients, `rehearse` shows only the monitored person's emails and says that no recipient
+Without recipients, `dry-run` shows only the monitored person's emails and says that no recipient
 is configured. `status` says so too.
 
 ## `arm` refuses when

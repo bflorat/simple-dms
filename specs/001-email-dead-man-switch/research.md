@@ -209,12 +209,12 @@ cluster nodes is a documented requirement.
 
 ## R8. Recipient rehearsal
 
-**Decision**: `rehearse --recipients` or `rehearse --recipient ADDRESS` is the only way to start a
-recipient rehearsal. It runs on the user's computer, asks for SECRET_2, and sends the emails
-directly through the service account. The command uses the verification file (R9) to check that
-SECRET_2 matches `final.pdf`, asks for confirmation, creates one test PDF per recipient with the
-same function and settings as `seal`, sends them and displays the code. One code is used for all
-recipients of a run. It comes from Python's `secrets` module and is not stored.
+**Decision**: `rehearse`, for all recipients or for one with `--recipient ADDRESS`, is the only way
+to start a recipient rehearsal. It runs on the user's computer, asks for SECRET_2, and sends the
+emails directly through the service account. The command uses the verification file (R9) to check
+that SECRET_2 matches `final.pdf`, asks for confirmation, creates one test PDF per recipient with
+the same function and settings as `seal`, sends them and displays the code. One code is used for
+all recipients of a run. It comes from Python's `secrets` module and is not stored.
 
 **Rationale**:
 
@@ -248,7 +248,7 @@ also writes `final.check`, a small JSON file with two independent parts:
 - the SHA-256 checksum of `final.pdf`, which the pod checks when validating a configuration and
   before the final delivery;
 - a random salt, the `scrypt` parameters and an HMAC-SHA256 of `final.pdf`, whose key is derived
-  from SECRET_2. `rehearse --recipients` and `--recipient` use it, on the user's computer, to check
+  from SECRET_2. `rehearse` uses it, on the user's computer, to check
   that SECRET_2 is the one used by `seal`.
 
 **Rationale**: The pod only sends the PDF, so it does not need SECRET_2. The checksum detects a

@@ -55,7 +55,7 @@ arguments, logs or output; safe after an interruption at any point
 | II. Security and Privacy | Pass | Pass with one justified deviation | Message encrypted at setup by an established library; verified TLS; redacted logs. One recorded deviation on the file permissions of K8S_1 and K8S_2, see Complexity Tracking. |
 | III. Test-First | Pass | Pass | Line and branch coverage measured on every test run: 98% minimum overall, 100% for critical modules. Clock, mailbox and sender are injected, so all behavior is testable without waiting or real email. |
 | IV. Observability | Pass | Pass | JSON Lines event log, `status` command, status by email and readiness probe, see [contracts/cli.md](./contracts/cli.md). |
-| V. Trigger Safety and Robustness | Pass | Pass | Final-send conditions are held in one pure function; state is written atomically; `rehearse` contacts no recipient unless a recipient rehearsal is explicitly requested; an invalid configuration change never replaces the last valid one; a valid one restarts the countdown, so a new alert and the full minimum notice are always required. |
+| V. Trigger Safety and Robustness | Pass | Pass | Final-send conditions are held in one pure function; state is written atomically; `dry-run` never contacts recipients, and `rehearse` does so only after confirmation; an invalid configuration change never replaces the last valid one; a valid one restarts the countdown, so a new alert and the full minimum notice are always required. |
 
 The tool updates K8S_2 through the Kubernetes API. This is accepted under Principle I because it
 keeps secrets out of the volume and its backups (Principle II), needs no dependency, and normal
@@ -147,7 +147,7 @@ in `deploy/` and in `kube.py`, which updates K8S_2 and nothing else.
    (US1, US2 and part of US5): the first usable version, in English
 3. Alerts, unreadable-mailbox handling, recipient rehearsal and status requests (US3, US4, US7 and
    US8)
-4. Rehearsal without recipients (rest of US5)
+4. Dry run (rest of US5)
 5. Translations and their review (US6)
 
 US1 depends on the notice rule (FR-012), so the minimum version of alerts is delivered with step 2.

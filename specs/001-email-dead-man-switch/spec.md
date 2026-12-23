@@ -55,11 +55,19 @@ A **check** is the work the tool repeats automatically, every 30 seconds by defa
 emails, handles proofs of life and status requests, then sends any alert, warning or final email
 that is due. "When a check runs" means the next time this happens.
 
-The **stored state** is what the tool must remember between checks: whether the switch is armed, the
-deadline, the last proof of life, the alerts already sent and the recipients already served. The tool
-writes it itself, and uses it to resume where it was after a restart. It is separate from the
-configuration, which the user writes, and contains no secret. If it is lost or damaged, nothing is
-sent and the switch must be armed again.
+The **stored state** is what the tool must remember between checks: whether the switch is armed,
+the deadline, the last proof of life, the alerts already sent and the recipients already served.
+The tool writes it itself, and uses it to resume where it was after a restart. It is separate from
+the configuration, which the user writes, and contains no secret. If it is lost or damaged, nothing
+is sent and the switch must be armed again.
+
+
+Two functions test the switch without waiting for the deadline. Neither changes the countdown:
+
+| Function | For whom | What it does |
+|----------|----------|--------------|
+| **Dry run** | The monitored person | Displays the emails that would be sent and can send them, marked as a test, to the monitored person only |
+| **Recipient rehearsal** | The recipients | Sends them a test PDF, to check that they have SECRET_2 and can open the final message |
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -199,12 +207,13 @@ absence of a final email, then restore access and verify normal behavior.
 
 ### User Story 5 - Verify and control the switch (Priority: P3)
 
-The user checks the state of the switch, rehearses its behavior and disarms it when needed.
+The user checks the state of the switch, checks its emails with a dry run and disarms it when
+needed.
 
 **Why this priority**: It builds confidence in a tool that otherwise stays silent, but the switch
 works without it.
 
-**Independent Test**: Query, rehearse and disarm a test switch, and verify that no recipient is
+**Independent Test**: Query, dry-run and disarm a test switch, and verify that no recipient is
 contacted.
 
 **Acceptance Scenarios**:
@@ -212,8 +221,9 @@ contacted.
 1. **Given** an armed switch, **When** the user runs the status command, **Then** they see the time
    remaining, the deadline, the last proof of life, the last successful check, the next alert and
    any current error, and the countdown is unchanged.
-2. **Given** a configured switch, **When** the user runs a rehearsal, **Then** they can review the
-   alerts and final email, no recipient is contacted and the countdown is unchanged.
+2. **Given** a configured switch, **When** the user starts a dry run, **Then** the alerts and final
+   email are displayed, or also sent only to the monitored person if requested, no recipient is
+   contacted and the countdown is unchanged.
 3. **Given** an armed switch, **When** the user disarms it, **Then** no alert or final email is sent
    until it is armed again.
 4. **Given** an armed switch, **When** the user changes the configuration to another valid one,
@@ -371,8 +381,11 @@ command, and verify that the deadline has not moved.
   interval, mailbox warning interval and mailbox search period.
 - **FR-002**: The system MUST validate the whole configuration, including access to the service
   account for reading and sending, before arming.
-- **FR-003**: Users MUST be able to arm, disarm and rehearse the switch, and display its status,
-  from the command line.
+- **FR-003**: Users MUST be able to arm and disarm the switch, start a dry run or a recipient
+  rehearsal, and display its status, from the command line.
+- **FR-058**: A dry run MUST display every email that would be sent and, only if requested, send
+  them to the monitored person, marked as a test. It MUST NOT contact recipients or change the
+  countdown.
 - **FR-004**: The system MUST let the user encrypt the final message with SECRET_2 on their own
   computer, before it is added to the configuration, and MUST NOT store the plaintext message.
   Encrypting MUST be refused if SECRET_2 appears in the settings, including titles and notes, or if
@@ -582,7 +595,7 @@ command, and verify that the deadline has not moved.
   repeating an alert or a confirmed final send.
 - **SC-004**: At least 9 out of 10 non-technical testers with SECRET_2 can read the final message
   within 15 minutes, using only the email's instructions.
-- **SC-005**: A user with an existing service account can configure, rehearse and arm the switch in
+- **SC-005**: A user with an existing service account can configure, dry-run and arm the switch in
   under 15 minutes.
 - **SC-006**: A search of all stored files, logs, outputs and sent emails finds no plaintext
   message; SECRET_1 and SECRET_3 are found only in the protected configuration, and SECRET_2
