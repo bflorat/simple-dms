@@ -63,9 +63,9 @@ Use only your own addresses.
 
 | Scenario | Action | Expected result |
 |----------|--------|-----------------|
-| Spontaneous proof of life | Before any alert, send a new email titled `simple-dms OK` with SECRET_1 | A confirmation arrives, and the deadline moves to 30 minutes after reception |
+| Spontaneous proof of life | Before any alert, send a new email titled `Simple-DMS ok` with SECRET_1 | A confirmation arrives, and the deadline moves to 30 minutes after reception |
 | Proof of life | After the first alert, reply with SECRET_1 | The deadline moves to 30 minutes after reception |
-| Status request | Send an email titled `simple-dms status` with SECRET_1, then without it, then with it after `disarm` | The first reply shows the countdown and the deadline does not move, the second email gets no reply, and the third reply shows `disarmed` |
+| Status request | Send an email titled `SIMPLE-DMS Status` with SECRET_1, then without it, then with it after `disarm` | The first reply shows the countdown and the deadline does not move, the second email gets no reply, and the third reply shows `disarmed` |
 | Recipient rehearsal | Run `simple-dms rehearse --recipients` on your computer, enter SECRET_2 and confirm | The recipient gets `test.pdf`, its code matches the one displayed, and the deadline is unchanged |
 | Unconfirmed recipient rehearsal | Run the same command and refuse | Nothing is sent to the recipient |
 | Recipient rehearsal in the pod | Run it with `kubectl exec` | It is refused without asking for SECRET_2 |

@@ -55,6 +55,12 @@ A **check** is the work the tool repeats automatically, every 30 seconds by defa
 emails, handles proofs of life and status requests, then sends any alert, warning or final email
 that is due. "When a check runs" means the next time this happens.
 
+The **stored state** is what the tool must remember between checks: whether the switch is armed, the
+deadline, the last proof of life, the alerts already sent and the recipients already served. The tool
+writes it itself, and uses it to resume where it was after a restart. It is separate from the
+configuration, which the user writes, and contains no secret. If it is lost or damaged, nothing is
+sent and the switch must be armed again.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Deliver the final message (Priority: P1)
@@ -131,8 +137,9 @@ verify that only the valid ones move the deadline.
 6. **Given** a passed deadline and a valid proof of life in the mailbox, **When** the check runs
    before the final email is sent, **Then** the final email is not sent and the countdown restarts.
 7. **Given** an armed switch and no alert sent yet in the current countdown, **When** the monitored
-   person sends a new email with a title such as "simple-dms OK" and SECRET_1, **Then** the full
-   countdown restarts from its reception, exactly as for a reply to an alert.
+   person sends a new email with a title such as "simple-dms OK", in uppercase or lowercase, and
+   SECRET_1, **Then** the full countdown restarts from its reception, exactly as for a reply to an
+   alert.
 8. **Given** a proof of life that has just been accepted, **When** the countdown restarts, **Then**
    the monitored person receives one confirmation email with the reception time, the new deadline
    and the date of the first alert, without SECRET_1.
@@ -202,8 +209,9 @@ contacted.
 
 **Acceptance Scenarios**:
 
-1. **Given** an armed switch, **When** the user requests its status, **Then** they see the last
-   proof of life, last successful check, next alert, deadline and last error.
+1. **Given** an armed switch, **When** the user runs the status command, **Then** they see the time
+   remaining, the deadline, the last proof of life, the last successful check, the next alert and
+   any current error, and the countdown is unchanged.
 2. **Given** a configured switch, **When** the user runs a rehearsal, **Then** they can review the
    alerts and final email, no recipient is contacted and the countdown is unchanged.
 3. **Given** an armed switch, **When** the user disarms it, **Then** no alert or final email is sent
@@ -287,8 +295,9 @@ command, and verify that the deadline has not moved.
 **Acceptance Scenarios**:
 
 1. **Given** an armed switch, **When** a check finds an email from the monitored person with the
-   status title and SECRET_1 in its body, **Then** they receive a reply with the time remaining, the
-   deadline, the last proof of life, the next alert and any current error.
+   status title, in uppercase or lowercase, and SECRET_1 in its body, **Then** they receive a reply
+   with the time remaining, the deadline, the last proof of life, the next alert and any current
+   error.
 2. **Given** a valid status request before the deadline, **When** it is answered, **Then** the
    countdown and the alerts are unchanged.
 3. **Given** a passed deadline and a final email that has not started to be sent, **When** a check
@@ -362,8 +371,8 @@ command, and verify that the deadline has not moved.
   interval, mailbox warning interval and mailbox search period.
 - **FR-002**: The system MUST validate the whole configuration, including access to the service
   account for reading and sending, before arming.
-- **FR-003**: Users MUST be able to arm, disarm, query and rehearse the switch from the command
-  line.
+- **FR-003**: Users MUST be able to arm, disarm and rehearse the switch, and display its status,
+  from the command line.
 - **FR-004**: The system MUST let the user encrypt the final message with SECRET_2 on their own
   computer, before it is added to the configuration, and MUST NOT store the plaintext message.
   Encrypting MUST be refused if SECRET_2 appears in the settings, including titles and notes, or if
@@ -391,12 +400,13 @@ command, and verify that the deadline has not moved.
 **Proof of life**
 
 - **FR-007**: The system MUST accept a proof of life only if its sender address is the monitored
-  person's, its title is one of those in FR-048, its body contains SECRET_1, and the mailbox
-  received it after arming.
-- **FR-048**: The title of an email MUST determine its purpose, ignoring case: a status request if
-  it equals the configured status title, otherwise a proof of life if it contains every word of the
-  configured proof-of-life title (`simple-dms` and `OK` by default), as whole words and in any
-  order. Any other title MUST be rejected.
+  person's, its title is one of those in FR-048 (case-insensitive), its body contains SECRET_1, and
+  the mailbox received it after arming.
+- **FR-048**: The titles of received emails MUST be case-insensitive: `simple-dms OK`, `Simple-DMS
+  ok` and `SIMPLE-DMS OK` are equivalent. The title MUST determine the purpose of the email: a
+  status request if it equals the configured status title, otherwise a proof of life if it contains
+  every word of the configured proof-of-life title (`simple-dms` and `OK` by default), as whole
+  words and in any order. An email with any other title MUST be rejected and logged.
 - **FR-041**: SECRET_1 MUST be different from SECRET_2. Encrypting and recipient rehearsals MUST be
   refused if they are the same or if one contains the other, ignoring case and spaces. SECRET_1 MAY
   be short and simple, but MUST contain letters, and MUST be recognized regardless of case.
@@ -404,8 +414,8 @@ command, and verify that the deadline has not moved.
 - **FR-053**: The system MUST treat everything in a received email as untrusted, including its
   title, sender, other headers and body. It MUST only compare this content with expected values. It
   MUST NOT execute or interpret it, follow its links, open its attachments, or copy it into an
-  email, a log, a command or command output. An email that cannot be read MUST be rejected without
-  affecting the other emails or the checks.
+  email, a log, a command or command output. An email that cannot be read MUST be rejected and
+  logged, without affecting the other emails or the checks.
 - **FR-055**: The system MUST check the size of each email before downloading any of it, and MUST
   reject and log an email larger than the configured maximum, 5 MiB by default, whoever sent it. It
   MUST process emails one at a time, so that neither a large email nor a large number of emails can
@@ -443,10 +453,10 @@ command, and verify that the deadline has not moved.
 - **FR-016**: The final email MUST contain the encrypted message and decryption instructions that
   use free tools available on common desktop systems. It MUST state that SECRET_2 was shared in
   advance, without including it.
-- **FR-049**: The title of the final email MUST be configurable. It MUST be sent exactly as written,
-  in every recipient's email, without translation. If it is not set, a default title in each
-  recipient's language MUST be used. A title that contains SECRET_1, SECRET_2 or SECRET_3 MUST be
-  refused, because titles are not encrypted.
+- **FR-049**: The title of the final email MUST be configurable. It MUST be sent exactly as
+  written, including uppercase and lowercase letters, in every recipient's email, without
+  translation. If it is not set, a default title in each recipient's language MUST be used. A title
+  that contains SECRET_1, SECRET_2 or SECRET_3 MUST be refused, because titles are not encrypted.
 - **FR-051**: Users MUST be able to add an optional note for each recipient. It MUST appear only in
   that recipient's final and rehearsal emails, after the decryption instructions and without
   replacing them, exactly as written and without translation. A note that contains SECRET_1,
@@ -496,11 +506,15 @@ command, and verify that the deadline has not moved.
   encrypted test PDF.
 - **FR-036**: A recipient rehearsal MUST NOT change the countdown, alerts or final delivery.
 
-**Status request**
+**Status**
 
+- **FR-057**: The status MUST be available both from the command line and by email. The command
+  MUST show at least everything the email reply contains, in every state, and MUST NOT change the
+  countdown or need SECRET_1. It MUST also show the timing values in effect and the delivery status
+  of each recipient.
 - **FR-044**: An email that meets the proof-of-life conditions, including SECRET_1, and whose title
-  is the configured status title MUST receive a reply with the content listed in User Story 8.
-  Without SECRET_1, it MUST be rejected without a reply.
+  is the configured status title, in uppercase or lowercase, MUST receive a reply with the content
+  listed in User Story 8. Without SECRET_1, it MUST be rejected and logged, without a reply.
 - **FR-045**: A status request MUST NOT change the countdown or alerts, except when the deadline
   has passed and the final email has not yet been sent to all recipients. It MUST then count as a
   proof of life.

@@ -60,8 +60,8 @@ Sent by the monitored person to the service account, at any time while the switc
 
 - **From**: the monitored person's address
 - **Subject**: contains every word of `proof_of_life.subject`, `simple-dms` and `OK` by default, as
-  whole words, in any order and ignoring case. Examples: "simple-dms OK", "Re: [simple-dms] OK? 3
-  days left"
+  whole words, in any order. Case-insensitive. Examples: "simple-dms OK", "SIMPLE-DMS ok", "Re:
+  [simple-dms] OK? 3 days left"
 - **Body**: contains SECRET_1
 
 ## Status request
@@ -69,7 +69,7 @@ Sent by the monitored person to the service account, at any time while the switc
 Sent by the monitored person to the service account:
 
 - **From**: the monitored person's address
-- **Subject**: exactly `status_request.subject`, ignoring case and surrounding spaces
+- **Subject**: exactly `status_request.subject`, ignoring surrounding spaces. Case-insensitive
 - **Body**: contains SECRET_1
 
 It is answered at the next check, in every state after the first arming. It does not restart the
