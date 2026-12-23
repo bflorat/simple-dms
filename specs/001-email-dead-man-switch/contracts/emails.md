@@ -14,12 +14,12 @@ Every email is sent from the service account as plain UTF-8 text, with a unique 
 | Status reply | Monitored person | Theirs | State of the switch, time remaining, deadline, last proof of life, next alert, last successful mailbox reading, current errors, and whether the last configuration was rejected. Never names recipients |
 | Mailbox warning | Monitored person | Theirs | Time of the failure, a redacted error, and that the final email is on hold |
 | Delivery interrupted | Monitored person | Theirs | Which recipients had already been contacted, and that the switch is now disarmed |
-| Recipient rehearsal | Each selected recipient | Theirs | That this is a test and the monitored person is fine, decryption instructions, how to give the code back, and the encrypted test PDF |
-| Configuration applied | Monitored person | Theirs | Names of the changed settings without their values, the switch's status, and the timing values and deadline now in effect |
-| Configuration error | Monitored person | Theirs | Names of the settings in error, and that the previous configuration stays in use |
+| Recipient rehearsal | Each selected recipient | Theirs | That this is a test and the monitored person is fine, decryption instructions, the recipient's note if any, how to give the code back, and the encrypted test PDF |
+| Configuration applied | Monitored person | Theirs | Names of the changed settings without their values, the switch's status, the timing values and deadline now in effect, and a notice if no recipient is configured |
+| Configuration error | Monitored person | Theirs | Names of the settings in error, and that the previous configuration stays in use. If all recipients were removed: that the previous ones will still receive the final email unless the switch is disarmed |
 | Message error | Monitored person | Theirs | That the final message does not match SECRET_2 and must be sealed again. Sent at most once per mailbox warning interval |
 | Rehearsal report | Monitored person | Theirs | Each recipient's code and any failure, or why the recipient rehearsal was refused |
-| Final | Each recipient | Theirs | Who the message is from, decryption instructions, and the encrypted PDF |
+| Final | Each recipient | Theirs | Who the message is from, decryption instructions, the recipient's note if any, and the encrypted PDF |
 
 ## Rules
 
@@ -49,6 +49,10 @@ Text for recipients uses the word "passphrase", never the label SECRET_2.
 2. Open it with a web browser or any PDF reader.
 3. Enter the passphrase exactly as it was given, including capital letters and spaces.
 4. If it does not open, try another free PDF reader.
+
+These instructions are built in and translated. If the recipient has a `note`, it follows them
+under a translated heading such as "Note from Alex", exactly as written. It never replaces them and
+is never shown to another recipient.
 
 ## Proof of life
 

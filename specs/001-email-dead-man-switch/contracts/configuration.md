@@ -40,6 +40,7 @@ secret = "blue horse"            # SECRET_1: may be simple, but never SECRET_2
 [[recipients]]
 address = "sam@example.org"
 language = "de"
+note = "Die Passphrase liegt im blauen Umschlag."   # optional, sent unencrypted
 
 [timing]
 countdown = "14d"
@@ -86,7 +87,11 @@ The `[timing]` values shown are the defaults, and each can be omitted.
   SECRET_1, SECRET_2 or SECRET_3, and is not translated. If omitted, a translated default is used.
 - `proof_of_life.subject`, `rehearsal.subject` and `status_request.subject` are not empty and are
   different. The last two do not contain all the words of the first.
-- There is at least one recipient, and recipient addresses are unique.
+- `[[recipients]]` can be omitted while preparing the configuration. At least one recipient is
+  required to arm, and while the switch is `armed` or `delivering`. Recipient addresses are unique.
+- `note` is optional for each recipient. It has 1 to 1000 characters, can have several lines, does
+  not contain SECRET_1, SECRET_2 or SECRET_3, and is not translated. It is sent unencrypted, so it
+  should not make SECRET_2 easy for someone else to find.
 - The service account's address differs from the monitored person's and all recipients' addresses.
 - Languages: `en`, `fr`, `es`, `de`, `it`, `pt`, `nl`, `pl`, `cs`, `ro`, `sv`, `da`, `el`, `uk`,
   `tr`, `zh_CN`, `ja`, `ko`. The default is `en`.

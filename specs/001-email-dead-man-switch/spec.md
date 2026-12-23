@@ -6,23 +6,19 @@
 
 **Status**: Draft
 
-**Input**: User description: "CLI dead man's switch that sends a final encrypted email after a
-configurable time without proof of life, preceded by several alert emails. There are three email
-roles: (1) the service account, used by simple-dms to send all emails and receive proofs of life;
-(2) the monitored person, who receives alerts and warnings and sends proofs of life; (3) one or more
-recipients, who are contacted only by the final email. A proof of life is an email from the
-monitored person to the service account whose body contains a preconfigured secret. The secret never
-appears in any email sent by the tool. Bounces and automatic replies are ignored. If the service
-account mailbox cannot be read, the tool warns the monitored person by email, logs the error and
-keeps retrying; the final email is held until a mailbox check succeeds. Checks are run periodically
-by a systemd timer, with no permanent process, and catch up after downtime. The final message is
-encrypted at setup with a passphrase shared with recipients in advance; neither the passphrase nor
-the plaintext is stored by the tool. The final email never contains the passphrase and includes
-decryption instructions using free, widely available tools. All CLI output and email text is
-internationalized, with English as fallback, in 20 languages: English, French, Spanish, German,
-Italian, Portuguese, Dutch, Polish, Czech, Romanian, Swedish, Danish, Greek, Ukrainian, Turkish,
-Arabic, Hindi, Simplified Chinese, Japanese, Korean. The language is configurable for the monitored
-person and for each recipient; the user's own message is not translated."
+**Input**: Summary of the user's request, updated 2026-12-23. The original description is in the
+first version of this file (commit `48a67c8`).
+
+simple-dms is a command-line dead man's switch. It sends a final encrypted email when the monitored
+person has given no proof of life for a configurable time, after several alerts. It uses three kinds
+of email address:
+
+1. **Service account**: sends all emails and receives those of the monitored person.
+2. **Monitored person**: receives alerts and warnings, and sends proofs of life, status requests and
+   rehearsal requests.
+3. **Recipients**: receive only the final email and recipient rehearsals. There can be any number of
+   them, including none while the configuration is being prepared. At least one is required to arm
+   the switch.
 
 ## Names of the Secrets
 
@@ -34,18 +30,34 @@ other design documents.
 | **SECRET_1** | Proof-of-life secret | Monitored person only | Proving they are alive, and requesting the status or a recipient rehearsal, by email |
 | **SECRET_2** | PDF passphrase | Monitored person and recipients | Opening the final and rehearsal PDFs. Never sent by email |
 | **SECRET_3** | Service account password | Monitored person only | Reading and sending email from the service account |
-| **K8S_1** | Kubernetes Secret `simple-dms` | – | Holds the configuration supplied by the user (SECRET_1, SECRET_2, SECRET_3) and the encrypted final message |
+| **K8S_1** | Kubernetes Secret `simple-dms` | – | Holds the configuration supplied by the user: the settings, with SECRET_1, SECRET_2 and SECRET_3, and the encrypted final message |
 | **K8S_2** | Kubernetes Secret `simple-dms-active` | – | Holds the last valid copy of K8S_1, saved by the tool |
 
 People who can read K8S_1 or K8S_2 in the cluster can also read SECRET_1, SECRET_2 and SECRET_3.
+
+## States of the Switch
+
+The **switch** is the dead man's switch itself: one installation of simple-dms. **Arming** it starts
+the countdown to the final email. Until then, it sends no alert and no final email, so everything
+can be prepared and tested safely. The switch is always in one of these states:
+
+| State | Meaning | How it is reached |
+|-------|---------|-------------------|
+| **Disarmed** | No countdown is running. No alert or final email is sent | Initial state; when the user disarms the switch; or after a proof of life received during final delivery |
+| **Armed** | The countdown is running. Alerts are sent as the deadline approaches, and each proof of life restarts the countdown | When the user arms the switch |
+| **Delivering** | The deadline has passed and the final email is being sent to each recipient | Automatically, once the deadline has passed and the required notice has been given |
+| **Delivered** | The final email has been sent to every recipient and cannot be recalled | Automatically, after the last successful send |
+
+From "disarmed" or "delivered", only arming the switch again starts a new countdown.
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Deliver the final message (Priority: P1)
 
-The monitored person configures the switch and SECRET_2 (the PDF passphrase), enters a final
-message, and arms it. If they give no proof of life before the deadline, each recipient receives the
-encrypted message with instructions for reading it.
+The monitored person writes the settings, including SECRET_2 (the PDF passphrase), and encrypts the
+final message with SECRET_2 on their own computer. The settings and the encrypted message together
+form the **configuration**, stored in K8S_1. They then arm the switch. If they give no proof of life
+before the deadline, each recipient receives the encrypted message with instructions for reading it.
 
 **Why this priority**: This is the purpose of the product. Nothing else has value without it.
 
@@ -55,25 +67,34 @@ SECRET_2.
 
 **Acceptance Scenarios**:
 
-1. **Given** a valid configuration including SECRET_2, **When** the user enters a final message and
-   arms the switch, **Then** the countdown starts and the message is stored only in encrypted form.
-2. **Given** an armed switch whose deadline has passed and whose required notice has been given,
+1. **Given** a final message written by the user, **When** they encrypt it with SECRET_2 on their
+   own computer, **Then** they obtain an encrypted message to add to the configuration, and the
+   readable message is never sent to the cluster.
+2. **Given** a valid configuration containing the settings and the encrypted final message, **When**
+   the user arms the switch, **Then** the countdown starts.
+3. **Given** an armed switch whose deadline has passed and whose required notice has been given,
    **When** a check reads the mailbox and finds no valid proof of life, **Then** every recipient
    receives the encrypted message and decryption instructions.
-3. **Given** a final email that was accepted for one recipient but failed for another, **When** the
+4. **Given** a final email that was accepted for one recipient but failed for another, **When** the
    retry interval has passed, **Then** only the failed recipient is retried.
-4. **Given** a missing or invalid setting, **When** the user tries to arm the switch, **Then**
+5. **Given** a missing or invalid setting, **When** the user tries to arm the switch, **Then**
    arming is refused with an error naming the setting.
-5. **Given** a final email already sent to all recipients, **When** further checks run, **Then** no
+6. **Given** a final email already sent to all recipients, **When** further checks run, **Then** no
    more emails are sent, except replies to status requests.
-6. **Given** an armed switch, **When** the user changes any setting, including durations, to another
+7. **Given** an armed switch, **When** the user changes any setting, including durations, to another
    valid value, **Then** it takes effect immediately, without arming again: checks, alerts, warnings
    and the deadline all follow the new values.
-7. **Given** a configured title for the final email, **When** it is sent, **Then** every recipient
+8. **Given** a configured title for the final email, **When** it is sent, **Then** every recipient
    sees exactly that title. **Given** none, **Then** each sees the default title in their language.
-8. **Given** an armed switch, **When** a duration is shortened so that the new deadline has already
+9. **Given** an armed switch, **When** a duration is shortened so that the new deadline has already
    passed, **Then** the monitored person receives a new alert, and the final email waits for the
    full minimum notice.
+10. **Given** a configuration without recipients that is otherwise valid, **When** the user prepares
+    the switch, **Then** the configuration is accepted, but arming is refused with an error saying
+    that a recipient is needed.
+11. **Given** a note configured for one recipient, **When** the final email or a recipient
+    rehearsal is sent, **Then** only that recipient sees the note, exactly as written, after the
+    decryption instructions.
 
 ---
 
@@ -286,6 +307,11 @@ command, and verify that the deadline has not moved.
   again. A duplicate is preferable to a lost message.
 - **SECRET_1 split or reformatted by the email client**: line wrapping and HTML formatting do not
   prevent recognition of SECRET_1.
+- **No recipient configured**: the configuration is accepted before arming, so that it can be
+  prepared in advance. Arming is refused.
+- **All recipients removed while armed or during final delivery**: the change is rejected like an
+  invalid configuration. The previous recipients stay in use, and the error email says so and
+  explains that only disarming stops the final email.
 - **SECRET_1 present in the user's texts**: arming is refused if SECRET_1 appears in any
   user-supplied text that would be sent unencrypted.
 - **Recipient rehearsal failing for one recipient**: the others are still sent, and the failure is
@@ -311,20 +337,25 @@ command, and verify that the deadline has not moved.
 
 **Setup and control**
 
-- **FR-001**: Users MUST be able to configure the service account, one monitored person, one or more
-  recipients, their languages, the display time zone, SECRET_1, SECRET_2, the title of the final
-  email, the proof-of-life, rehearsal and status titles, the minimum status reply interval, and
-  every timing value: countdown duration, number and times of alerts, minimum notice period, check
-  interval, retry interval, mailbox warning interval and mailbox search period.
+- **FR-001**: Users MUST be able to configure the service account, one monitored person, any number
+  of recipients, including none while preparing, their languages and optional notes, the display
+  time zone, SECRET_1, SECRET_2, the title of the final email, the proof-of-life, rehearsal and
+  status titles, the minimum status reply interval, and every timing value: countdown duration,
+  number and times of alerts, minimum notice period, check interval, retry interval, mailbox warning
+  interval and mailbox search period.
 - **FR-002**: The system MUST validate the whole configuration, including access to the service
   account for reading and sending, before arming.
 - **FR-003**: Users MUST be able to arm, disarm, query and rehearse the switch from the command
   line.
-- **FR-004**: The system MUST encrypt the final message at setup with SECRET_2, and MUST NOT store
-  the plaintext message. SECRET_2 MUST be stored only in the protected configuration. Arming MUST be
-  refused if it is not the one used to encrypt the final message.
+- **FR-004**: The system MUST let the user encrypt the final message with SECRET_2 on their own
+  computer, before it is added to the configuration, and MUST NOT store the plaintext message.
+  SECRET_2 MUST be stored only in the protected configuration. Arming MUST be refused if it is not
+  the one used to encrypt the final message.
 - **FR-037**: Encrypting MUST be refused, listing the characters concerned, if the final message
   contains any that recipients would not see correctly.
+- **FR-050**: A configuration without recipients MUST be accepted while the switch is disarmed or
+  delivered. Arming without a recipient MUST be refused. While the switch is armed or delivering, a
+  change that removes all recipients MUST be rejected as an invalid change (FR-038, FR-039).
 - **FR-005**: The system MUST NOT accept SECRET_1, SECRET_2 or SECRET_3 as command-line arguments.
 - **FR-006**: SECRET_1, SECRET_2, SECRET_3, the stored state and the encrypted message MUST be
   readable only by the tool and by the people who administer its environment.
@@ -376,6 +407,11 @@ command, and verify that the deadline has not moved.
   in every recipient's email, without translation. If it is not set, a default title in each
   recipient's language MUST be used. A title that contains SECRET_1, SECRET_2 or SECRET_3 MUST be
   refused, because titles are not encrypted.
+- **FR-051**: Users MUST be able to add an optional note for each recipient. It MUST appear only in
+  that recipient's final and rehearsal emails, after the decryption instructions and without
+  replacing them, exactly as written and without translation. A note that contains SECRET_1,
+  SECRET_2 or SECRET_3 MUST be refused, because the text of an email is not encrypted. Notes MUST
+  NOT appear in logs.
 - **FR-017**: The system MUST track delivery separately for each recipient, retry failures after the
   configured retry interval, and never record a failed send as successful.
 - **FR-018**: Recipients MUST NOT see each other's addresses.
@@ -449,9 +485,10 @@ command, and verify that the deadline has not moved.
 
 **Configuration changes**
 
-- **FR-038**: When the configuration or final message changes, the system MUST validate the whole of
-  it, including the match between SECRET_2 and the final message, before using it. Until then, and
-  if it is invalid, the last valid configuration MUST stay in use, even after a restart.
+- **FR-038**: When any part of the configuration changes, whether the settings or the encrypted
+  final message, the system MUST validate the whole of it, including the match between SECRET_2 and
+  the final message, before using it. Until then, and if it is invalid, the last valid configuration
+  MUST stay in use, even after a restart.
 - **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After an
   invalid one, they MUST receive an error email and the error MUST be logged. Each change MUST be
   notified once, without revealing any secret.
@@ -464,15 +501,18 @@ command, and verify that the deadline has not moved.
 
 ### Key Entities
 
-- **Switch**: the countdown and its state (disarmed, armed, delivering, delivered), deadline, last
-  proof of life, last successful check and last error.
+- **Switch**: the countdown and its state (see [States of the Switch](#states-of-the-switch)),
+  deadline, last proof of life, last successful check and last error.
 - **Service account**: the mailbox that sends all emails and receives proofs of life.
 - **Monitored person**: the person whose proof of life is expected; has one address and a language.
-- **Recipient**: a person who receives the final email; has an address, a language and a delivery
-  status.
+- **Recipient**: a person who receives the final email; has an address, a language, an optional
+  note and a delivery status.
 - **Proof of life**: a valid email from the monitored person, with its mailbox reception time.
 - **Alert**: a scheduled reminder, relative to the deadline, with its sending status.
-- **Final message**: the encrypted content and its creation date.
+- **Configuration**: the settings, including SECRET_1, SECRET_2 and SECRET_3, and the encrypted
+  final message. The user supplies them together in K8S_1.
+- **Final message**: the text for the recipients, encrypted by the user before it is added to the
+  configuration, and its creation date.
 - **Recipient rehearsal**: a one-time test for one recipient, with a random code. It is not kept.
 
 ## Success Criteria *(mandatory)*

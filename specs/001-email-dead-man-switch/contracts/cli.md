@@ -36,11 +36,15 @@ any, is not deleted.
 `run` does not exit on errors 1, 3 and 4: it logs them and continues.
 
 A recipient rehearsal returns 1 if any send fails, and 3 if `final.pdf` or `final.check` is missing
-or does not match SECRET_2, or `ADDRESS` is not a configured recipient.
+or does not match SECRET_2, no recipient is configured, or `ADDRESS` is not one of them.
+
+Without recipients, `rehearse` shows only the monitored person's emails and says that no recipient
+is configured. `status` says so too.
 
 ## `arm` refuses when
 
 - the configuration is invalid (see [configuration.md](./configuration.md));
+- no recipient is configured;
 - no sealed message exists, or it does not match SECRET_2;
 - reading any configured folder or authenticating for sending fails;
 - SECRET_1, SECRET_2 or SECRET_3 appears in text that would be sent unencrypted;
@@ -54,4 +58,4 @@ final email beyond the deadline.
 
 Stable keys: `status`, `status_reason`, `armed_at`, `last_proof_at`, `deadline`, `next_alert_at`,
 `earliest_final_at`, `last_check_at`, `last_mailbox_success_at`, `timing`, `config_rejected`,
-`deliveries`, `last_errors`. Keys are not translated.
+`recipient_count`, `deliveries`, `last_errors`. Keys are not translated.

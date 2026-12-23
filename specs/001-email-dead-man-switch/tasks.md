@@ -48,7 +48,7 @@ priority, so US7 and US8 (P2) come before US5 and US6 (P3).
 ### Tests
 
 - [ ] T005 [P] Create the controllable clock and in-memory fake mailbox and sender in `tests/fakes.py`
-- [ ] T006 [P] Write tests for every rule, default and error message in contracts/configuration.md, including secrets made of digits or present in the tool's texts, unknown keys and file permissions, in `tests/contract/test_configuration.py`
+- [ ] T006 [P] Write tests for every rule, default and error message in contracts/configuration.md, including no recipients, secrets made of digits or present in the tool's texts, unknown keys and file permissions, in `tests/contract/test_configuration.py`
 - [ ] T007 [P] Write tests for state validation, atomic writes, interruption at each write step, missing or corrupt files and lock timeout in `tests/unit/test_state.py`
 - [ ] T008 [P] Write tests for event format, information events on stdout, error events on stderr, file output, omission of routine and repeated events from the file, and redaction in `tests/unit/test_events.py`
 - [ ] T009 [P] Write tests for language selection, system-language use before configuration and English fallback in `tests/unit/test_i18n.py`
@@ -81,7 +81,7 @@ the clock past the deadline, then open the received PDF with SECRET_2.
 
 - [ ] T017 [P] [US1] Write tests for PDF encryption, wrong SECRET_2, exact text recovery with `pypdf`, refused characters, extra fonts and every `final.check` mismatch in `tests/unit/test_sealed.py`
 - [ ] T018 [P] [US1] Write tests for every final-send condition in data-model.md "Decision for one check", alone and combined, including clock errors and the minimum notice, in `tests/unit/test_engine_final.py`
-- [ ] T019 [P] [US1] Write tests for the alert, final and message-error emails against contracts/emails.md, including a configured title with accents and the translated default, in `tests/contract/test_emails_final.py`
+- [ ] T019 [P] [US1] Write tests for the alert, final and message-error emails against contracts/emails.md, including a configured title with accents, the translated default, and a recipient's note shown only to them, in `tests/contract/test_emails_final.py`
 - [ ] T020 [P] [US1] Write tests for `init`, `seal`, `arm`, `check` and `run`, including every `arm` refusal and its late-alert warning, in `tests/contract/test_cli_delivery.py`
 - [ ] T021 [P] [US1] Write tests for full delivery, partial failure and retry, interruption before and after each send, mismatch at delivery, recipients added or removed during delivery, silence after delivery, delivery within two check intervals (SC-002) and a normal check within 30 seconds in `tests/integration/test_delivery.py`
 - [ ] T022 [P] [US1] Write tests for the check interval, recovery from expected errors, exit on unexpected ones and termination during a send in `tests/unit/test_loop.py`
@@ -126,11 +126,11 @@ verify that only valid ones move the deadline.
 > `status` and `disarm` belong to US5 but are needed before a real switch is armed (Constitution
 > Principle IV).
 
-- [ ] T037 [P] [US5] Write tests for valid, invalid and unreadable changes, SECRET_2 and PDF mismatch, rejected login, temporary network failure, interruption at each step, restart after a rejected change, immediate effect of each setting, longer and shorter durations while armed, a new deadline already passed (new alert and full notice required), a timing change during delivery, single notification, unavailable or refusing Kubernetes API, digest mismatch and absence of SECRET_1, SECRET_2 and SECRET_3 on the volume in `tests/integration/test_active_config.py`
-- [ ] T038 [P] [US5] Write tests for `status` in each state, its stable JSON keys, rejected configuration and errors, and for `disarm` in each state, in `tests/contract/test_cli_status.py`
+- [ ] T037 [P] [US5] Write tests for valid, invalid and unreadable changes, removal of all recipients in each state and after `disarm`, SECRET_2 and PDF mismatch, rejected login, temporary network failure, interruption at each step, restart after a rejected change, immediate effect of each setting, longer and shorter durations while armed, a new deadline already passed (new alert and full notice required), a timing change during delivery, single notification, unavailable or refusing Kubernetes API, digest mismatch and absence of SECRET_1, SECRET_2 and SECRET_3 on the volume in `tests/integration/test_active_config.py`
+- [ ] T038 [P] [US5] Write tests for `status` in each state and without recipients, its stable JSON keys, rejected configuration and errors, and for `disarm` in each state, in `tests/contract/test_cli_status.py`
 - [ ] T039 [US5] Add the "Configuration applied" and "Configuration error" emails to `src/simple_dms/messages.py`, with tests in `tests/contract/test_emails_config.py` written first
 - [ ] T040 [US5] Implement the active configuration (research.md R10) in `src/simple_dms/active.py` and the update of K8S_2 in `src/simple_dms/kube.py`, tested against a local HTTPS server in `tests/integration/test_kube.py` written first, recalculating data-model.md `State.timing` and `State.deadline` and restarting alerts after a timing change, following data-model.md `active.json` fields `active_digest`, `rejected_digest` and `notified_digest`, and use it in `src/simple_dms/check.py` and `src/simple_dms/cli.py` (depends on T036, T039)
-- [ ] T041 [US5] Implement `status` and `disarm` in `src/simple_dms/cli.py` (depends on T040)
+- [ ] T041 [US5] Implement `status` and `disarm`, which clears data-model.md `active.json` field `rejected_digest`, in `src/simple_dms/cli.py` (depends on T040)
 
 ### Packaging
 
@@ -182,9 +182,9 @@ the report.
 ### Tests for User Story 7
 
 - [ ] T052 [P] [US7] Write tests for code format and uniqueness, SECRET_2 mismatch, failure for one recipient, and absence of codes from emails to recipients and from logs in `tests/unit/test_rehearsal.py`
-- [ ] T053 [P] [US7] Write tests for the rehearsal and report emails, including `Reply-To` and the test marker, in `tests/contract/test_emails_rehearsal.py`
+- [ ] T053 [P] [US7] Write tests for the rehearsal and report emails, including `Reply-To`, the test marker and each recipient's own note, in `tests/contract/test_emails_rehearsal.py`
 - [ ] T054 [P] [US7] Write tests for exact title matching, missing SECRET_1, replies to alerts, several waiting requests, repeated checks with a mail server clock ahead, a request received while sending is suspended, interruption, and requests while disarmed or delivering in `tests/integration/test_rehearsal_request.py`
-- [ ] T055 [P] [US7] Write tests for `rehearse --recipients` and `--recipient`, their confirmation and exit codes in `tests/contract/test_cli_rehearsal.py`
+- [ ] T055 [P] [US7] Write tests for `rehearse --recipients` and `--recipient`, their confirmation, exit codes and refusal without recipients in `tests/contract/test_cli_rehearsal.py`
 
 ### Implementation for User Story 7
 
@@ -219,7 +219,7 @@ deadline has not moved.
 
 **Independent Test**: Run each form of `rehearse` on a test switch and verify that no recipient is contacted.
 
-- [ ] T064 [P] [US5] Write tests for `rehearse` and `rehearse --send`, including the absence of contact with recipients and an unchanged state, in `tests/contract/test_cli_control.py`
+- [ ] T064 [P] [US5] Write tests for `rehearse` and `rehearse --send`, including the absence of contact with recipients, an unchanged state and a configuration without recipients, in `tests/contract/test_cli_control.py`
 - [ ] T065 [US5] Implement `rehearse` and `rehearse --send` in `src/simple_dms/cli.py`, and document them in `README.md`
 
 **Checkpoint**: All functions are available in English

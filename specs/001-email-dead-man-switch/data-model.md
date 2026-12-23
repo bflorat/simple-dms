@@ -67,13 +67,18 @@ Kubernetes API. The persistent volume holds no secret.
 
 When the user's files differ from `active_digest`:
 
-1. Validate them offline, including `final.check`, then test reading and sending.
+1. Validate them offline, including `final.check`, then test reading and sending. If the status is
+   `armed` or `delivering`, or the state exists but cannot be read, a configuration without
+   recipients is invalid.
 2. If valid, set `active_digest`, use them immediately, save them in K8S_2 and send the
    confirmation.
 3. If invalid, or if the mail server rejects the login, keep the previous files from K8S_2, log
    `config_error` and send the error using that configuration.
 4. After a temporary network failure, keep the previous files and try again after the retry
    interval.
+
+`disarm` clears `rejected_digest`, so that files rejected only because they have no recipient are
+validated again at the next check.
 
 If saving to K8S_2 fails, checks continue with the valid files from K8S_1, the error is logged and
 shown by `status`, and saving is retried after the retry interval. Files read from K8S_1 or K8S_2
