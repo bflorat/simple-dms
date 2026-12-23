@@ -218,7 +218,7 @@ deadline has not moved.
 
 **Independent Test**: Run each form of `dry-run` on a test switch and verify that no recipient is contacted.
 
-- [ ] T062 [P] [US5] Write tests for `dry-run` and `dry-run --send`, including the absence of contact with recipients, an unchanged state, and a configuration without recipients, in `tests/contract/test_cli_control.py`
+- [ ] T062 [P] [US5] Write tests for `dry-run` and `dry-run --send`, including the absence of contact with recipients, an unchanged state, a configuration without recipients, and an error message instead of dates when the switch has never been armed, is disarmed, or has no state on the user's computer, in `tests/contract/test_cli_control.py`
 - [ ] T063 [US5] Implement `dry-run` and `dry-run --send` in `src/simple_dms/cli.py`, and document them in `README.md`
 
 **Checkpoint**: All functions are available in English

@@ -60,7 +60,8 @@ Use only your own addresses.
    kubectl exec -it deploy/simple-dms -- simple-dms status
    ```
 
-   **Expected**: test emails reach only the monitored address, then the status is `armed` with a
+   **Expected**: test emails reach only the monitored address, with a message instead of dates because the switch
+   has never been armed. Then the status is `armed` with a
    deadline in 30 minutes.
 
 | Scenario | Action | Expected result |

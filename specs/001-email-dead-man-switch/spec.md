@@ -412,9 +412,11 @@ command, and verify that the deadline has not moved.
 - **FR-003**: Users MUST be able to arm and disarm the switch, start a dry run or a recipient
   rehearsal, and display its status, from the command line.
 - **FR-058**: A dry run MUST display every scheduled alert and the final email of each recipient,
-  with the dates of the current countdown or, if there is none, as if the switch were armed now,
-  and, only if requested, send them to the monitored person, marked as a test. It MUST NOT contact
-  recipients or change the countdown.
+  with the dates of the current countdown, and, only if requested, send them to the monitored
+  person, marked as a test. If no countdown is running, for example because the switch has never
+  been armed, it MUST NOT invent dates: it MUST display an error message saying so, and show the
+  emails with that message in place of the dates. It MUST NOT contact recipients or change the
+  countdown.
 - **FR-004**: The system MUST let the user encrypt the final message with SECRET_2 on their own
   computer, before it is added to the configuration, and MUST NOT store the plaintext message.
   Encrypting MUST be refused if SECRET_2 appears in the settings, including titles and notes, or if
