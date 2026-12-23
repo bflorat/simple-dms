@@ -52,7 +52,7 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
 | `retry_login_at` | time or null | After a refused login, when the tool may log in again, for reading or sending |
 | `last_check_at` | time or null | Last check, successful or not. Not changed by a check stopped by a clock error, so that the next one detects it too |
 | `last_mailbox_success_at` | time or null | Last successful mailbox reading |
-| `last_errors` | object | Latest unresolved error for `config`, `mailbox`, `sending` and `clock` |
+| `last_errors` | object | Latest unresolved error for `config`, `mailbox`, `sending` and `clock`, each with the time it was first seen |
 | `deliveries` | list of Delivery | One entry per recipient, created when delivery starts and kept until the next arming |
 
 **Delivery**: `address`, `status` (`pending`, `sending`, `sent`), `attempts`, `sent_at`,
@@ -128,7 +128,7 @@ email can be sent.
 
 Kubernetes can take about a minute to show an updated K8S_2 in the pod. The first check that finds
 no usable files therefore only records the error in `last_errors` and does nothing else. The switch
-becomes `failed` if the next check finds none either.
+becomes `failed` if a later check, at least 2 minutes after the first, finds none either.
 
 While the status is `failed`, checks only compare the user's files with `failed_files_digest`. They
 do not log in, send anything or write `state.json`, so the pod becomes not ready. If the files
@@ -139,7 +139,7 @@ differ, the tool validates them once, including the login:
 - if the server cannot be reached, the status stays `failed` and the tool tries again after the
   retry interval;
 - otherwise, the status stays `failed`, `failed_files_digest` and `status_reason` are updated, and
-  the error is logged.
+  the error is logged. No new email is sent, even after another refused login.
 
 `arm` also leaves `failed` if all its tests succeed. `disarm` only changes `status_before_failure`
 to `disarmed`.
@@ -149,8 +149,8 @@ because they have no recipient are validated again at the next check.
 
 If saving to K8S_2 fails, checks continue with the valid files from K8S_1, the error is logged and
 shown by `status`, and saving is retried after the retry interval. Files read from K8S_1 or K8S_2
-are used only if they match `active_digest`; if neither matches in two consecutive checks, the
-switch becomes `failed`.
+are used only if they match `active_digest`; if neither matches, the switch becomes `failed` after
+the delay above.
 
 Every setting applies as soon as the new files become active. If `config_digest` differs from
 `active_digest` while the switch is `armed`, the tool restarts the countdown in a single state

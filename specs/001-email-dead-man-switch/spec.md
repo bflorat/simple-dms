@@ -593,11 +593,12 @@ command, and verify that the deadline has not moved.
   check interval, retry interval or maximum retry interval is not shorter than the countdown, or
   the maximum retry interval is shorter than the retry interval.
 - **FR-029**: Every valid configuration change, including durations, MUST take effect immediately,
-  without arming again. If the switch is armed, any such change, whatever the setting, MUST restart
-  the countdown: the deadline becomes the time the change takes effect plus the countdown duration,
-  and the alerts start again. The final email therefore always follows a new alert and the full
-  minimum notice. An invalid change, or applying an identical configuration again, MUST NOT restart
-  it. A change made during final delivery MUST NOT stop the delivery.
+  without arming again, or as soon as the clock is right if it is behind the last check. If the
+  switch is armed, any such change, whatever the setting, MUST restart the countdown: the deadline
+  becomes the time the change takes effect plus the countdown duration, and the alerts start again.
+  The final email therefore always follows a new alert and the full minimum notice. An invalid
+  change, or applying an identical configuration again, MUST NOT restart it. A change made during
+  final delivery MUST NOT stop the delivery.
 
 **Configuration changes**
 
@@ -610,12 +611,13 @@ command, and verify that the deadline has not moved.
   This state MUST be stored, so that it survives a restart, and nothing more MUST be done: no
   login, alert, reply or final email. The error MUST be logged and shown by the status command.
   After a refused login, the system MUST first try once to warn the monitored person by email,
-  using the previous configuration. Only deploying other files that are valid and whose login is
-  accepted, or arming the switch, MUST end this state. If the switch was armed, the countdown MUST
-  then restart in full. A mail server that cannot be reached is not a refusal, and an invalid
-  change does not make the switch failed while the last valid copy can be used. Before the first
-  arming, there is no stored state: the refusal is logged, the warning is attempted once and
-  nothing more is done until one of the same user actions.
+  using the previous configuration. If the switch is already failed, another refusal MUST NOT send
+  a new warning. Only deploying other files that are valid and whose login is accepted, or arming
+  the switch, MUST end this state. If the switch was armed, the countdown MUST then restart in
+  full. A mail server that cannot be reached is not a refusal, and an invalid change does not make
+  the switch failed while the last valid copy can be used. Before the first arming, there is no
+  stored state: the refusal is logged, the warning is attempted once and nothing more is done until
+  one of the same user actions.
 - **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After
   an invalid one, they MUST receive an error email and the error MUST be logged. FR-061 defines the
   cases where this email is attempted only once or cannot be sent. Each change MUST be notified
@@ -652,8 +654,8 @@ command, and verify that the deadline has not moved.
   before the deadline or when a valid proof of life is available.
 - **SC-002**: With working email services and notice already given, all recipients are sent the
   final email within two check intervals after the deadline.
-- **SC-003**: 100% of simulated outages and restarts resume without user action and without
-  repeating an alert or a confirmed final send.
+- **SC-003**: 100% of simulated outages and restarts resume without user action, except when the
+  switch is failed (FR-061), and without repeating an alert or a confirmed final send.
 - **SC-004**: At least 9 out of 10 non-technical testers with SECRET_2 can read the final message
   within 15 minutes, using only the email's instructions.
 - **SC-005**: A user with an existing service account can configure, dry-run and arm the switch in
