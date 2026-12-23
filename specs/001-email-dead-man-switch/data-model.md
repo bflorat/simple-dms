@@ -106,14 +106,16 @@ When the user's files differ from `active_digest`:
 
 1. Validate them offline, including the checksum of `final.pdf` and the absence of a `passphrase`
    setting, then test reading and sending. If the status is `armed` or `delivering`, or the state
-   exists but cannot be read, a configuration without recipients is invalid.
+   exists but cannot be read, a configuration without recipients is invalid. When the status is
+   `failed`, this rule uses `status_before_failure`.
 2. If valid, set `active_digest`, use them immediately, save them in K8S_2 and send the
    confirmation.
 3. If invalid, keep the previous files from K8S_2, log `config_error` and send the error using that
    configuration.
 4. If the mail server refuses the login, for reading or sending, the switch becomes `failed` (see
-   below). Before the first arming, there is no state: only set `rejected_digest`, log the error
-   and try to send it.
+   below). Before the first arming, there is no state: set `rejected_digest`, log the error and, if
+   a previous configuration exists, try once to send it. Set `notified_digest` even if this fails,
+   so that no later check logs in to retry it.
 5. After a temporary network failure, keep the previous files and try again after the retry
    interval.
 
@@ -121,7 +123,12 @@ When the user's files differ from `active_digest`:
 or when neither K8S_1 nor K8S_2 provides usable files. The tool writes `status`, `status_reason`,
 `status_before_failure` and `failed_files_digest` in a single write, then logs `switch_failed`.
 After a refused login, it also tries once to send the error email using the previous configuration,
-and never retries it. When no files are usable, no email can be sent.
+and never retries it: `notified_digest` is set even if sending fails. When no files are usable, no
+email can be sent.
+
+Kubernetes can take about a minute to show an updated K8S_2 in the pod. The first check that finds
+no usable files therefore only records the error in `last_errors` and does nothing else. The switch
+becomes `failed` if the next check finds none either.
 
 While the status is `failed`, checks only compare the user's files with `failed_files_digest`. They
 do not log in, send anything or write `state.json`, so the pod becomes not ready. If the files
@@ -142,7 +149,8 @@ because they have no recipient are validated again at the next check.
 
 If saving to K8S_2 fails, checks continue with the valid files from K8S_1, the error is logged and
 shown by `status`, and saving is retried after the retry interval. Files read from K8S_1 or K8S_2
-are used only if they match `active_digest`; if neither matches, the switch becomes `failed`.
+are used only if they match `active_digest`; if neither matches in two consecutive checks, the
+switch becomes `failed`.
 
 Every setting applies as soon as the new files become active. If `config_digest` differs from
 `active_digest` while the switch is `armed`, the tool restarts the countdown in a single state
@@ -208,13 +216,14 @@ A new countdown clears `alerts_sent` and `first_alert_at`.
 
 ## Decision for one check
 
-1. Take the lock and load the state. If the status is `failed` and the user's files match
-   `failed_files_digest`, stop here. If the mounted files have changed, process them as described
-   in "Active configuration", then load the active configuration. If the switch is or becomes
-   `failed`, stop. If the state cannot be read, log the error and stop, without overwriting the
-   file.
-2. If the clock is earlier than `last_check_at`, record the error once in `last_errors`, leave
-   `last_check_at` unchanged and stop.
+1. Take the lock and load the state. Before anything else, if the clock is earlier than
+   `last_check_at`, record the error once in `last_errors`, leave `last_check_at` unchanged and
+   stop. No configuration is applied with a wrong clock, because the new deadline would be too
+   early.
+2. If the status is `failed` and the user's files match `failed_files_digest`, stop here. If the
+   mounted files have changed, process them as described in "Active configuration", then load the
+   active configuration. If the switch is or becomes `failed`, stop. If the state cannot be read,
+   log the error and stop, without overwriting the file.
 3. If the status is `disarmed` or `delivered`, read the new emails, unless waiting (see "Waiting
    after a failure"). Only status requests are handled; proofs of life are logged as rejected
    because the switch is not armed. If reading fails, wait as in step 5, without sending a warning.
@@ -247,7 +256,8 @@ A new countdown clears `alerts_sent` and `first_alert_at`.
 
 Arming sets `mailbox_positions` to the latest email in each folder. Arming, disarming and starting
 the final delivery clear `pending_confirmation_at`. Arming also clears `pending_interruption_at`
-and sets `last_check_at` to the current time, which ends a clock error.
+and sets `last_check_at` to the current time, which ends a clock error. If the clock is earlier
+than `last_check_at`, `arm` first shows both times and asks for confirmation.
 
 ### Waiting after a failure
 

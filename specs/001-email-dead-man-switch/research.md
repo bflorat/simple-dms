@@ -214,9 +214,11 @@ extra dependency only for date formatting).
 
 ## R7. Clock errors
 
-**Decision**: If the current time is earlier than the last recorded check, report an error and send
-nothing. A clock that jumps forward cannot be detected reliably, so time synchronization on the
-cluster nodes is a documented requirement.
+**Decision**: If the current time is earlier than the last recorded check, report an error, send
+nothing and apply no configuration change. This compares the node's clock with `last_check_at` and
+contacts no time service: the tool must not contact a service the user has not configured. A clock
+that jumps forward cannot be detected reliably, so time synchronization on the cluster nodes is a
+documented requirement.
 
 **Residual risk**: A forward jump after an alert could shorten the notice period.
 

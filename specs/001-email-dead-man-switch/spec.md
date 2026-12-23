@@ -356,7 +356,8 @@ command, and verify that the deadline has not moved.
 - **Missing or corrupt state**: an error is reported and the final email is not sent.
 - **System clock earlier than the last recorded check**: an error is reported and no alert or final
   email is sent until the clock is consistent. If the clock had jumped forward by mistake, arming
-  the switch again ends the error at once.
+  the switch again ends the error at once, after showing both times and asking for confirmation.
+  Meanwhile, no configuration change is applied, because its deadline would be wrong.
 - **Two checks running at once**: only one acts, so no email is duplicated.
 - **Interruption during a send**: if it is unknown whether a final email was accepted, it is sent
   again. A duplicate is preferable to a lost message.
@@ -529,7 +530,7 @@ command, and verify that the deadline has not moved.
 **Operation**
 
 - **FR-020**: Checks MUST run automatically at the configured interval, and resume after a restart
-  or downtime without user action.
+  or downtime without user action, except when the switch is failed (FR-061).
 - **FR-021**: All emails MUST be sent from the service account.
 - **FR-022**: SECRET_1, SECRET_2 and SECRET_3 MUST NOT appear in any email sent by the tool, log or
   command output.
@@ -570,7 +571,8 @@ command, and verify that the deadline has not moved.
 - **FR-057**: The status MUST be available both from the command line and by email. The command
   MUST show at least everything the email reply contains, in every state, and MUST NOT change the
   countdown or need SECRET_1. It MUST also show the timing values in effect and the delivery status
-  of each recipient.
+  of each recipient. If no configuration can be read, it MUST show the settings as unavailable, in
+  the system language if supported, or in English.
 - **FR-044**: An email that meets the proof-of-life conditions, including SECRET_1, and whose title
   is the configured status title, in uppercase or lowercase, MUST receive a reply with the content
   listed in User Story 8. Without SECRET_1, it MUST be rejected and logged, without a reply.
@@ -611,10 +613,13 @@ command, and verify that the deadline has not moved.
   using the previous configuration. Only deploying other files that are valid and whose login is
   accepted, or arming the switch, MUST end this state. If the switch was armed, the countdown MUST
   then restart in full. A mail server that cannot be reached is not a refusal, and an invalid
-  change does not make the switch failed while the last valid copy can be used.
-- **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After an
-  invalid one, they MUST receive an error email and the error MUST be logged. Each change MUST be
-  notified once, without revealing any secret.
+  change does not make the switch failed while the last valid copy can be used. Before the first
+  arming, there is no stored state: the refusal is logged, the warning is attempted once and
+  nothing more is done until one of the same user actions.
+- **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After
+  an invalid one, they MUST receive an error email and the error MUST be logged. FR-061 defines the
+  cases where this email is attempted only once or cannot be sent. Each change MUST be notified
+  once, without revealing any secret.
 
 **Mailbox reading**
 

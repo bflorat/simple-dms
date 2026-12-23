@@ -11,7 +11,7 @@ Program: `simple-dms`. Results go to stdout and errors to stderr, including erro
 |---------|----------|
 | `init` | Creates a commented configuration file, readable only by its owner. Never overwrites an existing file. Run on the user's computer. |
 | `seal FILE [--output PDF]` | Reads the final message from a UTF-8 file. Asks for SECRET_2 twice without displaying it, encrypts the message and writes the PDF (`final.pdf` by default) and its verification file (`final.check`). Refuses characters that the PDF cannot display correctly, and lists them. Refuses if the PDF is larger than 700 KiB, or if SECRET_2 breaks a rule of [configuration.md](./configuration.md#rules). Run on the user's computer. |
-| `arm` | Validates everything, tests reading and sending, makes it the active configuration, creates the state if needed and starts a countdown. If already armed, asks for confirmation, then restarts the countdown with the current settings. Also ends a clock error, and leaves the `failed` state. |
+| `arm` | Validates everything, tests reading and sending, makes it the active configuration, creates the state if needed and starts a countdown. If already armed, asks for confirmation, then restarts the countdown with the current settings. Also ends a clock error, after showing both times and asking for confirmation, and leaves the `failed` state. |
 | `disarm` | Cancels all pending sends. The loop continues but does nothing. |
 | `status [--json]` | Shows everything in the status reply of [emails.md](./emails.md): state, time remaining, deadline, last proof of life, next alert, last successful mailbox reading and current errors. Also shows the timing in effect, earliest final send, delivery to each recipient, whether the latest configuration was rejected and, after refused logins, their number and the time of the next attempt. If the switch is `failed`, says so first, with the reason and what to do. Does not change the countdown. |
 | `run` | Repeats checks at the configured interval until stopped. This is the container's default command. On a termination signal, finishes the current send, then exits. |
@@ -76,6 +76,10 @@ any, is not deleted.
 | 5 | The lock was not obtained within 60 seconds |
 
 `run` does not exit on errors 1, 3 and 4: it logs them and continues.
+
+When the switch is `failed`, `check` returns 3 and `status` returns 0. If no configuration can be
+read, `status` shows the settings as unavailable, in the system language if supported, or in
+English.
 
 A recipient rehearsal returns 1 if any send fails, and 3 if `final.pdf` or `final.check` is
 missing, SECRET_2 does not match them, there is no terminal, the command runs in a pod, no
