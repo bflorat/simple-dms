@@ -98,7 +98,12 @@ The `[timing]` values shown are the defaults, and each can be omitted.
   date, which would block the email that contains it.
 - SECRET_1, SECRET_2 and SECRET_3 are refused if they appear in any text that the tool sends, in any
   language, or in user-supplied text such as names, addresses and titles.
-- SECRET_2 has 16 to 127 printable ASCII characters. After changing it, run `seal` again.
+- SECRET_2 has 16 to 127 printable ASCII characters, so no accented letters. After changing it, run
+  `seal` again.
+- SECRET_2 also has at least 8 different characters and at least three of these categories:
+  lowercase, uppercase, digits, other characters (including spaces). It does not contain the
+  monitored person's name or any configured email address, ignoring case. For example, "Seven green
+  boats cross 4 rivers" is accepted. These complexity rules do not apply to SECRET_1 or SECRET_3.
 - SECRET_1 and SECRET_2 are different, and neither contains the other, ignoring case and spaces.
 - Every rule about SECRET_2 is checked by `seal` and recipient rehearsals, because the pod does not
   know SECRET_2. After changing a title or note, run `seal` again before deploying.

@@ -373,6 +373,12 @@ command, and verify that the deadline has not moved.
   asking for it. Encrypting MUST ask for it twice and refuse two different values. The tool MUST
   NOT accept it in any other way, and MUST NOT store or display it. The switch MUST work without
   it, and a configuration that contains it as a setting MUST be refused as invalid.
+- **FR-056**: Encrypting MUST be refused if SECRET_2 is not complex enough. It MUST have at least
+  16 characters, including at least 8 different ones, and at least three of these four categories:
+  lowercase letters, uppercase letters, digits, and other characters, including spaces. It MUST NOT
+  contain the name or an email address given in the settings, ignoring case. The error MUST list
+  the rules that are not met, without displaying SECRET_2. These rules do not apply to SECRET_1 or
+  SECRET_3.
 - **FR-037**: Encrypting MUST be refused, listing the characters concerned, if the final message
   contains any that recipients would not see correctly.
 - **FR-050**: A configuration without recipients MUST be accepted while the switch is disarmed or

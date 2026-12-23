@@ -41,7 +41,7 @@ Use only your own addresses.
    accents, and paste SECRET_2 twice when asked (see
    [configuration.md](./contracts/configuration.md#secret_2)). **Expected**: `final.pdf` and
    `final.check` are created, and a message in Arabic is refused. With two different values, or a
-   value shorter than 16 characters, the command is refused.
+   value that is too short or too simple, the command is refused and lists the rules not met.
 4. Copy `deploy/overlays/example` to `deploy/overlays/test`, add `config.toml`, `final.pdf` and
    `final.check` to it, and set the namespace and image. Then deploy:
 
