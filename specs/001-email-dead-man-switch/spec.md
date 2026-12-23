@@ -95,7 +95,8 @@ SECRET_2.
    **When** a check reads the mailbox and finds no valid proof of life, **Then** every recipient
    receives the encrypted message and decryption instructions.
 4. **Given** a final email that was accepted for one recipient but failed for another, **When** the
-   retry interval has passed, **Then** only the failed recipient is retried.
+   retry interval has passed (or the longer wait of FR-059), **Then** only the failed recipient is
+   retried.
 5. **Given** a missing or invalid setting, **When** the user tries to arm the switch, **Then**
    arming is refused with an error naming the setting.
 6. **Given** a final email already sent to all recipients, **When** further checks run, **Then** no
@@ -193,7 +194,8 @@ absence of a final email, then restore access and verify normal behavior.
 **Acceptance Scenarios**:
 
 1. **Given** an armed switch, **When** a check cannot read the mailbox, **Then** the error is
-   logged, the monitored person is warned by email and reading is retried after the retry interval.
+   logged, the monitored person is warned by email and reading is retried after the retry interval,
+   or later if the login was refused (FR-059).
 2. **Given** an outage that continues, **When** further checks fail, **Then** at most one warning is
    sent per configured warning interval.
 3. **Given** a passed deadline and an unreadable mailbox, **When** checks run, **Then** the final
@@ -237,6 +239,9 @@ contacted.
 5. **Given** an armed switch, **When** the new configuration is invalid, or its encrypted message is
    missing or damaged, **Then** the previous one stays in use, the error is logged and the monitored
    person is told by email.
+6. **Given** a new configuration whose login the mail server refuses, **When** it is deployed,
+   **Then** the user is warned and everything stops: no login, alert or final email, until they
+   deploy other files or arm the switch again.
 
 ---
 
@@ -316,12 +321,13 @@ command, and verify that the deadline has not moved.
    configuration was rejected.
 2. **Given** a valid status request before the deadline, **When** it is answered, **Then** the
    countdown and the alerts are unchanged.
-3. **Given** a passed deadline and a final email that has not started to be sent, **When** a check
-   finds a valid status request, **Then** it counts as a proof of life: the final email is not sent,
-   the countdown restarts, and the reply says so.
-4. **Given** a final email already sent to some recipients but not all, **When** a check finds a
-   valid status request, **Then** it counts as a proof of life: the remaining sends are cancelled,
-   the switch is disarmed, and the reply says so.
+3. **Given** a passed deadline and a final delivery that has not started, **When** a check finds a
+   valid status request, **Then** it counts as a proof of life: the final email is not sent, the
+   countdown restarts, and the reply says so.
+4. **Given** a final delivery that has started but is not complete, even if no recipient has
+   received the final email yet, **When** a check finds a valid status request, **Then** it counts
+   as a proof of life: the remaining sends are cancelled, the switch is disarmed, and the reply
+   says so.
 5. **Given** a final email already sent to all recipients, **When** a check finds a valid status
    request, **Then** the reply says that the message has been delivered, and nothing else changes.
 6. **Given** a status request without SECRET_1 or from another address, **When** a check runs,
@@ -345,7 +351,8 @@ command, and verify that the deadline has not moved.
   reveal the message of a living person.
 - **Missing or corrupt state**: an error is reported and the final email is not sent.
 - **System clock earlier than the last recorded check**: an error is reported and no alert or final
-  email is sent until the clock is consistent.
+  email is sent until the clock is consistent. If the clock had jumped forward by mistake, arming
+  the switch again ends the error at once.
 - **Two checks running at once**: only one acts, so no email is duplicated.
 - **Interruption during a send**: if it is unknown whether a final email was accepted, it is sent
   again. A duplicate is preferable to a lost message.
@@ -374,6 +381,10 @@ command, and verify that the deadline has not moved.
   which must never be entered there.
 - **Temporary failure while validating a new configuration**: the last valid configuration stays in
   use and validation is retried; this is not reported as an invalid configuration.
+- **New configuration refused at login**: everything stops, even if the refusal is temporary or the
+  previous configuration still works (FR-061). If the previous password no longer works either, the
+  warning cannot be emailed: it appears in the logs and the status command, and the pod is reported
+  as not ready.
 - **No valid configuration yet**: the error is logged and shown by the status command, but cannot be
   emailed.
 - **Proof of life without `simple-dms` and `OK` in its title**: it is rejected and logged. The title
@@ -396,7 +407,8 @@ command, and verify that the deadline has not moved.
   account for reading and sending, before arming.
 - **FR-003**: Users MUST be able to arm and disarm the switch, start a dry run or a recipient
   rehearsal, and display its status, from the command line.
-- **FR-058**: A dry run MUST display every scheduled alert and the final email of each recipient
+- **FR-058**: A dry run MUST display every scheduled alert and the final email of each recipient,
+  with the dates of the current countdown or, if there is none, as if the switch were armed now,
   and, only if requested, send them to the monitored person, marked as a test. It MUST NOT contact
   recipients or change the countdown.
 - **FR-004**: The system MUST let the user encrypt the final message with SECRET_2 on their own
@@ -478,9 +490,9 @@ command, and verify that the deadline has not moved.
 - **FR-059**: When the mail server refuses the login, for reading or sending, the system MUST wait
   before logging in again for either. The wait MUST start at the retry interval and double after
   each consecutive refusal, up to the configured maximum retry interval. Attempts MUST never stop
-  completely. A successful login of the kind that was refused, arming, or a new valid configuration
-  MUST end the wait. The status command MUST show the number of refusals and the time of the next
-  attempt.
+  completely, except in the case of FR-061. A successful login of the kind that was refused,
+  arming, or a new valid configuration MUST end the wait. The status command MUST show the number
+  of refusals and the time of the next attempt.
 - **FR-014**: Alerts, warnings, proof-of-life confirmations, status replies, delivery interruption
   notices, configuration notices and dry-run emails MUST be sent only to the monitored person.
 
@@ -500,8 +512,9 @@ command, and verify that the deadline has not moved.
   replacing them, exactly as written and without translation. A note that contains SECRET_1,
   SECRET_2 or SECRET_3 MUST be refused, because the text of an email is not encrypted. Notes MUST
   NOT appear in logs.
-- **FR-017**: The system MUST track delivery separately for each recipient, retry failures after the
-  configured retry interval, and never record a failed send as successful.
+- **FR-017**: The system MUST track delivery separately for each recipient, retry failures after
+  the configured retry interval or later if the login was refused (FR-059), and never record a
+  failed send as successful.
 - **FR-018**: Recipients MUST NOT see each other's addresses.
 - **FR-019**: Once the final email has been sent to all recipients, the system MUST send nothing
   more automatically until the user explicitly arms it again, except replies to status requests and
@@ -583,7 +596,13 @@ command, and verify that the deadline has not moved.
 - **FR-038**: When any part of the configuration changes, whether the settings or the encrypted
   final message, the system MUST validate the whole of it, including that the encrypted message is
   undamaged, before using it. Until then, and if it is invalid, the last valid configuration MUST
-  stay in use, even after a restart.
+  stay in use, even after a restart. The only exception is FR-061.
+- **FR-061**: If the mail server refuses the login of a new configuration, for reading or sending,
+  the system MUST try to warn the monitored person once by email, using the previous configuration,
+  then stop everything: no login, alert, reply or final email. The error MUST be logged and shown
+  by the status command. Only deploying other files whose login is accepted, or arming the switch,
+  MUST end the stop. If the switch was armed, the countdown MUST then restart in full. A mail
+  server that cannot be reached is not a refusal.
 - **FR-039**: After a valid change, the monitored person MUST receive a confirmation email. After an
   invalid one, they MUST receive an error email and the error MUST be logged. Each change MUST be
   notified once, without revealing any secret.

@@ -74,7 +74,8 @@ Use only your own addresses.
 | Wrong title | Send SECRET_1 with the title `simple-dms`, then `OK` | The deadline does not move |
 | Missing SECRET_1 | Reply without SECRET_1 | The deadline does not move |
 | Unreadable mailbox | Block the pod's access to the IMAP server, for example with a NetworkPolicy, and wait past the deadline | One warning per 10 minutes, and no final email |
-| Refused login | Revoke the app password, then watch `status` for 15 minutes | The time between attempts goes from 1 to 2, then 4 minutes, and stays there. With a new password in `config.toml`, applying the overlay restores access immediately |
+| Refused login | Revoke the app password, then watch `status` for 15 minutes | The time between attempts goes from 1 to 2, then 4 minutes, and stays there. With a new valid password in `config.toml`, applying the overlay restores access and restarts the countdown |
+| New password refused | Put a wrong password in `config.toml`, then apply | One warning email arrives, `status` shows that everything is stopped, no further login is attempted, and the pod becomes not ready within 15 minutes. With the right password, applying the overlay restarts everything |
 | Recovery | Restore access | The final email is sent once the notice period has passed |
 | Final title | Set `final.subject` before the final email is sent | The recipient's email has exactly that title |
 | Decryption | Open `message.pdf` on a computer and a phone | SECRET_2 reveals the exact message |

@@ -51,7 +51,7 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
 | `last_check_at` | time or null | Last check, successful or not. Not changed by a check stopped by a clock error, so that the next one detects it too |
 | `last_mailbox_success_at` | time or null | Last successful mailbox reading |
 | `last_errors` | object | Latest unresolved error for `config`, `mailbox`, `sending` and `clock` |
-| `deliveries` | list of Delivery | One entry per recipient, created when delivery starts |
+| `deliveries` | list of Delivery | One entry per recipient, created when delivery starts and kept until the next arming |
 
 **Delivery**: `address`, `status` (`pending`, `sending`, `sent`), `attempts`, `sent_at`,
 `last_error`.
@@ -98,6 +98,7 @@ configuration files. They show whether the files have changed, without revealing
 | `active_digest` | text or null | Digest of the files in use, whether read from K8S_1 or K8S_2 |
 | `rejected_digest` | text or null | Digest of the last rejected files |
 | `notified_digest` | text or null | Digest of the last configuration, applied or rejected, for which the monitored person was sent an email. If it differs from the latest one, the email still has to be sent |
+| `stopped_at` | time or null | When everything stopped because the mail server refused the login of a new configuration |
 
 When the user's files differ from `active_digest`:
 
@@ -106,13 +107,28 @@ When the user's files differ from `active_digest`:
    exists but cannot be read, a configuration without recipients is invalid.
 2. If valid, set `active_digest`, use them immediately, save them in K8S_2 and send the
    confirmation.
-3. If invalid, or if the mail server rejects the login, keep the previous files from K8S_2, log
-   `config_error` and send the error using that configuration.
-4. After a temporary network failure, keep the previous files and try again after the retry
+3. If invalid, keep the previous files from K8S_2, log `config_error` and send the error using that
+   configuration.
+4. If the mail server refuses the login, for reading or sending, stop everything (see below).
+5. After a temporary network failure, keep the previous files and try again after the retry
    interval.
 
-`disarm` clears `rejected_digest`, so that files rejected only because they have no recipient are
-validated again at the next check.
+**Stop after a refused login**: the tool sets `rejected_digest` and `stopped_at` in a single write,
+logs `switch_stopped`, and tries once to send the error email using the previous configuration.
+This email is never retried. While `stopped_at` is set, checks do nothing except compare the user's
+files with `rejected_digest`. If they differ, even if they are the previous files again, the tool
+validates them once, including the login:
+
+- if they are valid, it restarts the countdown if the switch is `armed`, then clears `stopped_at`. In
+  this order, an interruption can only repeat the restart, never skip it;
+- if the server cannot be reached, it stays stopped and tries again after the retry interval;
+- otherwise, it stays stopped, updates `rejected_digest`, and the logs and `status` show the error.
+
+`arm` also clears `stopped_at` if all its tests succeed. `disarm` works but does not clear it. While
+stopped, `state.json` is not written, so the pod becomes not ready.
+
+Unless everything is stopped, `disarm` clears `rejected_digest`, so that files rejected only
+because they have no recipient are validated again at the next check.
 
 If saving to K8S_2 fails, checks continue with the valid files from K8S_1, the error is logged and
 shown by `status`, and saving is retried after the retry interval. Files read from K8S_1 or K8S_2
@@ -147,8 +163,12 @@ only a fixed `reason`, `folder` and `uid`, and nothing copied from the email.
 Events: `armed`, `disarmed`, `check_started`, `check_finished`, `proof_accepted`,
 `confirmation_sent`, `email_rejected`, `alert_sent`, `mailbox_failed`, `warning_sent`,
 `final_started`, `final_sent`, `final_cancelled`, `rehearsal_sent`, `rehearsal_refused`,
-`status_sent`, `email_sent`, `config_applied`, `config_error`, `send_failed`, `login_refused`, `state_error`,
-`clock_error`.
+`status_sent`, `email_sent`, `config_applied`, `config_error`, `switch_stopped`, `send_failed`,
+`login_refused`, `state_error`, `clock_error`.
+
+`mailbox_failed`, `login_refused`, `send_failed`, `rehearsal_refused`, `config_error`,
+`switch_stopped`, `state_error` and `clock_error` have the level `error`; all others have `info`. A
+refused login is recorded as `login_refused` in addition to `mailbox_failed` or `send_failed`.
 
 Every attempt to send an email records its result: `send_failed` with its `email_type` and the
 error, or a success event. `email_sent` is the success event of the types that have no event of their
@@ -175,8 +195,10 @@ A new countdown clears `alerts_sent` and `first_alert_at`.
 
 ## Decision for one check
 
-1. Take the lock. If the mounted files have changed, process them as described in "Active
-   configuration". Then load the active configuration and the state. On error, record it and stop.
+1. Take the lock. If `stopped_at` is set and the mounted files match `rejected_digest`, stop here.
+   If the mounted files have changed, process them as described in "Active configuration". Then
+   load the active configuration and the state. On error, record it once and stop, so that
+   `state.json` is not written again and the pod becomes not ready.
 2. If the clock is earlier than `last_check_at`, record the error once in `last_errors`, leave
    `last_check_at` unchanged and stop.
 3. If the status is `disarmed` or `delivered`, read the new emails, unless waiting (see "Waiting
@@ -210,7 +232,8 @@ A new countdown clears `alerts_sent` and `first_alert_at`.
 10. Save the state and log the result.
 
 Arming sets `mailbox_positions` to the latest email in each folder. Arming, disarming and starting
-the final delivery clear `pending_confirmation_at`. Arming also clears `pending_interruption_at`.
+the final delivery clear `pending_confirmation_at`. Arming also clears `pending_interruption_at`
+and sets `last_check_at` to the current time, which ends a clock error.
 
 ### Waiting after a failure
 

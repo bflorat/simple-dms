@@ -56,7 +56,7 @@ arguments, logs or output; safe after an interruption at any point
 | II. Security and Privacy | Pass | Pass with one justified deviation | Message encrypted at setup by an established library; verified TLS; redacted logs. One recorded deviation on the file permissions of K8S_1 and K8S_2, see Complexity Tracking. |
 | III. Test-First | Pass | Pass | Line and branch coverage measured on every test run: 98% minimum overall, 100% for critical modules. Clock, mailbox and sender are injected, so all behavior is testable without waiting or real email. |
 | IV. Observability | Pass | Pass | JSON Lines event log, `status` command, status by email and readiness probe, see [contracts/cli.md](./contracts/cli.md). |
-| V. Trigger Safety and Robustness | Pass | Pass | Final-send conditions are held in one pure function; state is written atomically; `dry-run` never contacts recipients, and `rehearse` does so only after confirmation; an invalid configuration change never replaces the last valid one; a valid one restarts the countdown, so a new alert and the full minimum notice are always required. |
+| V. Trigger Safety and Robustness | Pass | Pass with one justified deviation | Final-send conditions are held in one pure function; state is written atomically; `dry-run` never contacts recipients, and `rehearse` does so only after confirmation; an invalid configuration change never replaces the last valid one; a valid one restarts the countdown, so a new alert and the full minimum notice are always required. One recorded deviation on a new configuration whose login is refused, see Complexity Tracking. |
 
 The tool updates K8S_2 through the Kubernetes API. This is accepted under Principle I because it
 keeps secrets out of the volume and its backups (Principle II), needs no dependency, and normal
@@ -133,7 +133,7 @@ src/simple_dms/
 tests/
 ├── check_coverage.py    # Requires 100% for critical modules
 ├── unit/
-├── integration/         # Local TLS SMTP server and scripted IMAP server
+├── integration/         # Local TLS SMTP server and scripted IMAP server, run_mail_servers.py
 └── contract/            # CLI, configuration, emails and translations
 ```
 
@@ -175,6 +175,7 @@ All text goes through `gettext` from the start, so step 5 adds only catalogs.
 | K8S_2 cannot be updated | Checks continue with K8S_1, the error is logged and saving is retried. |
 | Provider limits frequent logins | The default interval of 5 minutes means 288 logins a day for reading. It is a setting. |
 | Provider blocks the account after refused logins | The wait doubles after each refusal, up to 6 hours, for reading and sending together (FR-059). |
+| New configuration refused at login, even temporarily | Everything stops, so the final email would not be sent (FR-061). One warning email is attempted, and logs, `status` and the readiness probe report it. The README asks the user to check `status` after every change of password. |
 | Password expired or revoked, especially after the person's death | The final email stays on hold without a time limit, because a proof of life could be waiting. Warnings and `status` report it. The README recommends an app password that does not expire. |
 | State volume lost | `check` fails with an explicit error and sends nothing. Back up the volume. |
 | Cluster lost permanently | Not covered, as stated in the spec's assumptions. |
@@ -184,3 +185,4 @@ All text goes through `gettext` from the start, so step 5 adds only catalogs.
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
 | Principle II requires secret files to be accessible only to their owner. Files mounted from K8S_1 and K8S_2 belong to root and are readable by the pod's group (`0440`). | A non-root container can read a mounted Secret only through its group. Only the simple-dms process runs in the pod, so no other user gains access. | Running as root with mode `0400` would follow the rule literally but give the process far more privileges. |
+| Principle V requires that a temporary failure never needs user action. If the mail server refuses the login of a new configuration, even temporarily, everything stops until the user acts (FR-061). | The user chose this on 2026-12-23. It happens only just after they deploy a change, when they are available, and it avoids repeated logins to an account that may be blocked. | Retrying the new configuration automatically follows the principle, but needs its own waiting rules and stored state. |

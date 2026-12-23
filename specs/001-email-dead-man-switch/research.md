@@ -80,7 +80,8 @@ doubles after each refusal, up to `max_retry_interval` (6 hours by default), as 
 because both use the same account. Any error reply to the login command counts as a refusal, even
 one that the server calls temporary. A server that cannot be reached is retried at the normal retry
 interval, because no login was refused. Attempts never stop completely: after a temporary problem,
-the switch must recover without user action (Constitution Principle V).
+the switch must recover without user action (Constitution Principle V). The only exception is a new
+configuration whose login is refused (R10).
 
 **Successful logins**: A check every 5 minutes means 288 logins a day for reading, instead of about
 2,900 with the first choice of 30 seconds. The user chose this on 2026-12-23. In return, a
@@ -300,6 +301,11 @@ monitored person is told the result by email.
 last valid configuration must be stored outside its memory. K8S_2 keeps SECRET_1 and SECRET_3 out
 of the persistent volume and its backups. The same validation detects a damaged encrypted message
 while the user can still correct it.
+
+**Refused login**: If the mail server refuses the login of a new configuration, the tool warns the
+user once and stops everything. The user chose this simple rule on 2026-12-23, instead of retrying
+the new configuration automatically. The user has just deployed it, so they are available to correct
+it. Until they do, the final email cannot be sent.
 
 **Immediate effect**: All settings, including durations, apply as soon as they are validated.
 Every valid change also restarts the countdown from that moment, at the user's request. One rule

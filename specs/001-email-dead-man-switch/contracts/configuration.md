@@ -133,6 +133,9 @@ Kustomize overlay after any change restarts the pod, which then validates the th
 - **Valid**: they become the active configuration, and the monitored person receives a confirmation.
 - **Invalid**: the previous configuration stays active, the error is logged and shown by `status`,
   and the monitored person receives an error email.
+- **Login refused by the mail server**: everything stops, including alerts and the final email. The
+  tool tries once to warn the monitored person. Correct the password and apply the overlay, or run
+  `arm` once the mail provider accepts the login again.
 
 See [data-model.md](../data-model.md#active-configuration-k8s_2).
 
