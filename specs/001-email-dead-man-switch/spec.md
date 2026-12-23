@@ -324,8 +324,14 @@ command, and verify that the deadline has not moved.
 - **All recipients removed while armed or during final delivery**: the change is rejected like an
   invalid configuration. The previous recipients stay in use, and the error email says so and
   explains that only disarming stops the final email.
-- **SECRET_1 present in the user's texts**: arming is refused if SECRET_1 appears in any
-  user-supplied text that would be sent unencrypted.
+- **Secret written by mistake in a text sent in clear**: the title of the final email, the notes to
+  recipients and the monitored person's name are not encrypted. If one of them contains SECRET_1 or
+  SECRET_3, arming is refused, and so is a configuration change. If one contains SECRET_2,
+  encrypting the message and rehearsing are refused on the user's computer.
+- **Malicious or malformed email**: an email whose title or body tries to inject commands, extra
+  headers or false log lines has no effect other than being compared with the expected title and
+  SECRET_1. An email that is too large, even from the monitored person, or that cannot be read, is
+  rejected and logged, and never stops the checks or prevents other emails from being read.
 - **Recipient rehearsal failing for one recipient**: the others are still sent, and the failure is
   reported. Nothing is retried automatically.
 - **Encrypted message damaged in the cluster**: if no undamaged copy of the last valid configuration
@@ -349,10 +355,10 @@ command, and verify that the deadline has not moved.
 
 - **FR-001**: Users MUST be able to configure the service account, one monitored person, any number
   of recipients, including none while preparing, their languages and optional notes, the display
-  time zone, SECRET_1, the title of the final email, the proof-of-life and status titles,
-  the minimum status reply interval, and every timing value: countdown duration, number and times
-  of alerts, minimum notice period, check interval, retry interval, mailbox warning interval and
-  mailbox search period.
+  time zone, SECRET_1, the title of the final email, the proof-of-life and status titles, the
+  minimum status reply interval, the maximum size of a received email, and every timing value:
+  countdown duration, number and times of alerts, minimum notice period, check interval, retry
+  interval, mailbox warning interval and mailbox search period.
 - **FR-002**: The system MUST validate the whole configuration, including access to the service
   account for reading and sending, before arming.
 - **FR-003**: Users MUST be able to arm, disarm, query and rehearse the switch from the command
@@ -386,6 +392,18 @@ command, and verify that the deadline has not moved.
   refused if they are the same or if one contains the other, ignoring case and spaces. SECRET_1 MAY
   be short and simple, but MUST contain letters, and MUST be recognized regardless of case.
 - **FR-008**: The system MUST ignore bounces and automatic replies.
+- **FR-053**: The system MUST treat everything in a received email as untrusted, including its
+  title, sender, other headers and body. It MUST only compare this content with expected values. It
+  MUST NOT execute or interpret it, follow its links, open its attachments, or copy it into an
+  email, a log, a command or command output. An email that cannot be read MUST be rejected without
+  affecting the other emails or the checks.
+- **FR-055**: The system MUST check the size of each email before downloading any of it, and MUST
+  reject and log an email larger than the configured maximum, 5 MiB by default, whoever sent it. It
+  MUST process emails one at a time, so that neither a large email nor a large number of emails can
+  exhaust its memory.
+- **FR-054**: The system MUST refuse line breaks and control characters in every setting used in an
+  email header, and MUST neutralize them in every external text that it logs or displays, such as
+  mail server errors.
 - **FR-042**: A proof of life MUST be accepted at any time while the switch is armed, whether or not
   an alert has been sent, and whether it is a new email or a reply. An email with the status title
   is the only exception (FR-045).

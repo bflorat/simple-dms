@@ -117,26 +117,46 @@ unattended, and more dependencies). It can be specified later if needed.
 1. Search by date, for emails from any sender received within the search period (2 days by default)
    and after the last UID examined. If the last successful reading is older than the period, or if
    the folder's `UIDVALIDITY` changed, search back to that reading, or to arming if it is later.
-2. Download only the headers and reception time. Reject automatic emails: `Auto-Submitted` other
-   than `no`, an empty `Return-Path`, a `multipart/report` type, or an automatic-reply `Precedence`
-   or `X-Autoreply` header.
+2. Ask the server for the size of each email (`RFC822.SIZE`) and its reception time, without
+   downloading it. Reject it if it is larger than `mailbox.max_email_size` (5 MiB by default).
+   Otherwise, download only the headers. Reject automatic emails: `Auto-Submitted` other than `no`,
+   an empty `Return-Path`, a `multipart/report` type, or an automatic-reply `Precedence` or
+   `X-Autoreply` header.
 3. Require exactly one `From` address, equal to the monitored person's, ignoring case.
 4. Use the title to determine the purpose, ignoring case: a status request if it equals
    `status_request.subject`, otherwise a proof of life if it contains every word of
    `proof_of_life.subject` (`simple-dms OK` by default) as whole words, in any order. Whole words
    prevent "token" from matching "OK". The titles of alerts contain these words, so replies do too.
-5. Only then, download the body (at most the first 1 MiB) and look for SECRET_1 in the decoded text
-   and HTML parts, after Unicode normalization and removal of all whitespace. The comparison ignores
-   case, because phones often capitalize the first letter.
+5. Only then, download the body and look for SECRET_1 in the decoded text and HTML parts, after
+   Unicode normalization and removal of all whitespace. The comparison ignores case, because phones
+   often capitalize the first letter.
 6. Use the server's reception time (`INTERNALDATE`), never the `Date` header, which the sender
    controls. A time in the future is limited to the current time.
 
 The latest valid reception time is kept, and a proof of life can only move the deadline later. The
-position in each folder advances only after its emails have been examined successfully.
+position in each folder advances only after its emails have been examined, whether accepted or
+rejected.
 
 Status requests are recognized by their `Message-ID`, or by folder, `UIDVALIDITY` and
 UID if they have none. Reception time is not used for this: with a mail server clock running ahead,
 it would make the same request look new at each check.
+
+**Untrusted content**: Anyone can write to the service account, so received emails are treated as
+hostile:
+
+| Threat | Protection |
+|--------|------------|
+| IMAP command injection | Commands contain only dates, numeric UIDs and configured folder names, which are quoted and cannot contain control characters. Nothing from an email is used in a command |
+| Header injection in sent emails | No title, address or text from a received email is copied into a sent one. Emails are built with Python's `EmailMessage` and its SMTP policy, which refuses line breaks in headers |
+| False log lines or terminal control codes | Rejections are logged with a fixed reason, the folder and the UID, never the title, sender or body. Events are encoded as ASCII-only JSON, which escapes line breaks and terminal codes. Mail server errors are shortened and cleaned before being logged, displayed or emailed |
+| Active content in HTML | `html.parser` only extracts text. Scripts, links, images and attachments are ignored, and nothing is downloaded |
+| Pattern injection | Titles are compared word by word, without building regular expressions from an email |
+| Very large or deeply nested emails | The size is checked before any download. Downloads also request at most that size, in case the announced one is wrong. An email with more than 64 KiB of headers or 100 MIME parts is rejected |
+| Very large number of emails | They are downloaded, examined and released one at a time |
+| Malformed or wrongly encoded emails | Any parsing error, including excessive nesting, rejects that email only. It counts as examined, so it cannot block the following checks |
+| Long or unusual `Message-ID` | Only its SHA-256 digest is stored |
+
+A connection failure is different: the email has not been examined, so it is read again later.
 
 **Rationale**: At one check every 30 seconds, downloading the same emails each time could exceed a
 provider's limits. The search goes further back after a long interruption because a proof of life

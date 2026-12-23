@@ -23,7 +23,7 @@ All times are stored in UTC as ISO 8601. Configuration fields are defined in
 | `first_alert_at` | time or null | When this countdown's first alert was accepted for delivery |
 | `last_mailbox_warning_at` | time or null | When the last mailbox warning was accepted |
 | `mailbox_positions` | object | For each folder: its `UIDVALIDITY` and the last UID examined |
-| `handled_requests` | list | Identifier and reception time of each handled status request, kept for the search period |
+| `handled_requests` | list | Identifier (digest of the `Message-ID`, or folder, `UIDVALIDITY` and UID) and reception time of each handled status request, kept for the search period |
 | `pending_status_at` | time or null | Reception time of a status request not answered yet |
 | `last_status_reply_at` | time or null | When the last status reply was attempted, successfully or not |
 | `pending_confirmation_at` | time or null | Reception time of an accepted proof of life whose confirmation has not been sent yet |
@@ -107,7 +107,8 @@ repetitions of the same error, which would otherwise fill the volume at one chec
 only to stderr.
 
 One JSON object per line: `time`, `level`, `event`, and optional `email_role`, `recipient`,
-`attempt`, `error` and `deadline`.
+`attempt`, `error`, `reason`, `folder`, `uid` and `deadline`. An `email_rejected` event has only a
+fixed `reason`, `folder` and `uid`, and nothing copied from the email.
 
 Events: `armed`, `disarmed`, `check_started`, `check_finished`, `proof_accepted`,
 `confirmation_sent`, `email_rejected`, `alert_sent`, `mailbox_failed`, `warning_sent`,

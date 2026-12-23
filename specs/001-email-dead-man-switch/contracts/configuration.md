@@ -57,6 +57,9 @@ mailbox_search_period = "2d"     # extended automatically after a longer interru
 subject = "A message from Alex"   # title of the final email; optional, not encrypted
 extra_fonts = []                 # needed for Chinese, Japanese or Korean messages
 
+[mailbox]
+max_email_size = "5MiB"           # larger emails are ignored; default
+
 [proof_of_life]
 subject = "simple-dms OK"         # default; each word must appear in the title, in any order
 
@@ -72,7 +75,9 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 - Durations are a positive whole number followed by `s`, `m`, `h` or `d`. A day is exactly 24 hours.
 - `alerts` contains at least one unique value, each shorter than `countdown`.
 - `minimum_notice`, `check_interval` and `retry_interval` are shorter than `countdown`.
+- `max_email_size` is a whole number followed by `KiB` or `MiB`, from `100KiB` to `20MiB`.
 - `timezone` is a valid IANA time zone name.
+- No setting contains control characters. Only `note` can contain line breaks.
 - SECRET_1 (`secret`) has at least 6 characters, not counting spaces, including at least 4 letters.
   It can be simple, for example "blue horse". Digits alone are refused because they could match a
   date, which would block the email that contains it.

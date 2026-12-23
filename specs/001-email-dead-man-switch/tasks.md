@@ -49,11 +49,11 @@ priority, so US7 and US8 (P2) come before US5 and US6 (P3).
 ### Tests
 
 - [ ] T005 [P] Create the controllable clock and in-memory fake mailbox and sender in `tests/fakes.py`
-- [ ] T006 [P] Write tests for every rule, default and error message in contracts/configuration.md, including no recipients, secrets made of digits or present in the tool's texts, unknown keys, file permissions, and a `passphrase` file or setting in the pod, in `tests/contract/test_configuration.py`
+- [ ] T006 [P] Write tests for every rule, default and error message in contracts/configuration.md, including no recipients, secrets made of digits or present in the tool's texts, unknown keys, line breaks and control characters in settings, file permissions, and a `passphrase` file or setting in the pod, in `tests/contract/test_configuration.py`
 - [ ] T007 [P] Write tests for state validation, atomic writes, interruption at each write step, missing or corrupt files and lock timeout in `tests/unit/test_state.py`
-- [ ] T008 [P] Write tests for event format, information events on stdout, error events on stderr, file output, omission of routine and repeated events from the file, and redaction in `tests/unit/test_events.py`
+- [ ] T008 [P] Write tests for event format, information events on stdout, error events on stderr, file output, omission of routine and repeated events from the file, redaction, and neutralized line breaks and terminal control codes in `tests/unit/test_events.py`
 - [ ] T009 [P] Write tests for language selection, system-language use before configuration and English fallback in `tests/unit/test_i18n.py`
-- [ ] T010 [P] Write tests for TLS, STARTTLS, certificate rejection, timeouts, authentication failure, one addressee per email and blocking of texts containing SECRET_1, SECRET_3 or, when known, SECRET_2 in `tests/integration/test_sender.py`, using a local `aiosmtpd` server with `trustme` certificates
+- [ ] T010 [P] Write tests for TLS, STARTTLS, certificate rejection, timeouts, authentication failure, refused line breaks in headers, hostile server error texts, one addressee per email and blocking of texts containing SECRET_1, SECRET_3 or, when known, SECRET_2 in `tests/integration/test_sender.py`, using a local `aiosmtpd` server with `trustme` certificates
 
 ### Implementation
 
@@ -110,9 +110,9 @@ verify that only valid ones move the deadline.
 
 ### Tests for User Story 2
 
-- [ ] T029 [P] [US2] Write tests for sender matching, titles (both words required, whole words, any order and case, replies to alerts in every language, status title), SECRET_1 recognition in text, HTML, wrapped and differently encoded bodies, several `From` addresses, bounces and each automatic-reply header in `tests/unit/test_proof.py`, with sample emails in `tests/fixtures/emails/`
+- [ ] T029 [P] [US2] Write tests for sender matching, titles (both words required, whole words, any order and case, replies to alerts in every language, status title), SECRET_1 recognition in text, HTML, wrapped and differently encoded bodies, several `From` addresses, bounces, each automatic-reply header, and every threat in the "Untrusted content" table of research.md R4 in `tests/unit/test_proof.py`, with sample emails in `tests/fixtures/emails/`
 - [ ] T030 [P] [US2] Create a scripted IMAP server over TLS in `tests/integration/imap_server.py`
-- [ ] T031 [US2] Write tests for read-only access, junk-folder detection, the 2-day search and its extension after a longer interruption, positions and `UIDVALIDITY` changes, header-only downloads and logged reason when the sender or title does not match, `INTERNALDATE` handling, the 1 MiB limit, timeouts, bad certificates and connection loss at each command in `tests/integration/test_mailbox.py` (depends on T030)
+- [ ] T031 [US2] Write tests for read-only access, junk-folder detection, the 2-day search and its extension after a longer interruption, positions and `UIDVALIDITY` changes, header-only downloads and logged reason when the sender or title does not match, `INTERNALDATE` handling, emails at, below and above the maximum size and never downloaded above it, a wrongly announced size, the header limit, many emails handled one at a time, a hostile email followed by a valid proof of life, commands free of email content, timeouts, bad certificates and connection loss at each command in `tests/integration/test_mailbox.py` (depends on T030)
 - [ ] T032 [P] [US2] Write tests for a proof of life sent before any alert, as a new email and as a reply, several in a row, the confirmation email and its failure and retry, repeated emails, emails received before arming, future reception times, proof after the deadline, during partial delivery and after delivery in `tests/integration/test_proof_of_life.py`
 
 ### Implementation for User Story 2

@@ -22,9 +22,9 @@ use.
 
 **Language/Version**: Python 3.12 or later
 
-**Primary Dependencies**: `fpdf2` (PDF) and `cryptography` (AES-256, used by fpdf2). Everything else
-uses the standard library: `imaplib`, `smtplib`, `email`, `ssl`, `hashlib`, `hmac`, `tomllib`,
-`json`, `gettext`, `argparse`, `fcntl`, `urllib`.
+**Primary Dependencies**: `fpdf2` (PDF) and `cryptography` (AES-256, used by fpdf2). Everything
+else uses the standard library: `imaplib`, `smtplib`, `email`, `html`, `ssl`, `hashlib`, `hmac`,
+`tomllib`, `json`, `gettext`, `argparse`, `fcntl`, `urllib`.
 
 **Storage**: K8S_1 for the TOML configuration and encrypted PDF with its verification file; K8S_2
 for the last valid copy of them; a local file for SECRET_2, never deployed; PersistentVolumeClaim
@@ -167,6 +167,7 @@ All text goes through `gettext` from the start, so step 5 adds only catalogs.
 | SECRET_2 lost by the user | Recipients can still open the current message. A new message needs a new SECRET_2, shared again. The README recommends keeping a copy. |
 | Characters that the PDF cannot display correctly | Sealing is refused and the characters are listed. Scripts needing complex layout are not supported. |
 | Pod stopped or failing | The tool cannot report that it is not running. The readiness probe marks the pod as not ready when checks stop, `status` shows the last check, and the README recommends a cluster alert on either condition. |
+| Malicious email sent to the service account | Received content is only compared, never executed, copied or logged. The size is checked before downloading, emails are handled one at a time, and an unreadable one is rejected without stopping the checks. See [R4](./research.md#r4-recognizing-a-proof-of-life). |
 | SECRET_1 guessed | The attacker can only delay the final email. Each unexpected proof-of-life confirmation reveals it. |
 | Duration shortened by mistake | The countdown restarts at the change, a new alert and the full minimum notice are always required, and the confirmation shows the new deadline. |
 | Automated process changing K8S_1 regularly, such as password rotation | Each change postpones the final email. The README warns against it, and each change is confirmed by email. |

@@ -24,6 +24,7 @@ Every email is sent from the service account as plain UTF-8 text, with a unique 
 - No email contains SECRET_1, SECRET_2 or SECRET_3. This is checked on the complete text just before
   sending; a match blocks the send and records an error. The pod does not know SECRET_2, so for
   SECRET_2 this check runs only on the user's computer.
+- Nothing from a received email is copied into a sent one, not even in replies and confirmations.
 - The title of the final email is `final.subject`, sent exactly as written, or a translated default.
   Every other title contains `simple-dms`. Only alert titles also contain every word of
   `proof_of_life.subject`, in all languages, for example "[simple-dms] OK? 3 days left", so that a
@@ -74,3 +75,9 @@ Sent by the monitored person to the service account:
 It is answered at the next check, in every state after the first arming. It does not restart the
 countdown, unless the deadline has passed and the final email has not yet been sent to everyone.
 Automatic emails are ignored.
+
+## Size limit
+
+Any received email larger than `mailbox.max_email_size` (5 MiB by default) is ignored and logged,
+even if it is a valid proof of life. The missing confirmation shows that it was not accepted. The
+limit includes attachments, so send proofs of life without photos or files.
