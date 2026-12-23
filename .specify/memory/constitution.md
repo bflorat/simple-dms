@@ -4,6 +4,10 @@ simple-dms is a dead man's switch: a command-line tool that sends a final encryp
 the user has not proved they are alive within a configured time. Before that, it can send several
 alert emails reminding the user to perform the proof-of-life action.
 
+simple-dms is a sensitive tool: it holds private information, and a mistake can be irreversible. It
+MUST be rock solid. When goals conflict, reliability and security take precedence over features,
+convenience and performance.
+
 ## Core Principles
 
 ### I. Simplicity and CLI-Only
@@ -11,8 +15,12 @@ alert emails reminding the user to perform the proof-of-life action.
 - All functionality MUST be exposed through the command line. Graphical and web interfaces are
   out of scope.
 - Features MUST NOT be built for hypothetical needs; each one MUST trace to an approved spec.
+- The tool MUST use as few dependencies as possible. The Python standard library MUST be used
+  whenever it is sufficient.
 - Each third-party runtime dependency MUST be justified in the plan that introduces it, including
-  why the Python standard library is insufficient.
+  why the standard library is insufficient, which dependencies it brings with it, and evidence that
+  it is actively maintained.
+- A runtime dependency that is no longer needed MUST be removed.
 - Commands MUST write results to stdout and errors to stderr, and MUST exit non-zero on failure.
 
 **Rationale**: The tool may need to run unattended for years. Every extra component is one more
@@ -55,7 +63,7 @@ Tests are the only opportunity to see it fail safely.
 
 **Rationale**: A switch that has silently stopped working looks exactly like one that is waiting.
 
-### V. Trigger Safety
+### V. Trigger Safety and Robustness
 
 - The final message MUST NOT be sent before the configured deadline has passed without a valid
   proof of life.
@@ -64,6 +72,10 @@ Tests are the only opportunity to see it fail safely.
 - Switch state MUST survive process restarts and reboots. Missing or corrupt state MUST be reported
   as an error and MUST NOT by itself trigger the final send.
 - A failed send MUST be retried and MUST NOT be recorded as successful.
+- A temporary failure (network, mail server, restart) MUST NOT require user action to recover.
+- Every network operation MUST have a timeout.
+- An interruption at any point MUST leave the switch in a valid state.
+- Every identified failure mode MUST have an automated test.
 - Invalid configuration MUST be rejected with an explicit error before the switch is armed.
 - A dry-run mode MUST let the user check alerts and the final send without contacting the final
   recipients.
@@ -102,4 +114,4 @@ tool's purpose. Both failures are unacceptable.
   recorded in the plan with its justification and the simpler alternative rejected. Principle III
   admits no deviation.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-22
+**Version**: 1.1.0 | **Ratified**: 2026-12-22 | **Last Amended**: 2026-12-23
