@@ -6,8 +6,8 @@ countdown.
 
 It runs as one small pod in Kubernetes and is controlled only from the command line.
 
-> **Not implemented yet:** dry runs, status by email and translations. All texts are in English for
-> now, whatever `language` says.
+> **Not implemented yet:** dry runs and translations. All texts are in English for now, whatever
+> `language` says.
 
 ## How it works
 
@@ -137,7 +137,19 @@ You receive a confirmation at the next check, 5 minutes later at most. **Without
 your proof of life was not accepted.** If you receive one that you did not cause, someone knows your
 secret: change it.
 
-**Show the status**, or cancel everything:
+**Ask for the status** from any device, with an email from your usual address to the service account:
+
+- title: exactly `simple-dms status` (uppercase or lowercase);
+- text: your proof-of-life secret.
+
+The reply shows the state of the switch, the time remaining, the next alert and any error. It is
+sent only to your configured address, at most every 5 minutes (`minimum_reply_interval`).
+
+A status request does not restart the countdown, with one exception: if the deadline has passed and
+the final email has not been sent to everyone yet, it counts as a proof of life. There is no reply
+if the switch is `failed`.
+
+**Show the status from the command line**, or cancel everything:
 
 ```bash
 kubectl -n simple-dms exec deploy/simple-dms -- simple-dms status

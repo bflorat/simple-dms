@@ -203,10 +203,10 @@ code displayed.
 **Independent Test**: Send a request, compare the reply with `simple-dms status`, and verify that the
 deadline has not moved.
 
-- [ ] T058 [P] [US8] Write tests for the status reply in each state except `failed` against contracts/emails.md, including the absence of recipients' addresses, in `tests/contract/test_emails_status.py`
-- [ ] T059 [P] [US8] Write tests for exact title matching in uppercase, lowercase and mixed case, unchanged countdown, missing SECRET_1 and another sender (no reply, rejection logged), a request after the deadline and during delivery counting as a proof of life, a different `Reply-To`, automatic emails, repeated checks, the minimum reply interval, a failed reply, and requests while disarmed, delivering or delivered, and no reply while `failed`, in `tests/integration/test_status_request.py`
-- [ ] T060 [US8] Add the status reply to `src/simple_dms/messages.py`, sharing its data with the `status` command of `src/simple_dms/cli.py`
-- [ ] T061 [US8] Detect and answer requests in `src/simple_dms/check.py`, following data-model.md `State.handled_requests`, `State.pending_status_at` and `State.last_status_reply_at`, and document them in `README.md` (depends on T060)
+- [X] T058 [P] [US8] Write tests for the status reply in each state except `failed` against contracts/emails.md, including the absence of recipients' addresses, in `tests/contract/test_emails_status.py`
+- [X] T059 [P] [US8] Write tests for exact title matching in uppercase, lowercase and mixed case, unchanged countdown, missing SECRET_1 and another sender (no reply, rejection logged), a request after the deadline and during delivery counting as a proof of life, a different `Reply-To`, automatic emails, repeated checks, the minimum reply interval, a failed reply, and requests while disarmed, delivering or delivered, and no reply while `failed`, in `tests/integration/test_status_request.py`
+- [X] T060 [US8] Add the status reply to `src/simple_dms/messages.py`, sharing its data with the `status` command of `src/simple_dms/cli.py`
+- [X] T061 [US8] Detect and answer requests in `src/simple_dms/check.py`, following data-model.md `State.handled_requests`, `State.pending_status_at` and `State.last_status_reply_at`, and document them in `README.md` (depends on T060)
 
 **Checkpoint**: The countdown can be checked from any device
 

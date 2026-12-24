@@ -15,6 +15,7 @@ from simple_dms.sender import Email, LoginRefused, Sender, SendError
 from simple_dms.state import (
     Delivery,
     LockTimeout,
+    Request,
     State,
     StateError,
     StateMissing,
@@ -23,6 +24,7 @@ from simple_dms.state import (
 )
 
 OK, FAILED, BAD_CONFIGURATION, BAD_STATE, LOCKED = 0, 1, 3, 4, 5
+REQUEST_MARGIN = timedelta(days=3)
 CLOCK_ERROR = N_("the clock is earlier than the last check")
 
 
@@ -141,6 +143,7 @@ class _Check:
     def run(self) -> int:
         mailbox_read = self._read_mailbox()
         self._send_pending()
+        self._send_status()
         self._send_alert()
         if self._can_send() and self._final_allowed(mailbox_read):
             self._deliver()
@@ -193,10 +196,20 @@ class _Check:
         """Record everything found in a single write."""
         for rejection in reading.rejections:
             self._reject(rejection.folder, rejection.uid, rejection.reason)
-        proofs = [email for email in reading.received if self._is_new_proof(email)]
+        requests = [email for email in reading.received if self._is_new_request(email)]
+        proofs = [email for email in reading.received if self._is_new_proof(email, requests)]
+        # The search can find older emails than its start, by up to 2 days.
+        oldest = self.now - self.timing.mailbox_search_period - REQUEST_MARGIN
+        handled = [r for r in self.state.handled_requests if r.received_at >= oldest]
+        handled += [Request(email.id, email.received_at) for email in requests]
+        asked = [email.received_at for email in requests]
+        if self.state.pending_status_at is not None:
+            asked.append(self.state.pending_status_at)
         self.state = replace(
             with_error(self.state, "mailbox", None, self.now),
             mailbox_positions=reading.positions,
+            handled_requests=tuple(handled),
+            pending_status_at=max(asked, default=None),
             last_mailbox_success_at=self.now,
             retry_mailbox_at=None,
         )
@@ -207,22 +220,44 @@ class _Check:
     def _reject(self, folder: str, uid: int, reason: str) -> None:
         self.events.record("email_rejected", folder=folder, uid=uid, reason=reason)
 
-    def _is_new_proof(self, email: Received) -> bool:
-        state = self.state
-        overdue = state.deadline is not None and self.now >= state.deadline
-        reason = None
-        if state.status not in ("armed", "delivering") or state.armed_at is None:
-            reason = "not_armed"
+    def _before_arming(self, email: Received) -> bool:
         # Mail servers give the reception time to the second.
-        elif email.received_at < state.armed_at.replace(microsecond=0):
+        armed_at = self.state.armed_at
+        return armed_at is None or email.received_at < armed_at.replace(microsecond=0)
+
+    def _is_new_request(self, email: Received) -> bool:
+        if email.purpose != "status":
+            return False
+        reason = None
+        if self._before_arming(email):
             reason = "before_arming"
-        elif state.last_proof_at is not None and email.received_at <= state.last_proof_at:
+        elif email.id in {request.id for request in self.state.handled_requests}:
             reason = "already_counted"
-        elif email.purpose == "status" and not overdue:
-            reason = "unsupported"  # status requests are not answered yet
         if reason is not None:
             self._reject(email.folder, email.uid, reason)
-            return False
+        return reason is None
+
+    def _is_new_proof(self, email: Received, requests: list[Received]) -> bool:
+        state = self.state
+        running = state.status in ("armed", "delivering")
+        last = state.last_proof_at
+        if email.purpose == "status":
+            # It counts only if the final email could be sent.
+            overdue = state.deadline is not None and self.now >= state.deadline
+            new = last is None or email.received_at > last
+            if not (email in requests and running and overdue and new):
+                return False
+        else:
+            reason = None
+            if not running:
+                reason = "not_armed"
+            elif self._before_arming(email):
+                reason = "before_arming"
+            elif last is not None and email.received_at <= last:
+                reason = "already_counted"
+            if reason is not None:
+                self._reject(email.folder, email.uid, reason)
+                return False
         self.events.record("proof_accepted", folder=email.folder, uid=email.uid)
         return True
 
@@ -295,6 +330,26 @@ class _Check:
             email = self.active.notification(self.state, self.loaded)
             if email is not None and self._send(email):
                 self.active.notified()
+
+    def _send_status(self) -> None:
+        """A failure is retried after the reply interval. It does not delay the other emails."""
+        state = self.state
+        last = state.last_status_reply_at
+        if (
+            state.pending_status_at is None
+            or not self._can_send()
+            or (last is not None and self.now < last + self.config.status_reply_interval)
+        ):
+            return
+        rejected = self.active.record().rejected_digest is not None
+        email = messages.status_reply(
+            self.config, state, self.now, state.pending_status_at, rejected
+        )
+        if self._send(email):
+            self._save(pending_status_at=None, last_status_reply_at=self.now)
+        else:
+            retry_at = state.retry_sending_at
+            self._save(last_status_reply_at=self.now, retry_sending_at=retry_at)
 
     def _send_alert(self) -> None:
         due = engine.due_alerts(self.state, self.timing, self.now)

@@ -28,7 +28,6 @@ REASONS = frozenset(
         "before_arming",
         "not_armed",
         "already_counted",
-        "unsupported",
     }
 )
 

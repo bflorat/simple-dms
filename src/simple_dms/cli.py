@@ -427,7 +427,7 @@ class Command:
             self.store.save(state)
             self.events.record("armed", deadline=state.deadline)
         self.say(self.t(messages.STATUS_TEXTS["armed"]))
-        for line in self.dates(config, state):
+        for line in messages.date_lines(self.t, config, state, now, detailed=True):
             self.say(line)
         earliest = engine.earliest_final(state, config.timing, now)
         if earliest != state.deadline:
@@ -555,7 +555,7 @@ class Command:
             for line in self.state_lines(config, state, now):
                 self.say(line)
         if rejected:
-            self.say(self.t(N_("The latest configuration was rejected.")))
+            self.say(self.t(messages.CONFIG_REJECTED))
         if problems:
             self.say(self.t(N_("The configuration is not valid:")))
         elif failure is not None:
@@ -566,28 +566,11 @@ class Command:
             self.say(line)
         return BAD_STATE if failure else OK
 
-    def dates(self, config: Config | None, state: State) -> list[str]:
-        """Only while a countdown is running or a delivery is in progress."""
-        if state.status not in ("armed", "delivering") or state.deadline is None:
-            return []
-        zone = config.person.timezone if config else "UTC"
-        lines = [self.t(N_("Deadline: {time}"), time=format_time(state.deadline, zone))]
-        if config is not None:
-            for text, time in (
-                (N_("Next alert: {time}"), engine.next_alert(state, config.timing)),
-                (
-                    N_("Earliest final email: {time}"),
-                    engine.earliest_final(state, config.timing, self.services.clock()),
-                ),
-            ):
-                if time is not None:
-                    lines.append(self.t(text, time=format_time(time, zone)))
-        return lines
-
     def state_lines(self, config: Config | None, state: State, now: datetime) -> list[str]:
         t = self.t
         zone = config.person.timezone if config else "UTC"
-        lines = [t(messages.STATUS_TEXTS[state.status])]
+        first, *others = messages.status_lines(t, config, state, now, detailed=True)
+        lines = [first]
         if state.status_reason is not None:
             lines.append(t(N_("Reason: {reason}"), reason=t.known(state.status_reason)))
         if state.status == "failed":
@@ -599,17 +582,7 @@ class Command:
                     )
                 )
             )
-        if state.status == "armed" and state.deadline is not None:
-            remaining = t.duration(state.deadline - now)
-            lines.append(t(N_("Time remaining: {remaining}"), remaining=remaining))
-        lines += self.dates(config, state)
-        for text, time in (
-            (N_("Last proof of life: {time}"), state.last_proof_at),
-            (N_("Last check: {time}"), state.last_check_at),
-            (N_("Last successful mailbox reading: {time}"), state.last_mailbox_success_at),
-        ):
-            shown = format_time(time, zone) if time else t(N_("none"))
-            lines.append(t(text, time=shown))
+        lines += others
         if state.login_refusals and state.retry_login_at is not None:
             waiting = now < state.retry_login_at
             attempt = format_time(state.retry_login_at, zone) if waiting else t(AS_NEEDED)
@@ -621,15 +594,7 @@ class Command:
                 )
             )
         lines += _delivery_lines(t, state, zone)
-        for category, error in sorted(state.last_errors.items()):
-            lines.append(
-                t(
-                    N_("Error ({category}) since {time}: {error}"),
-                    category=category,
-                    time=format_time(error.since, zone),
-                    error=t.known(error.error),
-                )
-            )
+        lines += messages.error_lines(t, state, zone)
         return lines
 
     def settings_lines(self, config: Config | None) -> list[str]:

@@ -6,7 +6,7 @@ from datetime import datetime
 from simple_dms import engine
 from simple_dms.config import Config, Recipient, Timing, format_duration
 from simple_dms.events import clean
-from simple_dms.i18n import Translator, format_time, sent, translator
+from simple_dms.i18n import N_, Translator, format_time, sent, translator
 from simple_dms.sender import Attachment, Email
 from simple_dms.state import State
 
@@ -170,6 +170,36 @@ STATUS_TEXTS = {
     "failed": sent("The switch has failed and does nothing more."),
 }
 
+TIME_REMAINING = sent("Time remaining: {remaining}")
+DEADLINE = sent("Deadline: {time}")
+NEXT_ALERT = sent("Next alert: {time}")
+EARLIEST_FINAL = N_("Earliest final email: {time}")
+LAST_PROOF = sent("Last proof of life: {time}")
+LAST_CHECK = N_("Last check: {time}")
+LAST_READING = sent("Last successful mailbox reading: {time}")
+NONE = sent("none")
+ERROR = sent("Error ({category}) since {time}: {error}")
+CONFIG_REJECTED = sent("The latest configuration was rejected.")
+
+STATUS_SUBJECT = sent("Status of the switch")
+STATUS_BODY = sent(
+    """Hello {name},
+
+You asked for the status of simple-dms.
+"""
+)
+REQUEST_ONLY = sent("Your request did not change the countdown.")
+REQUEST_RESTARTED = sent(
+    """The deadline had passed, so your request counted as a proof of life: the countdown has \
+restarted.
+"""
+)
+REQUEST_INTERRUPTED = sent(
+    """Your final message was being sent, so your request counted as a proof of life: the \
+remaining emails were cancelled and the switch is now disarmed.
+"""
+)
+
 
 def _to_person(config: Config, email_type: str, title: str, body: str) -> Email:
     return Email(email_type, "monitored_person", config.person.address, f"{PREFIX} {title}", body)
@@ -286,6 +316,73 @@ def warning(
     if retry_login_at is not None:
         body += "\n" + t(WARNING_LOGIN, time=_time(config, retry_login_at))
     return _to_person(config, "warning", t(WARNING_SUBJECT), body)
+
+
+def date_lines(
+    t: Translator, config: Config | None, state: State, now: datetime, *, detailed: bool
+) -> list[str]:
+    """Only while a countdown is running or a delivery is in progress."""
+    if state.status not in ("armed", "delivering") or state.deadline is None:
+        return []
+    times = [(DEADLINE, state.deadline)]
+    if config is not None:
+        times.append((NEXT_ALERT, engine.next_alert(state, config.timing)))
+        if detailed:
+            times.append((EARLIEST_FINAL, engine.earliest_final(state, config.timing, now)))
+    zone = config.person.timezone if config else "UTC"
+    return [t(text, time=format_time(time, zone)) for text, time in times if time is not None]
+
+
+def status_lines(
+    t: Translator, config: Config | None, state: State, now: datetime, *, detailed: bool
+) -> list[str]:
+    """Shared by the status command, which is `detailed`, and the status reply."""
+    lines = [t(STATUS_TEXTS[state.status])]
+    if state.status == "armed" and state.deadline is not None:
+        lines.append(t(TIME_REMAINING, remaining=t.duration(state.deadline - now)))
+    lines += date_lines(t, config, state, now, detailed=detailed)
+    zone = config.person.timezone if config else "UTC"
+    times = [(LAST_PROOF, state.last_proof_at), (LAST_READING, state.last_mailbox_success_at)]
+    if detailed:
+        times.insert(1, (LAST_CHECK, state.last_check_at))
+    for text, time in times:
+        lines.append(t(text, time=format_time(time, zone) if time else t(NONE)))
+    return lines
+
+
+def error_lines(t: Translator, state: State, zone: str) -> list[str]:
+    return [
+        t(
+            ERROR,
+            category=category,
+            time=format_time(failure.since, zone),
+            error=t.known(failure.error),
+        )
+        for category, failure in sorted(state.last_errors.items())
+    ]
+
+
+def status_reply(
+    config: Config, state: State, now: datetime, requested_at: datetime, rejected: bool
+) -> Email:
+    t = translator(config.person.language)
+    lines = status_lines(t, config, state, now, detailed=False)
+    # A mail server can name a recipient, or repeat a secret, in its errors.
+    recipients = [recipient.address for recipient in config.recipients]
+    recipients += [delivery.address for delivery in state.deliveries]
+    hidden = (*config.secrets, *recipients)
+    lines += [clean(line, hidden) for line in error_lines(t, state, config.person.timezone)]
+    if rejected:
+        lines.append(t(CONFIG_REJECTED))
+    body = [t(STATUS_BODY, name=config.person.name), "\n".join(lines) + "\n"]
+    counted = state.last_proof_at == requested_at
+    if counted and state.status == "armed":
+        body.append(t(REQUEST_RESTARTED))
+    elif counted and state.status == "disarmed" and state.deliveries:
+        body.append(t(REQUEST_INTERRUPTED))
+    elif state.status == "armed":
+        body.append(t(REQUEST_ONLY) + "\n")
+    return _to_person(config, "status", t(STATUS_SUBJECT), "\n".join(body))
 
 
 def timing_values(timing: Timing) -> tuple[str, ...]:
