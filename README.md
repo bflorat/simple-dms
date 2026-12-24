@@ -6,7 +6,8 @@ countdown.
 
 It runs as one small pod in Kubernetes and is controlled only from the command line.
 
-> **Not implemented yet:** translations. All texts are in English for now, whatever `language` says.
+> **Translations:** the 17 languages other than English have not been reviewed by fluent speakers yet,
+> see [REVIEWS.md](src/simple_dms/locales/REVIEWS.md).
 
 ## How it works
 
@@ -255,6 +256,19 @@ uv sync
 uv run pytest --cov && uv run python tests/check_coverage.py
 uv run ruff check && uv run ruff format --check
 ```
+
+After changing a text, update the catalogs in `src/simple_dms/locales/`, translate the new entries in
+each `.po` file, remove their `fuzzy` marks, then compile:
+
+```bash
+cd src/simple_dms
+uv run pybabel extract -k N_ -k E_ -k sent -k sent_plural:1,2 --no-location \
+  -o locales/simple_dms.pot .
+uv run pybabel update -D simple_dms -i locales/simple_dms.pot -d locales
+uv run pybabel compile -D simple_dms -d locales
+```
+
+The tests fail if a translation is missing or not compiled.
 
 To try the pod without a real mailbox, `tests/integration/run_mail_servers.py` starts local IMAP and
 SMTP servers. The design is documented in `specs/001-email-dead-man-switch/`.

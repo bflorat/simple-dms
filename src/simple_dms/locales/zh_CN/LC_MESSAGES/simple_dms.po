@@ -1,0 +1,903 @@
+# zh_CN translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: zh_CN\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "未找到可用的配置文件"
+
+msgid "at least one recipient is required"
+msgstr "至少需要一位收件人"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "邮件服务器拒绝了新配置的登录"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "加密消息已损坏：{error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "无法测试新配置：{error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "无法保存最后一个有效的配置：{error}"
+
+msgid "the latest configuration was rejected"
+msgstr "最新的配置已被拒绝"
+
+msgid "this file is missing or cannot be read"
+msgstr "此文件缺失或无法读取"
+
+msgid "a valid configuration was deployed"
+msgstr "已部署有效的配置"
+
+msgid "the clock is earlier than the last check"
+msgstr "时钟早于上次检查的时间"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "生存证明中断了最终发送"
+
+msgid "the deadline has passed"
+msgstr "期限已过"
+
+msgid "the final email was sent to every recipient"
+msgstr "最终邮件已发送给所有收件人"
+
+msgid "as soon as it is needed"
+msgstr "需要时立即进行"
+
+msgid "Email dead man's switch"
+msgstr "通过电子邮件运行的失能开关"
+
+msgid "show the version"
+msgstr "显示版本"
+
+msgid "create a commented configuration file"
+msgstr "创建带注释的配置文件"
+
+msgid "encrypt the final message"
+msgstr "加密最终消息"
+
+msgid "final message, in UTF-8"
+msgstr "最终消息，UTF-8 编码"
+
+msgid "default: final.pdf"
+msgstr "默认：final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "检查收件人能否打开消息"
+
+msgid "default: every recipient"
+msgstr "默认：所有收件人"
+
+msgid "show the emails that would be sent"
+msgstr "显示将会发送的邮件"
+
+msgid "also send them to yourself"
+msgstr "同时发送给您自己"
+
+msgid "start the countdown"
+msgstr "开始倒计时"
+
+msgid "cancel all pending sends"
+msgstr "取消所有待发送的邮件"
+
+msgid "show the state of the switch"
+msgstr "显示开关的状态"
+
+msgid "machine-readable output"
+msgstr "机器可读的输出"
+
+msgid "repeat checks until stopped"
+msgstr "重复检查直到停止"
+
+msgid "run one check"
+msgstr "执行一次检查"
+
+msgid "Another command is still running. Try again."
+msgstr "另一个命令仍在运行。请重试。"
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "无法使用已保存的状态：{error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "存储错误：{error}"
+
+msgid "Interrupted."
+msgstr "已中断。"
+
+msgid "Type \"y\" to continue:"
+msgstr "输入 \"y\" 继续："
+
+msgid "The configuration is not valid:"
+msgstr "配置无效："
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} 已存在，未作更改。"
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "已创建 {path}。请填写该文件，然后运行: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr "此命令需要密码短语，而密码短语绝不能进入集群。请在您的计算机上运行。"
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "此命令需要终端才能询问密码短语。"
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "收件人将无法正确看到以下字符："
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "请删除这些字符，或通过 final.extra_fonts 设置添加字体。"
+
+msgid "Passphrase of the final message: "
+msgstr "最终消息的密码短语： "
+
+msgid "Type it again: "
+msgstr "请再次输入： "
+
+msgid "The two values are different. Nothing was written."
+msgstr "两次输入的值不同。未写入任何内容。"
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "加密消息过大：{size} KiB，上限为 {limit} KiB。"
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "加密消息：{path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "验证文件：{path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"原始文件未被删除：{path}\n"
+"切勿部署该文件，并将密码短语保存在您的密码管理器中。"
+
+msgid "This passphrase cannot be used:"
+msgstr "无法使用此密码短语："
+
+msgid "A test email will be sent to these recipients:"
+msgstr "将向以下收件人发送测试邮件："
+
+msgid "Nothing was sent."
+msgstr "未发送任何内容。"
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "每位收件人必须告诉您的代码：{code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}：已发送"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}：未发送（{error}）"
+
+msgid "No recipient is configured."
+msgstr "未配置任何收件人。"
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} 不在已配置的收件人之中。"
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr "这不是创建 final.pdf 时使用的密码短语。请更正，或重新运行: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml 缺失或无法读取。请先运行: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} 不是 UTF-8 文本。"
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} 是空文件。"
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "其他用户可以访问以下文件。请更正其权限："
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "无法读取邮箱：{error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "无法发送邮件：{error}"
+
+msgid "the arm command was run"
+msgstr "已运行 arm 命令"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr "警告：首次提醒过晚，最短提前通知时间会使最终邮件推迟到期限之后。"
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "没有已保存的状态。首次使用时这是正常的。否则，说明状态已丢失。"
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "已保存的状态已损坏，将被替换。"
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "时钟显示 {now}，但上次检查的时间是 {last}。"
+
+msgid "Arming it again restarts the countdown."
+msgstr "重新启用会使倒计时重新开始。"
+
+msgid "Nothing was changed."
+msgstr "未作任何更改。"
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "部署有效的配置后，开关将被停用。"
+
+msgid "the disarm command was run"
+msgstr "已运行 disarm 命令"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "收件人：{address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "主题：{title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "附件：{name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "已发送至 {address} 的测试邮件：{count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr "没有已保存的状态：开关从未启用，或其状态已丢失。要创建状态，请运行：simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "配置有效。"
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "原因：{reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr "要重新启动，请部署有效的配置，或解决问题后运行：simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "被拒绝的登录：{count}。下次尝试：{time}"
+
+msgid "The settings are not available."
+msgstr "设置不可用。"
+
+msgid "Recipients:"
+msgstr "收件人："
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "已于 {time} 发送"
+
+msgid "interrupted, may have been sent"
+msgstr "已中断，可能已发送"
+
+msgid "not sent yet"
+msgstr "尚未发送"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "发送至 {address} 的最终邮件：{text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "请选择以下之一：{choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "此文本超过 {limit} 个字符"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "此文本包含 {setting} 的密钥"
+
+msgid "this section is missing or invalid"
+msgstr "此部分缺失或无效"
+
+msgid "this setting is required"
+msgstr "此设置为必填项"
+
+msgid "this setting must be a text that is not empty"
+msgstr "此设置必须是非空文本"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "不允许使用换行符和控制字符"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "不允许使用带重音的字母和特殊字符"
+
+msgid "this is not a valid email address"
+msgstr "这不是有效的电子邮件地址"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "必须是 1 到 65535 之间的端口号"
+
+msgid "this must be a list of valid texts"
+msgstr "必须是有效文本的列表"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "必须是时长，例如 \"30s\"、\"5m\"、\"24h\" 或 \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "密码短语绝不能出现在配置中：请将其保存在您的密码管理器中"
+
+msgid "this setting is unknown"
+msgstr "此设置未知"
+
+msgid "this is not a valid time zone name"
+msgstr "这不是有效的时区名称"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "请使用至少 6 个字符（不含空格），其中至少包含 4 个字母"
+
+msgid "this address is already used by another recipient"
+msgstr "此地址已被另一位收件人使用"
+
+msgid "this must be a list of different durations"
+msgstr "必须是互不相同的时长列表"
+
+msgid "this must be shorter than the countdown"
+msgstr "必须短于倒计时"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "不得短于 retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "必须是 \"100KiB\" 到 \"20MiB\" 之间的大小"
+
+msgid "this title must contain at least one word"
+msgstr "此主题必须至少包含一个词"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "此主题不得包含 proof_of_life.subject 中的所有词"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "服务账户和被监护人必须使用不同的地址"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "收件人不能使用服务账户的地址"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "此密钥出现在 simple-dms 发送的文本中：请选择其他密钥"
+
+msgid "the file cannot be read"
+msgstr "无法读取该文件"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "密码短语至少需要 {count} 个字符"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "密码短语超过 {count} 个字符"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "密码短语不能包含带重音的字母或特殊符号"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "密码短语至少需要 {count} 个不同的字符"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr "密码短语至少需要包含以下类型中的三种：小写字母、大写字母、数字、其他字符"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "密码短语包含被监护人的姓名"
+
+msgid "the passphrase contains a configured email address"
+msgstr "密码短语包含已配置的电子邮件地址"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "密码短语与另一个密钥相互包含"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "密码短语出现在 simple-dms 发送的文本中"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "密码短语出现在 {setting} 设置中"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} 天"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} 小时"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} 分钟"
+
+msgid "less than a minute"
+msgstr "不到一分钟"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "Kubernetes API 的回复为 {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "调用 Kubernetes API 失败：{error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "Kubernetes API 发送了意外的回复"
+
+msgid "the tool is not running in a cluster"
+msgstr "此工具未在集群中运行"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "邮件服务器发送了意外的回复"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "剩余时间：{remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"simple-dms 最近没有收到您的任何生存证明。如果您不采取任何行动，您的最终消息将被发送。\n"
+"\n"
+"剩余时间：{remaining}\n"
+"期限：{deadline}\n"
+"\n"
+"要确认您还在世，请回复此邮件，并在回复中写上您的生存证明密钥。您也可以向 {service} 发送一封新邮件，主题为：{title}\n"
+"\n"
+"您将收到确认邮件。如果没有收到确认，则说明您的生存证明未被接受。\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "来自 {name} 的消息"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"您好！\n"
+"\n"
+"{name} 为您准备了附件中的消息。如果 {name} 不再回应，该消息就会被发送，而 {name} 已有一段时间没有回应。\n"
+"\n"
+"此邮件由 simple-dms 自动发送。\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"该消息受密码短语保护，{name} 已事先将密码短语告诉您。阅读方法：\n"
+"\n"
+"1. 将附件保存到计算机或手机上。\n"
+"2. 用网页浏览器或任意 PDF 阅读器打开附件。\n"
+"3. 完全按照您得到的内容输入密码短语，包括大写字母和空格。\n"
+"4. 如果无法打开，请尝试其他免费的 PDF 阅读器。\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "{name} 的留言："
+
+msgid "[TEST]"
+msgstr "[测试]"
+
+msgid "Can you open this message?"
+msgstr "您能打开这条消息吗？"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"您好！\n"
+"\n"
+"这是一次测试。{name} 一切安好，没有发生任何事情。{name} 将来可能会通过 simple-dms 向您发送加密消息，希望确认您能够打开。附件仅为示例。\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"文件中包含一个 6 位数字代码。请回复此邮件并写上该代码：您的回复将发送给 {name}。\n"
+"\n"
+"如果您已没有密码短语，或无法打开文件，请告诉 {name}。\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "您通过 dry-run 命令请求了此副本。倒计时没有变化。"
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "第 {number} 次提醒，共 {count} 次，计划时间：{time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "发送至 {address} 的最终邮件，最早时间：{time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "没有日期：开关从未启用，或其状态已丢失。"
+
+msgid "No dates: they are known only in the pod."
+msgstr "没有日期：只有在 pod 中才能得知。"
+
+msgid "No dates: the stored state cannot be used."
+msgstr "没有日期：无法使用已保存的状态。"
+
+msgid "No dates: the switch is disarmed."
+msgstr "没有日期：开关已停用。"
+
+msgid "No dates: the final message is being sent."
+msgstr "没有日期：最终消息正在发送。"
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "没有日期：最终消息已发送给所有收件人。"
+
+msgid "No dates: the switch has failed."
+msgstr "没有日期：开关发生故障。"
+
+msgid "Proof of life accepted"
+msgstr "生存证明已接受"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"您的生存证明已被接受。\n"
+"\n"
+"接收时间：{received}\n"
+"新期限：{deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "首次提醒：{time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr "如果不是您发送的，说明有其他人知道您的生存证明密钥。请更改 {setting} 设置并重新部署配置。\n"
+
+msgid "Final delivery interrupted"
+msgstr "最终发送已中断"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"您的生存证明在最终消息发送期间到达。其余邮件已取消，开关现已停用。您可以随时重新启用。\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "以下收件人已收到最终消息："
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "以下收件人可能已收到最终消息，因为有一次发送被中断："
+
+msgid "No recipient was contacted."
+msgstr "未联系任何收件人。"
+
+msgid "The mailbox cannot be read"
+msgstr "无法读取邮箱"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"simple-dms 无法读取服务账户的邮箱。您的最终消息已暂缓发送，因为邮箱中可能有生存证明。\n"
+"\n"
+"故障时间：{time}\n"
+"错误：{error}\n"
+"\n"
+"simple-dms 将继续尝试。如果您现在发送生存证明，邮箱恢复读取后将会计入。\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"邮件服务器拒绝了登录。请检查服务账户的密码。如果密码已更改，请部署新密码。\n"
+"\n"
+"下次尝试：{time}\n"
+
+msgid "New configuration in use"
+msgstr "新配置已生效"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"您的新配置有效，现已生效。\n"
+
+msgid "Changed settings:"
+msgstr "已更改的设置："
+
+msgid "The list of changed settings is not available."
+msgstr "已更改设置的列表不可用。"
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "倒计时已重新开始。新期限：{deadline}"
+
+msgid "Durations now in effect:"
+msgstr "当前生效的时长："
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "未配置任何收件人。至少需要一位收件人才能启用开关。"
+
+msgid "Configuration error"
+msgstr "配置错误"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"您的新配置无效，因此未被使用。之前的配置继续有效。\n"
+
+msgid "Settings in error:"
+msgstr "有错误的设置："
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr "所有收件人都已被移除。除非您停用开关，否则之前的收件人仍会收到最终消息。\n"
+
+msgid "The switch has failed"
+msgstr "开关发生故障"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"邮件服务器拒绝了您新配置的登录。开关发生故障，不再执行任何操作：您不会收到任何提醒，您的最终消息也不会被发送。\n"
+"\n"
+"请检查服务账户的用户名和密码，然后部署更正后的配置。如果它们原本就是正确的，请在邮件服务器重新接受登录后运行此命令：simple-dms arm\n"
+"\n"
+"关于此问题，您只会收到这一封邮件。\n"
+
+msgid "The switch has never been armed."
+msgstr "开关从未启用。"
+
+msgid "The switch is disarmed."
+msgstr "开关已停用。"
+
+msgid "The switch is armed."
+msgstr "开关已启用。"
+
+msgid "The final message is being sent."
+msgstr "最终消息正在发送。"
+
+msgid "The final message was sent to every recipient."
+msgstr "最终消息已发送给所有收件人。"
+
+msgid "The switch has failed and does nothing more."
+msgstr "开关发生故障，不再执行任何操作。"
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "剩余时间：{remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "期限：{time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "下次提醒：{time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "最终邮件最早时间：{time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "上次生存证明：{time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "上次检查：{time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "上次成功读取邮箱：{time}"
+
+msgid "none"
+msgstr "无"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "错误（{category}），自 {time} 起：{error}"
+
+msgid "The latest configuration was rejected."
+msgstr "最新的配置已被拒绝。"
+
+msgid "Status of the switch"
+msgstr "开关的状态"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"{name}，您好！\n"
+"\n"
+"您请求了 simple-dms 的状态。\n"
+
+msgid "Your request did not change the countdown."
+msgstr "您的请求没有改变倒计时。"
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr "期限已过，因此您的请求被视为生存证明：倒计时已重新开始。\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr "您的最终消息当时正在发送，因此您的请求被视为生存证明：其余邮件已取消，开关现已停用。\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"这是 simple-dms 的测试。您已正确打开此文件。\n"
+"\n"
+"代码：{code}\n"
+"\n"
+"请将此代码告诉请您进行此测试的人。这样对方就知道您能够打开将来可能发送给您的消息。\n"
+"\n"
+"请保管好密码短语：您以后还会用到它。\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "无法使用字体 {name}"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "消息包含无法显示的字符"
+
+msgid "final.check cannot be read"
+msgstr "无法读取 final.check"
+
+msgid "final.check is damaged"
+msgstr "final.check 已损坏"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check 的版本未知或包含无效值"
+
+msgid "final.check contains invalid values"
+msgstr "final.check 包含无效值"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf 与 final.check 不匹配"
+
+msgid "the email contains a secret and was not sent"
+msgstr "邮件包含密钥，未发送"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "状态不一致：{what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "无法读取状态：{error}"
+
+msgid "no state is stored"
+msgstr "没有已保存的状态"
+
+msgid "the state file is damaged"
+msgstr "状态文件已损坏"
+

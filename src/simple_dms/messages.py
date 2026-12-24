@@ -342,7 +342,7 @@ def warning(
         WARNING_BODY,
         name=config.person.name,
         time=_time(config, failed_at),
-        error=clean(error, config.secrets),
+        error=clean(t.known(error), config.secrets),
     )
     if retry_login_at is not None:
         body += "\n" + t(WARNING_LOGIN, time=_time(config, retry_login_at))

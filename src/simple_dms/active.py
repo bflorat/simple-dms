@@ -11,7 +11,7 @@ from pathlib import Path
 from simple_dms import engine, messages
 from simple_dms.config import Config, ConfigError, Problem, ServiceAccount, changed_settings, parse
 from simple_dms.events import EventLog
-from simple_dms.i18n import N_, sent_texts
+from simple_dms.i18n import E_, N_, sent_texts
 from simple_dms.kube import KubeError
 from simple_dms.mailbox import Mailbox, MailboxError, MailboxLoginRefused
 from simple_dms.sealed import SealedError, verify_checksum
@@ -23,6 +23,9 @@ UNUSABLE_DELAY = timedelta(minutes=2)
 NO_USABLE_FILES = N_("no usable configuration files were found")
 NO_RECIPIENTS = N_("at least one recipient is required")
 LOGIN_REFUSED = N_("the mail server refused the login of the new configuration")
+DAMAGED = E_("the encrypted message is damaged: {error}")
+NOT_TESTED = E_("the new configuration could not be tested: {error}")
+NOT_SAVED = E_("the last valid configuration could not be saved: {error}")
 REJECTED = N_("the latest configuration was rejected")
 
 
@@ -106,8 +109,7 @@ def validate(files: Files, recipients_required: bool) -> Loaded:
         try:
             verify_checksum(pdf, check)
         except SealedError as error:
-            text = N_("the encrypted message is damaged: {error}")
-            problems.append(Problem(text, {"error": str(error)}, "final.pdf, final.check"))
+            problems.append(Problem(DAMAGED, {"error": error}, "final.pdf, final.check"))
     if recipients_required and not config.recipients:
         problems.append(Problem(NO_RECIPIENTS, setting="recipients"))
     if problems:
@@ -240,7 +242,7 @@ class ActiveConfiguration:
             reading = isinstance(error, MailboxError)
             self.events.record("mailbox_failed" if reading else "send_failed", error=str(error))
             self._retry_validation = (user.digest, now + new.config.timing.retry_interval)
-            return state, f"the new configuration could not be tested: {error}", True
+            return state, NOT_TESTED.format(error=error), True
         return self._accept(new, state), None, False
 
     def _reject(self, user: Files, state: State | None, error: str) -> State | None:
@@ -358,7 +360,7 @@ class ActiveConfiguration:
         try:
             self.services.save_copy(loaded.files.as_dict())
         except KubeError as error:
-            return f"the last valid configuration could not be saved: {error}"
+            return NOT_SAVED.format(error=error)
         self._saved_digest = loaded.digest
         return None
 

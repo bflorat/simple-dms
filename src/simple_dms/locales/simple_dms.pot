@@ -1,0 +1,832 @@
+# Translations template for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr ""
+
+msgid "at least one recipient is required"
+msgstr ""
+
+msgid "the mail server refused the login of the new configuration"
+msgstr ""
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr ""
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr ""
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr ""
+
+msgid "the latest configuration was rejected"
+msgstr ""
+
+msgid "this file is missing or cannot be read"
+msgstr ""
+
+msgid "a valid configuration was deployed"
+msgstr ""
+
+msgid "the clock is earlier than the last check"
+msgstr ""
+
+msgid "a proof of life interrupted the final delivery"
+msgstr ""
+
+msgid "the deadline has passed"
+msgstr ""
+
+msgid "the final email was sent to every recipient"
+msgstr ""
+
+msgid "as soon as it is needed"
+msgstr ""
+
+msgid "Email dead man's switch"
+msgstr ""
+
+msgid "show the version"
+msgstr ""
+
+msgid "create a commented configuration file"
+msgstr ""
+
+msgid "encrypt the final message"
+msgstr ""
+
+msgid "final message, in UTF-8"
+msgstr ""
+
+msgid "default: final.pdf"
+msgstr ""
+
+msgid "check that recipients can open the message"
+msgstr ""
+
+msgid "default: every recipient"
+msgstr ""
+
+msgid "show the emails that would be sent"
+msgstr ""
+
+msgid "also send them to yourself"
+msgstr ""
+
+msgid "start the countdown"
+msgstr ""
+
+msgid "cancel all pending sends"
+msgstr ""
+
+msgid "show the state of the switch"
+msgstr ""
+
+msgid "machine-readable output"
+msgstr ""
+
+msgid "repeat checks until stopped"
+msgstr ""
+
+msgid "run one check"
+msgstr ""
+
+msgid "Another command is still running. Try again."
+msgstr ""
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr ""
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr ""
+
+msgid "Interrupted."
+msgstr ""
+
+msgid "Type \"y\" to continue:"
+msgstr ""
+
+msgid "The configuration is not valid:"
+msgstr ""
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr ""
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr ""
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr ""
+
+msgid "Recipients would not see these characters correctly:"
+msgstr ""
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr ""
+
+msgid "Passphrase of the final message: "
+msgstr ""
+
+msgid "Type it again: "
+msgstr ""
+
+msgid "The two values are different. Nothing was written."
+msgstr ""
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr ""
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr ""
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+
+msgid "This passphrase cannot be used:"
+msgstr ""
+
+msgid "A test email will be sent to these recipients:"
+msgstr ""
+
+msgid "Nothing was sent."
+msgstr ""
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr ""
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr ""
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr ""
+
+msgid "No recipient is configured."
+msgstr ""
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr ""
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr ""
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr ""
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr ""
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr ""
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr ""
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr ""
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr ""
+
+msgid "the arm command was run"
+msgstr ""
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr ""
+
+msgid "The stored state is damaged and will be replaced."
+msgstr ""
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr ""
+
+msgid "Arming it again restarts the countdown."
+msgstr ""
+
+msgid "Nothing was changed."
+msgstr ""
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr ""
+
+msgid "the disarm command was run"
+msgstr ""
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr ""
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr ""
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr ""
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr ""
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+
+msgid "The configuration is valid."
+msgstr ""
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr ""
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr ""
+
+msgid "The settings are not available."
+msgstr ""
+
+msgid "Recipients:"
+msgstr ""
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr ""
+
+msgid "interrupted, may have been sent"
+msgstr ""
+
+msgid "not sent yet"
+msgstr ""
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr ""
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr ""
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr ""
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr ""
+
+msgid "this section is missing or invalid"
+msgstr ""
+
+msgid "this setting is required"
+msgstr ""
+
+msgid "this setting must be a text that is not empty"
+msgstr ""
+
+msgid "line breaks and control characters are not allowed"
+msgstr ""
+
+msgid "accented letters and special characters are not allowed"
+msgstr ""
+
+msgid "this is not a valid email address"
+msgstr ""
+
+msgid "this must be a port number from 1 to 65535"
+msgstr ""
+
+msgid "this must be a list of valid texts"
+msgstr ""
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr ""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr ""
+
+msgid "this setting is unknown"
+msgstr ""
+
+msgid "this is not a valid time zone name"
+msgstr ""
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr ""
+
+msgid "this address is already used by another recipient"
+msgstr ""
+
+msgid "this must be a list of different durations"
+msgstr ""
+
+msgid "this must be shorter than the countdown"
+msgstr ""
+
+msgid "this must not be shorter than retry_interval"
+msgstr ""
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr ""
+
+msgid "this title must contain at least one word"
+msgstr ""
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr ""
+
+msgid "the service account and the monitored person need different addresses"
+msgstr ""
+
+msgid "a recipient cannot use the address of the service account"
+msgstr ""
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr ""
+
+msgid "the file cannot be read"
+msgstr ""
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr ""
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr ""
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr ""
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr ""
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr ""
+
+msgid "the passphrase contains a configured email address"
+msgstr ""
+
+msgid "the passphrase and another secret contain each other"
+msgstr ""
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr ""
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr ""
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "less than a minute"
+msgstr ""
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr ""
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr ""
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr ""
+
+msgid "the tool is not running in a cluster"
+msgstr ""
+
+msgid "the mail server sent an unexpected reply"
+msgstr ""
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr ""
+
+msgid "[TEST]"
+msgstr ""
+
+msgid "Can you open this message?"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr ""
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr ""
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr ""
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr ""
+
+msgid "No dates: they are known only in the pod."
+msgstr ""
+
+msgid "No dates: the stored state cannot be used."
+msgstr ""
+
+msgid "No dates: the switch is disarmed."
+msgstr ""
+
+msgid "No dates: the final message is being sent."
+msgstr ""
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr ""
+
+msgid "No dates: the switch has failed."
+msgstr ""
+
+msgid "Proof of life accepted"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+
+msgid "Final delivery interrupted"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+
+msgid "These recipients have already received the final message:"
+msgstr ""
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr ""
+
+msgid "No recipient was contacted."
+msgstr ""
+
+msgid "The mailbox cannot be read"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+
+msgid "New configuration in use"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+
+msgid "Changed settings:"
+msgstr ""
+
+msgid "The list of changed settings is not available."
+msgstr ""
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr ""
+
+msgid "Durations now in effect:"
+msgstr ""
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr ""
+
+msgid "Configuration error"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+
+msgid "Settings in error:"
+msgstr ""
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+
+msgid "The switch has failed"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+
+msgid "The switch has never been armed."
+msgstr ""
+
+msgid "The switch is disarmed."
+msgstr ""
+
+msgid "The switch is armed."
+msgstr ""
+
+msgid "The final message is being sent."
+msgstr ""
+
+msgid "The final message was sent to every recipient."
+msgstr ""
+
+msgid "The switch has failed and does nothing more."
+msgstr ""
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr ""
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr ""
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr ""
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr ""
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr ""
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr ""
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr ""
+
+msgid "none"
+msgstr ""
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr ""
+
+msgid "The latest configuration was rejected."
+msgstr ""
+
+msgid "Status of the switch"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+
+msgid "Your request did not change the countdown."
+msgstr ""
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr ""
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr ""
+
+msgid "the message contains characters that cannot be displayed"
+msgstr ""
+
+msgid "final.check cannot be read"
+msgstr ""
+
+msgid "final.check is damaged"
+msgstr ""
+
+msgid "final.check has an unknown version or invalid values"
+msgstr ""
+
+msgid "final.check contains invalid values"
+msgstr ""
+
+msgid "final.pdf does not match final.check"
+msgstr ""
+
+msgid "the email contains a secret and was not sent"
+msgstr ""
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr ""
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr ""
+
+msgid "no state is stored"
+msgstr ""
+
+msgid "the state file is damaged"
+msgstr ""
+

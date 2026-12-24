@@ -1,0 +1,905 @@
+# ko translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: ko\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "사용할 수 있는 설정 파일을 찾지 못했습니다"
+
+msgid "at least one recipient is required"
+msgstr "수신자가 한 명 이상 필요합니다"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "메일 서버가 새 설정의 로그인을 거부했습니다"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "암호화된 메시지가 손상되었습니다: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "새 설정을 테스트할 수 없었습니다: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "마지막 유효한 설정을 저장할 수 없었습니다: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "최신 설정이 거부되었습니다"
+
+msgid "this file is missing or cannot be read"
+msgstr "이 파일이 없거나 읽을 수 없습니다"
+
+msgid "a valid configuration was deployed"
+msgstr "유효한 설정이 배포되었습니다"
+
+msgid "the clock is earlier than the last check"
+msgstr "시계가 마지막 확인 시각보다 늦습니다"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "생존 확인으로 최종 발송이 중단되었습니다"
+
+msgid "the deadline has passed"
+msgstr "기한이 지났습니다"
+
+msgid "the final email was sent to every recipient"
+msgstr "최종 이메일을 모든 수신자에게 보냈습니다"
+
+msgid "as soon as it is needed"
+msgstr "필요해지는 즉시"
+
+msgid "Email dead man's switch"
+msgstr "이메일 데드맨 스위치"
+
+msgid "show the version"
+msgstr "버전 표시"
+
+msgid "create a commented configuration file"
+msgstr "설명이 달린 설정 파일 만들기"
+
+msgid "encrypt the final message"
+msgstr "최종 메시지 암호화"
+
+msgid "final message, in UTF-8"
+msgstr "최종 메시지, UTF-8 형식"
+
+msgid "default: final.pdf"
+msgstr "기본값: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "수신자가 메시지를 열 수 있는지 확인"
+
+msgid "default: every recipient"
+msgstr "기본값: 모든 수신자"
+
+msgid "show the emails that would be sent"
+msgstr "발송될 이메일 표시"
+
+msgid "also send them to yourself"
+msgstr "자신에게도 보내기"
+
+msgid "start the countdown"
+msgstr "카운트다운 시작"
+
+msgid "cancel all pending sends"
+msgstr "대기 중인 모든 발송 취소"
+
+msgid "show the state of the switch"
+msgstr "스위치 상태 표시"
+
+msgid "machine-readable output"
+msgstr "기계가 읽을 수 있는 출력"
+
+msgid "repeat checks until stopped"
+msgstr "중지할 때까지 확인 반복"
+
+msgid "run one check"
+msgstr "한 번 확인"
+
+msgid "Another command is still running. Try again."
+msgstr "다른 명령이 아직 실행 중입니다. 다시 시도하세요."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "저장된 상태를 사용할 수 없습니다: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "저장소 오류: {error}"
+
+msgid "Interrupted."
+msgstr "중단되었습니다."
+
+msgid "Type \"y\" to continue:"
+msgstr "계속하려면 \"y\"를 입력하세요:"
+
+msgid "The configuration is not valid:"
+msgstr "설정이 유효하지 않습니다:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} 파일이 이미 있어 변경하지 않았습니다."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} 파일을 만들었습니다. 내용을 채운 다음 실행하세요: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr "이 명령에는 암호 문구가 필요하며, 암호 문구는 절대 클러스터에 들어가면 안 됩니다. 사용자의 컴퓨터에서 실행하세요."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "이 명령이 암호 문구를 물어보려면 터미널이 필요합니다."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "수신자에게 다음 문자가 올바르게 표시되지 않습니다:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "이 문자를 제거하거나 final.extra_fonts 설정으로 글꼴을 추가하세요."
+
+msgid "Passphrase of the final message: "
+msgstr "최종 메시지의 암호 문구: "
+
+msgid "Type it again: "
+msgstr "다시 입력하세요: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "두 값이 다릅니다. 아무것도 쓰지 않았습니다."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "암호화된 메시지가 너무 큽니다: {size} KiB (한도 {limit} KiB)."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "암호화된 메시지: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "검증 파일: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"원본 파일은 삭제되지 않았습니다: {path}\n"
+"이 파일을 절대 배포하지 말고, 암호 문구는 비밀번호 관리자에 보관하세요."
+
+msgid "This passphrase cannot be used:"
+msgstr "이 암호 문구는 사용할 수 없습니다:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "다음 수신자에게 테스트 이메일을 보냅니다:"
+
+msgid "Nothing was sent."
+msgstr "아무것도 보내지 않았습니다."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "각 수신자가 알려 주어야 하는 코드: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: 보냄"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: 보내지 못함 ({error})"
+
+msgid "No recipient is configured."
+msgstr "설정된 수신자가 없습니다."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} 주소는 설정된 수신자가 아닙니다."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr "final.pdf를 만들 때 사용한 암호 문구가 아닙니다. 수정하거나 다시 실행하세요: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml이 없거나 읽을 수 없습니다. 먼저 실행하세요: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} 파일은 UTF-8 텍스트가 아닙니다."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} 파일이 비어 있습니다."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "다른 사용자가 이 파일에 접근할 수 있습니다. 권한을 수정하세요:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "메일함을 읽을 수 없습니다: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "이메일을 보낼 수 없습니다: {error}"
+
+msgid "the arm command was run"
+msgstr "arm 명령이 실행되었습니다"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr "경고: 첫 알림이 너무 늦어 최소 예고 시간 때문에 최종 이메일이 기한 이후로 늦춰집니다."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "저장된 상태가 없습니다. 처음이라면 정상입니다. 그렇지 않다면 상태가 손실된 것입니다."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "저장된 상태가 손상되어 교체됩니다."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "시계는 {now}을(를) 가리키지만 마지막 확인 시각은 {last}입니다."
+
+msgid "Arming it again restarts the countdown."
+msgstr "다시 작동시키면 카운트다운이 처음부터 시작됩니다."
+
+msgid "Nothing was changed."
+msgstr "아무것도 변경하지 않았습니다."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "유효한 설정이 배포되면 해제됩니다."
+
+msgid "the disarm command was run"
+msgstr "disarm 명령이 실행되었습니다"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "받는 사람: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "제목: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "첨부 파일: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "{address} 주소로 보낸 테스트 이메일: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr "저장된 상태가 없습니다. 스위치가 작동된 적이 없거나 상태가 손실되었습니다. 상태를 만들려면 실행하세요: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "설정이 유효합니다."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "이유: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr "다시 시작하려면 유효한 설정을 배포하거나, 문제를 해결한 뒤 실행하세요: simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "거부된 로그인: {count}. 다음 시도: {time}"
+
+msgid "The settings are not available."
+msgstr "설정을 표시할 수 없습니다."
+
+msgid "Recipients:"
+msgstr "수신자:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "{time}에 보냄"
+
+msgid "interrupted, may have been sent"
+msgstr "중단됨, 이미 보냈을 수 있음"
+
+msgid "not sent yet"
+msgstr "아직 보내지 않음"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "{address} 주소로 보내는 최종 이메일: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "다음 중 하나를 선택하세요: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "이 텍스트는 {limit}자를 초과합니다"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "이 텍스트에 {setting}의 비밀 문구가 들어 있습니다"
+
+msgid "this section is missing or invalid"
+msgstr "이 섹션이 없거나 유효하지 않습니다"
+
+msgid "this setting is required"
+msgstr "이 설정은 필수입니다"
+
+msgid "this setting must be a text that is not empty"
+msgstr "이 설정은 비어 있지 않은 텍스트여야 합니다"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "줄 바꿈과 제어 문자는 사용할 수 없습니다"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "악센트가 있는 글자와 특수 문자는 사용할 수 없습니다"
+
+msgid "this is not a valid email address"
+msgstr "유효한 이메일 주소가 아닙니다"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "1에서 65535 사이의 포트 번호여야 합니다"
+
+msgid "this must be a list of valid texts"
+msgstr "유효한 텍스트의 목록이어야 합니다"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "\"30s\", \"5m\", \"24h\", \"14d\"와 같은 기간이어야 합니다"
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "암호 문구는 절대 설정에 있으면 안 됩니다. 비밀번호 관리자에 보관하세요"
+
+msgid "this setting is unknown"
+msgstr "알 수 없는 설정입니다"
+
+msgid "this is not a valid time zone name"
+msgstr "유효한 시간대 이름이 아닙니다"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "공백을 제외하고 6자 이상, 그중 글자를 4자 이상 사용하세요"
+
+msgid "this address is already used by another recipient"
+msgstr "이 주소는 이미 다른 수신자가 사용하고 있습니다"
+
+msgid "this must be a list of different durations"
+msgstr "서로 다른 기간의 목록이어야 합니다"
+
+msgid "this must be shorter than the countdown"
+msgstr "카운트다운보다 짧아야 합니다"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "retry_interval보다 짧으면 안 됩니다"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "\"100KiB\"에서 \"20MiB\" 사이의 크기여야 합니다"
+
+msgid "this title must contain at least one word"
+msgstr "이 제목에는 단어가 하나 이상 있어야 합니다"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "이 제목에 proof_of_life.subject의 모든 단어가 들어 있으면 안 됩니다"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "서비스 계정과 모니터링 대상자는 서로 다른 주소를 사용해야 합니다"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "수신자는 서비스 계정의 주소를 사용할 수 없습니다"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "이 비밀 문구는 simple-dms가 보내는 텍스트에 나옵니다. 다른 것을 선택하세요"
+
+msgid "the file cannot be read"
+msgstr "파일을 읽을 수 없습니다"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "암호 문구는 {count}자 이상이어야 합니다"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "암호 문구가 {count}자를 초과합니다"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "암호 문구에는 악센트가 있는 글자나 특수 기호를 사용할 수 없습니다"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "암호 문구에는 서로 다른 문자가 {count}개 이상 필요합니다"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr "암호 문구에는 다음 중 세 가지 이상이 필요합니다: 소문자, 대문자, 숫자, 기타 문자"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "암호 문구에 모니터링 대상자의 이름이 들어 있습니다"
+
+msgid "the passphrase contains a configured email address"
+msgstr "암호 문구에 설정된 이메일 주소가 들어 있습니다"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "암호 문구와 다른 비밀 문구 중 하나가 다른 하나를 포함합니다"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "암호 문구가 simple-dms가 보내는 텍스트에 나옵니다"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "암호 문구가 {setting} 설정에 나옵니다"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count}일"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count}시간"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count}분"
+
+msgid "less than a minute"
+msgstr "1분 미만"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "Kubernetes API가 {code} 응답을 보냈습니다"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "Kubernetes API 호출에 실패했습니다: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "Kubernetes API가 예상하지 못한 응답을 보냈습니다"
+
+msgid "the tool is not running in a cluster"
+msgstr "도구가 클러스터에서 실행되고 있지 않습니다"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "메일 서버가 예상하지 못한 응답을 보냈습니다"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "남은 시간: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"simple-dms가 최근에 생존 확인을 받지 못했습니다. 아무것도 하지 않으면 최종 메시지가 발송됩니다.\n"
+"\n"
+"남은 시간: {remaining}\n"
+"기한: {deadline}\n"
+"\n"
+"살아 있음을 확인하려면 이 이메일에 답장하면서 생존 확인용 비밀 문구를 적으세요. 다음 제목으로 {service} 주소에 새 이메일을 보내도 됩니다: {title}\n"
+"\n"
+"확인 이메일을 받게 됩니다. 확인 이메일이 오지 않으면 생존 확인이 접수되지 않은 것입니다.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "{name} 님이 보내는 메시지"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"안녕하세요.\n"
+"\n"
+"{name} 님이 첨부된 메시지를 준비해 두었습니다. {name} 님이 더 이상 응답하지 않을 경우 발송될 예정이었으며, {name} 님은 한동안 응답하지 않았습니다.\n"
+"\n"
+"이 이메일은 simple-dms가 자동으로 보냈습니다.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"메시지는 {name} 님이 미리 알려 준 암호 문구로 보호되어 있습니다. 읽는 방법:\n"
+"\n"
+"1. 첨부 파일을 컴퓨터나 휴대전화에 저장하세요.\n"
+"2. 웹 브라우저나 PDF 뷰어로 여세요.\n"
+"3. 암호 문구를 대문자와 공백까지 포함하여 전달받은 그대로 정확히 입력하세요.\n"
+"4. 열리지 않으면 다른 무료 PDF 뷰어를 사용해 보세요.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "{name} 님의 메모:"
+
+msgid "[TEST]"
+msgstr "[테스트]"
+
+msgid "Can you open this message?"
+msgstr "이 메시지를 열 수 있나요?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"안녕하세요.\n"
+"\n"
+"이것은 테스트입니다. {name} 님은 잘 지내고 있으며 아무 일도 없습니다. {name} 님은 언젠가 simple-dms로 암호화된 메시지를 보낼 수도 있어, 메시지를 열 "
+"수 있는지 확인하고자 합니다. 첨부 파일은 예시일 뿐입니다.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"파일에는 6자리 코드가 들어 있습니다. 이 이메일에 코드를 적어 답장하세요. 답장은 {name} 님에게 전달됩니다.\n"
+"\n"
+"암호 문구가 더 이상 없거나 파일을 열 수 없으면 {name} 님에게 알려 주세요.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "dry-run 명령으로 요청한 사본입니다. 카운트다운은 변경되지 않았습니다."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "알림 {number}/{count}, 예정: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "{address} 주소로 보내는 최종 이메일, 가장 이른 시각: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "날짜 없음: 스위치가 작동된 적이 없거나 상태가 손실되었습니다."
+
+msgid "No dates: they are known only in the pod."
+msgstr "날짜 없음: 날짜는 pod 안에서만 알 수 있습니다."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "날짜 없음: 저장된 상태를 사용할 수 없습니다."
+
+msgid "No dates: the switch is disarmed."
+msgstr "날짜 없음: 스위치가 해제되어 있습니다."
+
+msgid "No dates: the final message is being sent."
+msgstr "날짜 없음: 최종 메시지를 보내는 중입니다."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "날짜 없음: 최종 메시지를 모든 수신자에게 보냈습니다."
+
+msgid "No dates: the switch has failed."
+msgstr "날짜 없음: 스위치에 장애가 발생했습니다."
+
+msgid "Proof of life accepted"
+msgstr "생존 확인이 접수되었습니다"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"생존 확인이 접수되었습니다.\n"
+"\n"
+"받은 시각: {received}\n"
+"새 기한: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "첫 알림: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr "직접 보낸 것이 아니라면 다른 사람이 생존 확인용 비밀 문구를 알고 있는 것입니다. {setting} 설정을 변경하고 설정을 다시 배포하세요.\n"
+
+msgid "Final delivery interrupted"
+msgstr "최종 발송이 중단되었습니다"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"최종 메시지를 보내는 동안 생존 확인이 도착했습니다. 나머지 이메일은 취소되었고 스위치는 이제 해제되었습니다. 원할 때 다시 작동시키세요.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "다음 수신자는 이미 최종 메시지를 받았습니다:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "발송이 중단되어 다음 수신자는 메시지를 받았을 수도 있습니다:"
+
+msgid "No recipient was contacted."
+msgstr "어떤 수신자에게도 연락하지 않았습니다."
+
+msgid "The mailbox cannot be read"
+msgstr "메일함을 읽을 수 없습니다"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"simple-dms가 서비스 계정의 메일함을 읽을 수 없습니다. 메일함에 생존 확인이 와 있을 수 있으므로 최종 메시지는 보류 중입니다.\n"
+"\n"
+"장애 시각: {time}\n"
+"오류: {error}\n"
+"\n"
+"simple-dms는 계속 시도합니다. 지금 생존 확인을 보내면 메일함을 다시 읽을 수 있게 되는 즉시 반영됩니다.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"메일 서버가 로그인을 거부했습니다. 서비스 계정의 비밀번호를 확인하세요. 변경되었다면 새 비밀번호를 배포하세요.\n"
+"\n"
+"다음 시도: {time}\n"
+
+msgid "New configuration in use"
+msgstr "새 설정을 사용 중입니다"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"새 설정이 유효하며 이제 사용 중입니다.\n"
+
+msgid "Changed settings:"
+msgstr "변경된 설정:"
+
+msgid "The list of changed settings is not available."
+msgstr "변경된 설정의 목록을 표시할 수 없습니다."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "카운트다운이 처음부터 다시 시작되었습니다. 새 기한: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "현재 적용되는 기간:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "설정된 수신자가 없습니다. 스위치를 작동시키려면 한 명 이상 필요합니다."
+
+msgid "Configuration error"
+msgstr "설정 오류"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"새 설정이 유효하지 않아 사용되지 않습니다. 이전 설정을 계속 사용합니다.\n"
+
+msgid "Settings in error:"
+msgstr "오류가 있는 설정:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr "모든 수신자가 제거되었습니다. 스위치를 해제하지 않으면 이전 수신자가 그대로 최종 메시지를 받습니다.\n"
+
+msgid "The switch has failed"
+msgstr "스위치에 장애가 발생했습니다"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"메일 서버가 새 설정의 로그인을 거부했습니다. 스위치에 장애가 발생하여 더 이상 아무 동작도 하지 않습니다. 알림을 받지 못하며 최종 메시지도 발송되지 않습니다.\n"
+"\n"
+"서비스 계정의 사용자 이름과 비밀번호를 확인한 다음 수정한 설정을 배포하세요. 이미 올바른 값이었다면 메일 서버가 다시 받아들일 때 다음 명령을 실행하세요: simple-"
+"dms arm\n"
+"\n"
+"이 문제에 관한 이메일은 이 한 통뿐입니다.\n"
+
+msgid "The switch has never been armed."
+msgstr "스위치가 작동된 적이 없습니다."
+
+msgid "The switch is disarmed."
+msgstr "스위치가 해제되어 있습니다."
+
+msgid "The switch is armed."
+msgstr "스위치가 작동 중입니다."
+
+msgid "The final message is being sent."
+msgstr "최종 메시지를 보내는 중입니다."
+
+msgid "The final message was sent to every recipient."
+msgstr "최종 메시지를 모든 수신자에게 보냈습니다."
+
+msgid "The switch has failed and does nothing more."
+msgstr "스위치에 장애가 발생하여 더 이상 아무 동작도 하지 않습니다."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "남은 시간: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "기한: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "다음 알림: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "최종 이메일의 가장 이른 시각: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "마지막 생존 확인: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "마지막 확인: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "메일함을 마지막으로 읽은 시각: {time}"
+
+msgid "none"
+msgstr "없음"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "오류 ({category}), {time}부터: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "최신 설정이 거부되었습니다."
+
+msgid "Status of the switch"
+msgstr "스위치 상태"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"{name} 님, 안녕하세요.\n"
+"\n"
+"simple-dms의 상태를 요청하셨습니다.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "요청으로 인해 카운트다운이 변경되지 않았습니다."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr "기한이 지났으므로 요청이 생존 확인으로 처리되었습니다. 카운트다운이 처음부터 다시 시작되었습니다.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr "최종 메시지를 보내는 중이었으므로 요청이 생존 확인으로 처리되었습니다. 나머지 이메일은 취소되었고 스위치는 이제 해제되었습니다.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"simple-dms 테스트입니다. 이 파일을 올바르게 열었습니다.\n"
+"\n"
+"코드: {code}\n"
+"\n"
+"이 테스트를 요청한 사람에게 이 코드를 알려 주세요. 그러면 언젠가 받을 수도 있는 메시지를 열 수 있다는 것을 그 사람이 알게 됩니다.\n"
+"\n"
+"암호 문구를 보관하세요. 다시 필요합니다.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "{name} 글꼴을 사용할 수 없습니다"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "메시지에 표시할 수 없는 문자가 있습니다"
+
+msgid "final.check cannot be read"
+msgstr "final.check를 읽을 수 없습니다"
+
+msgid "final.check is damaged"
+msgstr "final.check가 손상되었습니다"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check의 버전을 알 수 없거나 값이 유효하지 않습니다"
+
+msgid "final.check contains invalid values"
+msgstr "final.check에 유효하지 않은 값이 있습니다"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf와 final.check가 일치하지 않습니다"
+
+msgid "the email contains a secret and was not sent"
+msgstr "이메일에 비밀 문구가 들어 있어 보내지 않았습니다"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "일관되지 않은 상태: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "상태를 읽을 수 없습니다: {error}"
+
+msgid "no state is stored"
+msgstr "저장된 상태가 없습니다"
+
+msgid "the state file is damaged"
+msgstr "상태 파일이 손상되었습니다"
+

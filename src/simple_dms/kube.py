@@ -12,8 +12,14 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import HTTPSHandler, ProxyHandler, Request, build_opener
 
+from simple_dms.i18n import E_, N_
+
 SECRET_NAME = "simple-dms-active"  # noqa: S105 - name of the object, not a secret
 ACCOUNT = Path("/var/run/secrets/kubernetes.io/serviceaccount")
+
+
+ANSWERED = E_("the Kubernetes API answered {code}")
+CALL_FAILED = E_("the Kubernetes API failed: {error}")
 
 
 class KubeError(Exception):
@@ -35,23 +41,23 @@ class SecretWriter:
         try:
             secret = self._request("GET")
             if not isinstance(secret, dict):
-                raise KubeError("the Kubernetes API sent an unexpected reply")
+                raise KubeError(N_("the Kubernetes API sent an unexpected reply"))
             secret["data"] = {
                 name: base64.b64encode(content).decode() for name, content in files.items()
             }
             self._request("PUT", json.dumps(secret).encode())
         except HTTPError as error:
             error.close()
-            raise KubeError(f"the Kubernetes API answered {error.code}") from None
+            raise KubeError(ANSWERED.format(code=error.code)) from None
         except (HTTPException, OSError) as error:
-            raise KubeError(f"the Kubernetes API failed: {type(error).__name__}") from error
+            raise KubeError(CALL_FAILED.format(error=type(error).__name__)) from error
         except ValueError as error:
-            raise KubeError("the Kubernetes API sent an unexpected reply") from error
+            raise KubeError(N_("the Kubernetes API sent an unexpected reply")) from error
 
     def _request(self, method: str, content: bytes | None = None) -> object:
         host = self.environment.get("KUBERNETES_SERVICE_HOST")
         if not host:
-            raise KubeError("the tool is not running in a cluster")
+            raise KubeError(N_("the tool is not running in a cluster"))
         host = f"[{host}]" if ":" in host else host
         port = self.environment.get("KUBERNETES_SERVICE_PORT", "443")
         namespace = (self.account / "namespace").read_text().strip()

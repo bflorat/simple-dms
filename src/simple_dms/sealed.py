@@ -15,6 +15,8 @@ from fontTools.ttLib import TTFont, TTLibError
 from fpdf import FPDF
 from fpdf.enums import EncryptionMethod
 
+from simple_dms.i18n import E_, N_
+
 FONT = Path(__file__).parent / "fonts" / "NotoSans-Regular.ttf"
 MAX_PDF_SIZE = 700 * 1024
 VERSION = 1
@@ -26,6 +28,9 @@ _SCRIPTS = (
     "LATIN", "GREEK", "CYRILLIC", "CJK", "IDEOGRAPHIC", "HIRAGANA", "KATAKANA",
     "KATAKANA-HIRAGANA", "HALFWIDTH", "FULLWIDTH", "HANGUL", "MICRO", "FEMININE", "MASCULINE",
 )  # fmt: skip
+
+
+UNUSABLE_FONT = E_("the font {name} cannot be used")
 
 
 class SealedError(Exception):
@@ -56,7 +61,7 @@ def _font_characters(paths: Iterable[Path]) -> set[int]:
             with TTFont(path, fontNumber=0) as font:
                 known.update(font.getBestCmap() or {})
         except (OSError, TTLibError) as error:
-            raise SealedError(f"the font {path.name} cannot be used") from error
+            raise SealedError(UNUSABLE_FONT.format(name=path.name)) from error
     return known
 
 
@@ -72,7 +77,7 @@ def refused_characters(text: str, extra_fonts: Sequence[Path] = ()) -> list[str]
 
 def create_pdf(text: str, passphrase: str, extra_fonts: Sequence[Path] = ()) -> bytes:
     if refused_characters(text, extra_fonts):
-        raise SealedError("the message contains characters that cannot be displayed")
+        raise SealedError(N_("the message contains characters that cannot be displayed"))
     pdf = FPDF(format="A4")
     pdf.set_margin(20)
     pdf.add_font("main", fname=FONT)
@@ -120,13 +125,13 @@ def _load_check(content: bytes) -> dict:
     try:
         data = json.loads(content)
     except (ValueError, RecursionError) as error:
-        raise SealedError("final.check cannot be read") from error
+        raise SealedError(N_("final.check cannot be read")) from error
     names = {"version", "pdf_sha256", "salt", "scrypt_n", "scrypt_r", "scrypt_p", "pdf_hmac"}
     if not isinstance(data, dict) or set(data) != names:
-        raise SealedError("final.check is damaged")
+        raise SealedError(N_("final.check is damaged"))
     numbers = [data[name] for name in ("version", "scrypt_n", "scrypt_r", "scrypt_p")]
     if not all(type(number) is int for number in numbers) or data["version"] != VERSION:
-        raise SealedError("final.check has an unknown version or invalid values")
+        raise SealedError(N_("final.check has an unknown version or invalid values"))
     n = data["scrypt_n"]
     if (
         not 2 <= n <= _MAX_SCRYPT_N
@@ -137,14 +142,14 @@ def _load_check(content: bytes) -> dict:
         or not _is_hexadecimal(data["pdf_hmac"], 64)
         or not _is_hexadecimal(data["salt"], 32)
     ):
-        raise SealedError("final.check contains invalid values")
+        raise SealedError(N_("final.check contains invalid values"))
     return data
 
 
 def verify_checksum(pdf: bytes, check: bytes) -> None:
     """Detect a damaged PDF or mismatched files, without knowing SECRET_2."""
     if hashlib.sha256(pdf).hexdigest() != _load_check(check)["pdf_sha256"]:
-        raise SealedError("final.pdf does not match final.check")
+        raise SealedError(N_("final.pdf does not match final.check"))
 
 
 def matches_passphrase(pdf: bytes, check: bytes, passphrase: str) -> bool:

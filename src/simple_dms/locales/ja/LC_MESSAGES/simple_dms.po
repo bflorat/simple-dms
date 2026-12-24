@@ -1,0 +1,906 @@
+# ja translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: ja\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "使用できる設定ファイルが見つかりませんでした"
+
+msgid "at least one recipient is required"
+msgstr "受取人が少なくとも1人必要です"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "メールサーバーが新しい設定でのログインを拒否しました"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "暗号化されたメッセージが破損しています: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "新しい設定をテストできませんでした: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "最後の有効な設定を保存できませんでした: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "最新の設定は拒否されました"
+
+msgid "this file is missing or cannot be read"
+msgstr "このファイルが存在しないか、読み取れません"
+
+msgid "a valid configuration was deployed"
+msgstr "有効な設定が配備されました"
+
+msgid "the clock is earlier than the last check"
+msgstr "時計が前回の確認時刻より遅れています"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "生存確認により最終送信が中断されました"
+
+msgid "the deadline has passed"
+msgstr "期限が過ぎました"
+
+msgid "the final email was sent to every recipient"
+msgstr "最終メールはすべての受取人に送信されました"
+
+msgid "as soon as it is needed"
+msgstr "必要になり次第"
+
+msgid "Email dead man's switch"
+msgstr "メールによるデッドマンスイッチ"
+
+msgid "show the version"
+msgstr "バージョンを表示する"
+
+msgid "create a commented configuration file"
+msgstr "コメント付きの設定ファイルを作成する"
+
+msgid "encrypt the final message"
+msgstr "最終メッセージを暗号化する"
+
+msgid "final message, in UTF-8"
+msgstr "最終メッセージ (UTF-8)"
+
+msgid "default: final.pdf"
+msgstr "既定値: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "受取人がメッセージを開けるか確認する"
+
+msgid "default: every recipient"
+msgstr "既定値: すべての受取人"
+
+msgid "show the emails that would be sent"
+msgstr "送信される予定のメールを表示する"
+
+msgid "also send them to yourself"
+msgstr "自分にも送信する"
+
+msgid "start the countdown"
+msgstr "カウントダウンを開始する"
+
+msgid "cancel all pending sends"
+msgstr "保留中の送信をすべて取り消す"
+
+msgid "show the state of the switch"
+msgstr "スイッチの状態を表示する"
+
+msgid "machine-readable output"
+msgstr "機械で読み取れる出力"
+
+msgid "repeat checks until stopped"
+msgstr "停止されるまで確認を繰り返す"
+
+msgid "run one check"
+msgstr "確認を1回実行する"
+
+msgid "Another command is still running. Try again."
+msgstr "別のコマンドがまだ実行中です。もう一度お試しください。"
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "保存された状態を使用できません: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "ストレージのエラー: {error}"
+
+msgid "Interrupted."
+msgstr "中断しました。"
+
+msgid "Type \"y\" to continue:"
+msgstr "続けるには \"y\" と入力してください:"
+
+msgid "The configuration is not valid:"
+msgstr "設定が無効です:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} はすでに存在するため、変更しませんでした。"
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} を作成しました。内容を記入してから、次を実行してください: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr "このコマンドにはパスフレーズが必要ですが、パスフレーズをクラスターに入れてはいけません。お使いのコンピューターで実行してください。"
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "このコマンドでパスフレーズを入力するには端末が必要です。"
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "受取人には次の文字が正しく表示されません:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "これらの文字を削除するか、設定 final.extra_fonts でフォントを追加してください。"
+
+msgid "Passphrase of the final message: "
+msgstr "最終メッセージのパスフレーズ: "
+
+msgid "Type it again: "
+msgstr "もう一度入力してください: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "2つの値が異なります。何も書き込みませんでした。"
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "暗号化されたメッセージが大きすぎます: {size} KiB (上限 {limit} KiB)。"
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "暗号化されたメッセージ: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "検証用ファイル: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"元のファイルは削除されていません: {path}\n"
+"このファイルは絶対に配備せず、パスフレーズはパスワード管理ツールに保管してください。"
+
+msgid "This passphrase cannot be used:"
+msgstr "このパスフレーズは使用できません:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "次の受取人にテストメールを送信します:"
+
+msgid "Nothing was sent."
+msgstr "何も送信しませんでした。"
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "各受取人があなたに伝えるべきコード: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: 送信済み"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: 未送信 ({error})"
+
+msgid "No recipient is configured."
+msgstr "受取人が設定されていません。"
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} は設定された受取人ではありません。"
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr "final.pdf の作成に使用したパスフレーズではありません。修正するか、もう一度実行してください: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml が存在しないか、読み取れません。まず次を実行してください: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} は UTF-8 のテキストではありません。"
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} は空です。"
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "ほかのユーザーがこれらのファイルにアクセスできます。権限を修正してください:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "メールボックスを読み取れません: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "メールを送信できません: {error}"
+
+msgid "the arm command was run"
+msgstr "arm コマンドが実行されました"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr "警告: 最初の警告が遅いため、最短の予告期間により最終メールが期限より後になります。"
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "保存された状態がありません。初回であれば正常です。そうでない場合、状態は失われています。"
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "保存された状態は破損しているため、置き換えられます。"
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "時計は {now} を示していますが、前回の確認は {last} でした。"
+
+msgid "Arming it again restarts the countdown."
+msgstr "もう一度作動させると、カウントダウンが最初から始まります。"
+
+msgid "Nothing was changed."
+msgstr "何も変更しませんでした。"
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "有効な設定が配備されると解除されます。"
+
+msgid "the disarm command was run"
+msgstr "disarm コマンドが実行されました"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "宛先: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "件名: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "添付ファイル: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "{address} に送信したテストメール: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr "保存された状態がありません。スイッチが一度も作動していないか、状態が失われています。作成するには次を実行してください: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "設定は有効です。"
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "理由: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr "再開するには、有効な設定を配備するか、問題を解決してから次を実行してください: simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "拒否されたログイン: {count}。次の試行: {time}"
+
+msgid "The settings are not available."
+msgstr "設定を表示できません。"
+
+msgid "Recipients:"
+msgstr "受取人:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "{time} に送信済み"
+
+msgid "interrupted, may have been sent"
+msgstr "中断されました (送信された可能性があります)"
+
+msgid "not sent yet"
+msgstr "まだ送信されていません"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "{address} への最終メール: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "次のいずれかを選んでください: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "このテキストは {limit} 文字を超えています"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "このテキストには {setting} の秘密の言葉が含まれています"
+
+msgid "this section is missing or invalid"
+msgstr "このセクションが存在しないか、無効です"
+
+msgid "this setting is required"
+msgstr "この設定は必須です"
+
+msgid "this setting must be a text that is not empty"
+msgstr "この設定には空でないテキストが必要です"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "改行と制御文字は使用できません"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "アクセント付きの文字と特殊文字は使用できません"
+
+msgid "this is not a valid email address"
+msgstr "有効なメールアドレスではありません"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "1 から 65535 までのポート番号を指定してください"
+
+msgid "this must be a list of valid texts"
+msgstr "有効なテキストのリストを指定してください"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "\"30s\"、\"5m\"、\"24h\"、\"14d\" のような期間を指定してください"
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "パスフレーズを設定に含めてはいけません。パスワード管理ツールに保管してください"
+
+msgid "this setting is unknown"
+msgstr "この設定は不明です"
+
+msgid "this is not a valid time zone name"
+msgstr "有効なタイムゾーン名ではありません"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "空白を除いて6文字以上、そのうち4文字以上は文字を使用してください"
+
+msgid "this address is already used by another recipient"
+msgstr "このアドレスはすでに別の受取人が使用しています"
+
+msgid "this must be a list of different durations"
+msgstr "互いに異なる期間のリストを指定してください"
+
+msgid "this must be shorter than the countdown"
+msgstr "カウントダウンより短くしてください"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "retry_interval より短くすることはできません"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "\"100KiB\" から \"20MiB\" までのサイズを指定してください"
+
+msgid "this title must contain at least one word"
+msgstr "この件名には少なくとも1つの単語が必要です"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "この件名に proof_of_life.subject のすべての単語を含めることはできません"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "サービスアカウントと見守り対象者には異なるアドレスが必要です"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "受取人はサービスアカウントのアドレスを使用できません"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "この秘密の言葉は simple-dms が送信するテキストに含まれています。別のものを選んでください"
+
+msgid "the file cannot be read"
+msgstr "ファイルを読み取れません"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "パスフレーズは {count} 文字以上必要です"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "パスフレーズが {count} 文字を超えています"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "パスフレーズにアクセント付きの文字や特殊記号は使用できません"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "パスフレーズには異なる文字が {count} 種類以上必要です"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr "パスフレーズには次のうち3種類以上が必要です: 小文字、大文字、数字、その他の文字"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "パスフレーズに見守り対象者の名前が含まれています"
+
+msgid "the passphrase contains a configured email address"
+msgstr "パスフレーズに設定済みのメールアドレスが含まれています"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "パスフレーズと別の秘密の言葉の一方が他方を含んでいます"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "パスフレーズは simple-dms が送信するテキストに含まれています"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "パスフレーズが設定 {setting} に含まれています"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count}日"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count}時間"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count}分"
+
+msgid "less than a minute"
+msgstr "1分未満"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "Kubernetes API の応答は {code} でした"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "Kubernetes API の呼び出しに失敗しました: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "Kubernetes API から予期しない応答がありました"
+
+msgid "the tool is not running in a cluster"
+msgstr "このツールはクラスター内で実行されていません"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "メールサーバーから予期しない応答がありました"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "残り時間: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"simple-dms は最近、あなたからの生存確認を受け取っていません。何もしなければ、あなたの最終メッセージが送信されます。\n"
+"\n"
+"残り時間: {remaining}\n"
+"期限: {deadline}\n"
+"\n"
+"生存を確認するには、このメールに返信し、本文に生存確認用の秘密の言葉を書いてください。次の件名で {service} に新しいメールを送ることもできます: {title}\n"
+"\n"
+"確認のメールが届きます。届かない場合、生存確認は受け付けられていません。\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "{name} さんからのメッセージ"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"こんにちは。\n"
+"\n"
+"{name} さんは、添付のメッセージをあなたのために用意していました。{name} さんからの応答がなくなった場合に送信されることになっており、{name} "
+"さんからはしばらく応答がありません。\n"
+"\n"
+"このメールは simple-dms が自動的に送信しました。\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"メッセージは、{name} さんが事前にあなたに伝えたパスフレーズで保護されています。読むには:\n"
+"\n"
+"1. 添付ファイルをパソコンまたはスマートフォンに保存します。\n"
+"2. ウェブブラウザーまたは PDF 閲覧ソフトで開きます。\n"
+"3. パスフレーズを、大文字や空白も含めて、伝えられたとおり正確に入力します。\n"
+"4. 開けない場合は、別の無料の PDF 閲覧ソフトをお試しください。\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "{name} さんからの伝言:"
+
+msgid "[TEST]"
+msgstr "[テスト]"
+
+msgid "Can you open this message?"
+msgstr "このメッセージを開けますか？"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"こんにちは。\n"
+"\n"
+"これはテストです。{name} さんは無事で、何も起きていません。{name} さんは将来 simple-dms "
+"で暗号化されたメッセージをあなたに送る可能性があり、あなたがそれを開けるか確認したいと考えています。添付ファイルは見本にすぎません。\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"ファイルには6桁のコードが書かれています。このメールにコードを書いて返信してください。返信は {name} さんに届きます。\n"
+"\n"
+"パスフレーズがもう手元にない場合や、ファイルを開けない場合は、{name} さんに伝えてください。\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "dry-run コマンドで依頼された写しです。カウントダウンは変わっていません。"
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "警告 {number}/{count}、予定: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "{address} への最終メール、最も早い場合: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "日時なし: スイッチが一度も作動していないか、状態が失われています。"
+
+msgid "No dates: they are known only in the pod."
+msgstr "日時なし: 日時は pod の中でのみ分かります。"
+
+msgid "No dates: the stored state cannot be used."
+msgstr "日時なし: 保存された状態を使用できません。"
+
+msgid "No dates: the switch is disarmed."
+msgstr "日時なし: スイッチは解除されています。"
+
+msgid "No dates: the final message is being sent."
+msgstr "日時なし: 最終メッセージを送信中です。"
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "日時なし: 最終メッセージはすべての受取人に送信されました。"
+
+msgid "No dates: the switch has failed."
+msgstr "日時なし: スイッチに障害が発生しました。"
+
+msgid "Proof of life accepted"
+msgstr "生存確認を受け付けました"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"あなたの生存確認を受け付けました。\n"
+"\n"
+"受信: {received}\n"
+"新しい期限: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "最初の警告: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr "あなたが送信したものでない場合、ほかの誰かが生存確認用の秘密の言葉を知っています。設定 {setting} を変更し、設定をもう一度配備してください。\n"
+
+msgid "Final delivery interrupted"
+msgstr "最終送信を中断しました"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"最終メッセージの送信中に、あなたの生存確認が届きました。残りのメールは取り消され、スイッチは解除されています。準備ができたら、もう一度作動させてください。\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "次の受取人はすでに最終メッセージを受け取っています:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "送信が中断されたため、次の受取人は受け取った可能性があります:"
+
+msgid "No recipient was contacted."
+msgstr "どの受取人にも連絡していません。"
+
+msgid "The mailbox cannot be read"
+msgstr "メールボックスを読み取れません"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"simple-dms はサービスアカウントのメールボックスを読み取れません。生存確認が届いている可能性があるため、最終メッセージは保留されています。\n"
+"\n"
+"障害の発生日時: {time}\n"
+"エラー: {error}\n"
+"\n"
+"simple-dms は試行を続けます。いま生存確認を送ると、メールボックスを再び読み取れるようになった時点で反映されます。\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"メールサーバーがログインを拒否しました。サービスアカウントのパスワードを確認してください。変更されている場合は、新しいパスワードを配備してください。\n"
+"\n"
+"次の試行: {time}\n"
+
+msgid "New configuration in use"
+msgstr "新しい設定を使用しています"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"新しい設定は有効で、現在使用されています。\n"
+
+msgid "Changed settings:"
+msgstr "変更された設定:"
+
+msgid "The list of changed settings is not available."
+msgstr "変更された設定の一覧は表示できません。"
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "カウントダウンが最初から始まりました。新しい期限: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "現在有効な期間:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "受取人が設定されていません。スイッチを作動させるには少なくとも1人必要です。"
+
+msgid "Configuration error"
+msgstr "設定のエラー"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"新しい設定は無効なため、使用されていません。以前の設定が引き続き使用されます。\n"
+
+msgid "Settings in error:"
+msgstr "エラーのある設定:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr "すべての受取人が削除されました。スイッチを解除しない限り、以前の受取人に最終メッセージが届きます。\n"
+
+msgid "The switch has failed"
+msgstr "スイッチに障害が発生しました"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"メールサーバーが新しい設定でのログインを拒否しました。スイッチに障害が発生し、動作を停止しています。警告は届かず、最終メッセージも送信されません。\n"
+"\n"
+"サービスアカウントのユーザー名とパスワードを確認し、修正した設定を配備してください。もともと正しかった場合は、メールサーバーが再び受け付けるようになってから次のコマンドを実行してください: "
+"simple-dms arm\n"
+"\n"
+"この問題についてのメールはこの1通だけです。\n"
+
+msgid "The switch has never been armed."
+msgstr "スイッチは一度も作動していません。"
+
+msgid "The switch is disarmed."
+msgstr "スイッチは解除されています。"
+
+msgid "The switch is armed."
+msgstr "スイッチは作動中です。"
+
+msgid "The final message is being sent."
+msgstr "最終メッセージを送信中です。"
+
+msgid "The final message was sent to every recipient."
+msgstr "最終メッセージはすべての受取人に送信されました。"
+
+msgid "The switch has failed and does nothing more."
+msgstr "スイッチに障害が発生し、動作を停止しています。"
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "残り時間: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "期限: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "次の警告: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "最終メールの最も早い日時: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "前回の生存確認: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "前回の確認: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "メールボックスを最後に読み取れた日時: {time}"
+
+msgid "none"
+msgstr "なし"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "エラー ({category})、{time} から: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "最新の設定は拒否されました。"
+
+msgid "Status of the switch"
+msgstr "スイッチの状態"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"{name} 様\n"
+"\n"
+"simple-dms の状態のお問い合わせがありました。\n"
+
+msgid "Your request did not change the countdown."
+msgstr "お問い合わせによるカウントダウンの変更はありません。"
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr "期限が過ぎていたため、お問い合わせは生存確認として扱われ、カウントダウンが最初から始まりました。\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr "最終メッセージの送信中だったため、お問い合わせは生存確認として扱われました。残りのメールは取り消され、スイッチは解除されています。\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"これは simple-dms のテストです。このファイルは正しく開けました。\n"
+"\n"
+"コード: {code}\n"
+"\n"
+"このテストを依頼した人に、このコードを伝えてください。将来あなたに届くかもしれないメッセージを開けることが、その人に分かります。\n"
+"\n"
+"パスフレーズは保管しておいてください。また必要になります。\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "フォント {name} を使用できません"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "メッセージに表示できない文字が含まれています"
+
+msgid "final.check cannot be read"
+msgstr "final.check を読み取れません"
+
+msgid "final.check is damaged"
+msgstr "final.check が破損しています"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check のバージョンが不明か、値が無効です"
+
+msgid "final.check contains invalid values"
+msgstr "final.check に無効な値が含まれています"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf と final.check が一致しません"
+
+msgid "the email contains a secret and was not sent"
+msgstr "メールに秘密の言葉が含まれているため、送信しませんでした"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "状態に矛盾があります: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "状態を読み取れません: {error}"
+
+msgid "no state is stored"
+msgstr "保存された状態がありません"
+
+msgid "the state file is damaged"
+msgstr "状態ファイルが破損しています"
+

@@ -1,0 +1,946 @@
+# it translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: it\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "non è stato trovato alcun file di configurazione utilizzabile"
+
+msgid "at least one recipient is required"
+msgstr "è necessario almeno un destinatario"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "il server di posta ha rifiutato l'accesso con la nuova configurazione"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "il messaggio cifrato è danneggiato: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "non è stato possibile provare la nuova configurazione: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "non è stato possibile salvare l'ultima configurazione valida: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "l'ultima configurazione è stata rifiutata"
+
+msgid "this file is missing or cannot be read"
+msgstr "questo file manca o non può essere letto"
+
+msgid "a valid configuration was deployed"
+msgstr "è stata distribuita una configurazione valida"
+
+msgid "the clock is earlier than the last check"
+msgstr "l'orologio è indietro rispetto all'ultimo controllo"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "una prova di vita ha interrotto l'invio finale"
+
+msgid "the deadline has passed"
+msgstr "la scadenza è passata"
+
+msgid "the final email was sent to every recipient"
+msgstr "l'email finale è stata inviata a tutti i destinatari"
+
+msgid "as soon as it is needed"
+msgstr "appena necessario"
+
+msgid "Email dead man's switch"
+msgstr "Interruttore dell'uomo morto via email"
+
+msgid "show the version"
+msgstr "mostra la versione"
+
+msgid "create a commented configuration file"
+msgstr "crea un file di configurazione commentato"
+
+msgid "encrypt the final message"
+msgstr "cifra il messaggio finale"
+
+msgid "final message, in UTF-8"
+msgstr "messaggio finale, in UTF-8"
+
+msgid "default: final.pdf"
+msgstr "predefinito: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "verifica che i destinatari possano aprire il messaggio"
+
+msgid "default: every recipient"
+msgstr "predefinito: tutti i destinatari"
+
+msgid "show the emails that would be sent"
+msgstr "mostra le email che sarebbero inviate"
+
+msgid "also send them to yourself"
+msgstr "le invia anche a Lei"
+
+msgid "start the countdown"
+msgstr "avvia il conto alla rovescia"
+
+msgid "cancel all pending sends"
+msgstr "annulla tutti gli invii in attesa"
+
+msgid "show the state of the switch"
+msgstr "mostra lo stato dell'interruttore"
+
+msgid "machine-readable output"
+msgstr "output leggibile da una macchina"
+
+msgid "repeat checks until stopped"
+msgstr "ripete i controlli fino all'arresto"
+
+msgid "run one check"
+msgstr "esegue un solo controllo"
+
+msgid "Another command is still running. Try again."
+msgstr "Un altro comando è ancora in esecuzione. Riprovi."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "Lo stato salvato non può essere utilizzato: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Errore di archiviazione: {error}"
+
+msgid "Interrupted."
+msgstr "Interrotto."
+
+msgid "Type \"y\" to continue:"
+msgstr "Digiti \"y\" per continuare:"
+
+msgid "The configuration is not valid:"
+msgstr "La configurazione non è valida:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} esiste già e non è stato modificato."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} è stato creato. Lo completi, poi esegua: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+"Questo comando richiede la passphrase, che non deve mai entrare nel cluster. Lo esegua sul Suo "
+"computer."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Questo comando richiede un terminale per chiedere la passphrase."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "I destinatari non vedrebbero correttamente questi caratteri:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Li rimuova o aggiunga un font con l'impostazione final.extra_fonts."
+
+msgid "Passphrase of the final message: "
+msgstr "Passphrase del messaggio finale: "
+
+msgid "Type it again: "
+msgstr "La digiti di nuovo: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "I due valori sono diversi. Non è stato scritto nulla."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Il messaggio cifrato è troppo grande: {size} KiB invece di {limit} KiB."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Messaggio cifrato: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "File di verifica: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Il file originale non è stato eliminato: {path}\n"
+"Non lo distribuisca mai e conservi la passphrase nel Suo gestore di password."
+
+msgid "This passphrase cannot be used:"
+msgstr "Questa passphrase non può essere utilizzata:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Un'email di prova sarà inviata a questi destinatari:"
+
+msgid "Nothing was sent."
+msgstr "Non è stato inviato nulla."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Codice che ogni destinatario deve comunicarLe: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: inviata"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: non inviata ({error})"
+
+msgid "No recipient is configured."
+msgstr "Nessun destinatario è configurato."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} non è uno dei destinatari configurati."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr ""
+"Questa non è la passphrase utilizzata per creare final.pdf. La corregga oppure esegua di nuovo: "
+"seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml manca o non può essere letto. Esegua prima: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} non è un testo UTF-8."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} è vuoto."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "Altri utenti possono accedere a questi file. Corregga i loro permessi:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "La casella di posta non può essere letta: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "Le email non possono essere inviate: {error}"
+
+msgid "the arm command was run"
+msgstr "è stato eseguito il comando arm"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+"Attenzione: il primo avviso è così tardivo che il preavviso minimo ritarda l'email finale oltre "
+"la scadenza."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "Nessuno stato è salvato. È normale la prima volta. Altrimenti, lo stato è andato perso."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "Lo stato salvato è danneggiato e sarà sostituito."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "L'orologio segna {now}, ma l'ultimo controllo è stato fatto il {last}."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Armarlo di nuovo fa ripartire il conto alla rovescia."
+
+msgid "Nothing was changed."
+msgstr "Non è stato modificato nulla."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "Sarà disarmato quando sarà distribuita una configurazione valida."
+
+msgid "the disarm command was run"
+msgstr "è stato eseguito il comando disarm"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "A: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Oggetto: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Allegato: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "Email di prova inviate a {address}: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Nessuno stato è salvato: l'interruttore non è mai stato armato o il suo stato è andato perso. Per"
+" crearlo, esegua: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "La configurazione è valida."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Motivo: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Per riavviarlo, distribuisca una configurazione valida, oppure corregga il problema ed esegua: "
+"simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Accessi rifiutati: {count}. Prossimo tentativo: {time}"
+
+msgid "The settings are not available."
+msgstr "Le impostazioni non sono disponibili."
+
+msgid "Recipients:"
+msgstr "Destinatari:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "inviata il {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "interrotta, forse inviata"
+
+msgid "not sent yet"
+msgstr "non ancora inviata"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "Email finale a {address}: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "scelga uno di questi valori: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "questo testo ha più di {limit} caratteri"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "questo testo contiene il segreto di {setting}"
+
+msgid "this section is missing or invalid"
+msgstr "questa sezione manca o non è valida"
+
+msgid "this setting is required"
+msgstr "questa impostazione è obbligatoria"
+
+msgid "this setting must be a text that is not empty"
+msgstr "questa impostazione deve essere un testo non vuoto"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "le interruzioni di riga e i caratteri di controllo non sono consentiti"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "le lettere accentate e i caratteri speciali non sono consentiti"
+
+msgid "this is not a valid email address"
+msgstr "questo non è un indirizzo email valido"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "deve essere un numero di porta da 1 a 65535"
+
+msgid "this must be a list of valid texts"
+msgstr "deve essere un elenco di testi validi"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "deve essere una durata come \"30s\", \"5m\", \"24h\" o \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "la passphrase non deve mai trovarsi nella configurazione: la conservi nel Suo gestore di password"
+
+msgid "this setting is unknown"
+msgstr "questa impostazione è sconosciuta"
+
+msgid "this is not a valid time zone name"
+msgstr "questo non è un nome di fuso orario valido"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "utilizzi almeno 6 caratteri senza contare gli spazi, di cui almeno 4 lettere"
+
+msgid "this address is already used by another recipient"
+msgstr "questo indirizzo è già utilizzato da un altro destinatario"
+
+msgid "this must be a list of different durations"
+msgstr "deve essere un elenco di durate diverse"
+
+msgid "this must be shorter than the countdown"
+msgstr "deve essere più breve del conto alla rovescia"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "non deve essere più breve di retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "deve essere una dimensione da \"100KiB\" a \"20MiB\""
+
+msgid "this title must contain at least one word"
+msgstr "questo oggetto deve contenere almeno una parola"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "questo oggetto non deve contenere tutte le parole di proof_of_life.subject"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "l'account di servizio e la persona monitorata devono avere indirizzi diversi"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "un destinatario non può utilizzare l'indirizzo dell'account di servizio"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "questo segreto compare in un testo inviato da simple-dms: ne scelga un altro"
+
+msgid "the file cannot be read"
+msgstr "il file non può essere letto"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "la passphrase deve avere almeno {count} caratteri"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "la passphrase ha più di {count} caratteri"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "la passphrase non può contenere lettere accentate o simboli speciali"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "la passphrase deve avere almeno {count} caratteri diversi"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"la passphrase deve contenere almeno tre di questi tipi: minuscole, maiuscole, cifre, altri "
+"caratteri"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "la passphrase contiene il nome della persona monitorata"
+
+msgid "the passphrase contains a configured email address"
+msgstr "la passphrase contiene un indirizzo email configurato"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "la passphrase e un altro segreto sono contenuti l'uno nell'altro"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "la passphrase compare in un testo inviato da simple-dms"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "la passphrase compare nell'impostazione {setting}"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} giorno"
+msgstr[1] "{count} giorni"
+msgstr[2] "{count} giorni"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ora"
+msgstr[1] "{count} ore"
+msgstr[2] "{count} ore"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minuto"
+msgstr[1] "{count} minuti"
+msgstr[2] "{count} minuti"
+
+msgid "less than a minute"
+msgstr "meno di un minuto"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "l'API di Kubernetes ha risposto {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "la chiamata all'API di Kubernetes non è riuscita: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "l'API di Kubernetes ha inviato una risposta inattesa"
+
+msgid "the tool is not running in a cluster"
+msgstr "lo strumento non è in esecuzione in un cluster"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "il server di posta ha inviato una risposta inattesa"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "tempo rimanente: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"simple-dms non ha ricevuto di recente alcuna prova di vita da parte Sua. Se non fa nulla, il Suo "
+"messaggio finale sarà inviato.\n"
+"\n"
+"Tempo rimanente: {remaining}\n"
+"Scadenza: {deadline}\n"
+"\n"
+"Per confermare di essere in vita, risponda a questa email e scriva nella risposta il Suo segreto "
+"di prova di vita. Può anche inviare una nuova email a {service} con questo oggetto: {title}\n"
+"\n"
+"Riceverà una conferma. Senza conferma, la Sua prova di vita non è stata accettata.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "Un messaggio da {name}"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Buongiorno,\n"
+"\n"
+"{name} ha preparato per Lei il messaggio allegato. Doveva essere inviato se {name} avesse smesso "
+"di rispondere, e {name} non risponde da qualche tempo.\n"
+"\n"
+"Questa email è stata inviata automaticamente da simple-dms.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Il messaggio è protetto da una passphrase che {name} Le ha comunicato in anticipo. Per leggerlo:\n"
+"\n"
+"1. Salvi l'allegato su un computer o un telefono.\n"
+"2. Lo apra con un browser web o un qualsiasi lettore PDF.\n"
+"3. Inserisca la passphrase esattamente come Le è stata comunicata, comprese le maiuscole e gli "
+"spazi.\n"
+"4. Se non si apre, provi un altro lettore PDF gratuito.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "Nota di {name}:"
+
+msgid "[TEST]"
+msgstr "[PROVA]"
+
+msgid "Can you open this message?"
+msgstr "Riesce ad aprire questo messaggio?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Buongiorno,\n"
+"\n"
+"questa è una prova. {name} sta bene e non è successo nulla. Un giorno {name} potrebbe inviarLe un"
+" messaggio cifrato con simple-dms e vuole verificare che Lei riesca ad aprirlo. Il file allegato "
+"è solo un esempio.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Il file contiene un codice di 6 cifre. Risponda a questa email con il codice: la Sua risposta "
+"arriverà a {name}.\n"
+"\n"
+"Se non ha più la passphrase o non riesce ad aprire il file, lo dica a {name}.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "Ha richiesto questa copia con il comando dry-run. Il conto alla rovescia non è cambiato."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Avviso {number} di {count}, previsto: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "Email finale a {address}, non prima di: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Nessuna data: l'interruttore non è mai stato armato o il suo stato è andato perso."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Nessuna data: le date sono note solo nel pod."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Nessuna data: lo stato salvato non può essere utilizzato."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Nessuna data: l'interruttore è disarmato."
+
+msgid "No dates: the final message is being sent."
+msgstr "Nessuna data: il messaggio finale è in corso di invio."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Nessuna data: il messaggio finale è stato inviato a tutti i destinatari."
+
+msgid "No dates: the switch has failed."
+msgstr "Nessuna data: l'interruttore è in errore."
+
+msgid "Proof of life accepted"
+msgstr "Prova di vita accettata"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"la Sua prova di vita è stata accettata.\n"
+"\n"
+"Ricevuta: {received}\n"
+"Nuova scadenza: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "Primo avviso: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Se non l'ha inviata Lei, qualcun altro conosce il Suo segreto di prova di vita. Cambi "
+"l'impostazione {setting} e distribuisca di nuovo la configurazione.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Invio finale interrotto"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"la Sua prova di vita è arrivata durante l'invio del Suo messaggio finale. Le email rimanenti sono"
+" state annullate e l'interruttore è ora disarmato. Lo armi di nuovo quando vuole.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "Questi destinatari hanno già ricevuto il messaggio finale:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "Questi destinatari potrebbero averlo ricevuto, perché un invio è stato interrotto:"
+
+msgid "No recipient was contacted."
+msgstr "Nessun destinatario è stato contattato."
+
+msgid "The mailbox cannot be read"
+msgstr "La casella di posta non può essere letta"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"simple-dms non riesce a leggere la casella di posta dell'account di servizio. Il Suo messaggio "
+"finale è in attesa, perché potrebbe esserci una prova di vita.\n"
+"\n"
+"Data del guasto: {time}\n"
+"Errore: {error}\n"
+"\n"
+"simple-dms continuerà a provare. Se invia ora una prova di vita, sarà presa in considerazione "
+"appena la casella di posta potrà essere letta di nuovo.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"Il server di posta ha rifiutato l'accesso. Controlli la password dell'account di servizio. Se è "
+"cambiata, distribuisca quella nuova.\n"
+"\n"
+"Prossimo tentativo: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Nuova configurazione in uso"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"la Sua nuova configurazione è valida ed è ora in uso.\n"
+
+msgid "Changed settings:"
+msgstr "Impostazioni modificate:"
+
+msgid "The list of changed settings is not available."
+msgstr "L'elenco delle impostazioni modificate non è disponibile."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Il conto alla rovescia è ripartito. Nuova scadenza: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Durate ora in vigore:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Nessun destinatario è configurato. Ne serve almeno uno per armare l'interruttore."
+
+msgid "Configuration error"
+msgstr "Errore di configurazione"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"la Sua nuova configurazione non è valida, quindi non viene utilizzata. Resta in uso la "
+"configurazione precedente.\n"
+
+msgid "Settings in error:"
+msgstr "Impostazioni errate:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Tutti i destinatari sono stati rimossi. I destinatari precedenti riceveranno comunque il "
+"messaggio finale, a meno che Lei non disarmi l'interruttore.\n"
+
+msgid "The switch has failed"
+msgstr "L'interruttore è in errore"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"il server di posta ha rifiutato l'accesso con la Sua nuova configurazione. L'interruttore è in "
+"errore e non fa più nulla: non riceverà alcun avviso e il Suo messaggio finale non sarà inviato."
+"\n"
+"\n"
+"Controlli il nome utente e la password dell'account di servizio, poi distribuisca la "
+"configurazione corretta. Se erano già giusti, esegua questo comando quando il server di posta li "
+"accetterà di nuovo: simple-dms arm\n"
+"\n"
+"Questa è l'unica email su questo problema.\n"
+
+msgid "The switch has never been armed."
+msgstr "L'interruttore non è mai stato armato."
+
+msgid "The switch is disarmed."
+msgstr "L'interruttore è disarmato."
+
+msgid "The switch is armed."
+msgstr "L'interruttore è armato."
+
+msgid "The final message is being sent."
+msgstr "Il messaggio finale è in corso di invio."
+
+msgid "The final message was sent to every recipient."
+msgstr "Il messaggio finale è stato inviato a tutti i destinatari."
+
+msgid "The switch has failed and does nothing more."
+msgstr "L'interruttore è in errore e non fa più nulla."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Tempo rimanente: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Scadenza: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Prossimo avviso: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "Email finale non prima di: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Ultima prova di vita: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Ultimo controllo: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Ultima lettura riuscita della casella di posta: {time}"
+
+msgid "none"
+msgstr "mai"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Errore ({category}) dal {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "L'ultima configurazione è stata rifiutata."
+
+msgid "Status of the switch"
+msgstr "Stato dell'interruttore"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Buongiorno {name},\n"
+"\n"
+"ha chiesto lo stato di simple-dms.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "La Sua richiesta non ha modificato il conto alla rovescia."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr ""
+"La scadenza era passata, quindi la Sua richiesta è valsa come prova di vita: il conto alla "
+"rovescia è ripartito.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Il Suo messaggio finale era in corso di invio, quindi la Sua richiesta è valsa come prova di "
+"vita: le email rimanenti sono state annullate e l'interruttore è ora disarmato.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Questa è una prova di simple-dms. Ha aperto correttamente questo file.\n"
+"\n"
+"Codice: {code}\n"
+"\n"
+"Comunichi questo codice alla persona che Le ha chiesto di fare questa prova. Così saprà che Lei "
+"può aprire il messaggio che un giorno potrebbe ricevere.\n"
+"\n"
+"Conservi la passphrase: ne avrà ancora bisogno.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "il font {name} non può essere utilizzato"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "il messaggio contiene caratteri che non possono essere visualizzati"
+
+msgid "final.check cannot be read"
+msgstr "final.check non può essere letto"
+
+msgid "final.check is damaged"
+msgstr "final.check è danneggiato"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check ha una versione sconosciuta o valori non validi"
+
+msgid "final.check contains invalid values"
+msgstr "final.check contiene valori non validi"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf non corrisponde a final.check"
+
+msgid "the email contains a secret and was not sent"
+msgstr "l'email contiene un segreto e non è stata inviata"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "stato incoerente: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "lo stato non può essere letto: {error}"
+
+msgid "no state is stored"
+msgstr "nessuno stato è salvato"
+
+msgid "the state file is damaged"
+msgstr "il file di stato è danneggiato"
+

@@ -12,6 +12,7 @@ from typing import Protocol
 
 from simple_dms.config import Config, ServiceAccount, contains
 from simple_dms.events import EventLog, clean, success_event
+from simple_dms.i18n import N_
 
 TIMEOUT = 30.0
 
@@ -166,7 +167,7 @@ class Sender:
     def _refuse_secrets(self, email: Email) -> None:
         for secret in self._secrets:
             if contains(email.subject, secret) or contains(email.body, secret):
-                raise SendBlocked("the email contains a secret and was not sent")
+                raise SendBlocked(N_("the email contains a secret and was not sent"))
 
     def _build(self, email: Email) -> EmailMessage:
         address = self.config.account.address

@@ -1,0 +1,942 @@
+# cs translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: cs\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "nebyly nalezeny žádné použitelné konfigurační soubory"
+
+msgid "at least one recipient is required"
+msgstr "je potřeba alespoň jeden příjemce"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "poštovní server odmítl přihlášení s novou konfigurací"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "zašifrovaná zpráva je poškozená: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "novou konfiguraci se nepodařilo vyzkoušet: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "poslední platnou konfiguraci se nepodařilo uložit: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "nejnovější konfigurace byla odmítnuta"
+
+msgid "this file is missing or cannot be read"
+msgstr "tento soubor chybí nebo ho nelze přečíst"
+
+msgid "a valid configuration was deployed"
+msgstr "byla nasazena platná konfigurace"
+
+msgid "the clock is earlier than the last check"
+msgstr "hodiny jsou pozadu oproti poslední kontrole"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "známka života přerušila konečné odesílání"
+
+msgid "the deadline has passed"
+msgstr "lhůta uplynula"
+
+msgid "the final email was sent to every recipient"
+msgstr "poslední e-mail byl odeslán všem příjemcům"
+
+msgid "as soon as it is needed"
+msgstr "jakmile to bude potřeba"
+
+msgid "Email dead man's switch"
+msgstr "E-mailový spínač mrtvého muže"
+
+msgid "show the version"
+msgstr "zobrazit verzi"
+
+msgid "create a commented configuration file"
+msgstr "vytvořit konfigurační soubor s komentáři"
+
+msgid "encrypt the final message"
+msgstr "zašifrovat poslední zprávu"
+
+msgid "final message, in UTF-8"
+msgstr "poslední zpráva, v UTF-8"
+
+msgid "default: final.pdf"
+msgstr "výchozí: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "ověřit, že příjemci mohou zprávu otevřít"
+
+msgid "default: every recipient"
+msgstr "výchozí: všichni příjemci"
+
+msgid "show the emails that would be sent"
+msgstr "zobrazit e-maily, které by byly odeslány"
+
+msgid "also send them to yourself"
+msgstr "poslat je také sobě"
+
+msgid "start the countdown"
+msgstr "spustit odpočet"
+
+msgid "cancel all pending sends"
+msgstr "zrušit všechna čekající odeslání"
+
+msgid "show the state of the switch"
+msgstr "zobrazit stav spínače"
+
+msgid "machine-readable output"
+msgstr "strojově čitelný výstup"
+
+msgid "repeat checks until stopped"
+msgstr "opakovat kontroly až do zastavení"
+
+msgid "run one check"
+msgstr "provést jednu kontrolu"
+
+msgid "Another command is still running. Try again."
+msgstr "Jiný příkaz ještě běží. Zkuste to znovu."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "Uložený stav nelze použít: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Chyba úložiště: {error}"
+
+msgid "Interrupted."
+msgstr "Přerušeno."
+
+msgid "Type \"y\" to continue:"
+msgstr "Pro pokračování napište \"y\":"
+
+msgid "The configuration is not valid:"
+msgstr "Konfigurace není platná:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "Soubor {path} už existuje a nebyl změněn."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "Soubor {path} byl vytvořen. Doplňte ho a potom spusťte: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+"Tento příkaz potřebuje heslovou frázi, která se nikdy nesmí dostat do clusteru. Spusťte ho na "
+"svém počítači."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Tento příkaz potřebuje terminál, aby se mohl zeptat na heslovou frázi."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "Příjemci by tyto znaky neviděli správně:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Odstraňte je, nebo přidejte písmo pomocí nastavení final.extra_fonts."
+
+msgid "Passphrase of the final message: "
+msgstr "Heslová fráze poslední zprávy: "
+
+msgid "Type it again: "
+msgstr "Napište ji znovu: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "Obě hodnoty se liší. Nic nebylo zapsáno."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Zašifrovaná zpráva je příliš velká: {size} KiB místo {limit} KiB."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Zašifrovaná zpráva: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "Kontrolní soubor: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Původní soubor nebyl smazán: {path}\n"
+"Nikdy ho nenasazujte a heslovou frázi uchovávejte ve správci hesel."
+
+msgid "This passphrase cannot be used:"
+msgstr "Tuto heslovou frázi nelze použít:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Testovací e-mail bude odeslán těmto příjemcům:"
+
+msgid "Nothing was sent."
+msgstr "Nic nebylo odesláno."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Kód, který vám musí sdělit každý příjemce: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: odesláno"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: neodesláno ({error})"
+
+msgid "No recipient is configured."
+msgstr "Není nastaven žádný příjemce."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} nepatří mezi nastavené příjemce."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr ""
+"Toto není heslová fráze použitá k vytvoření souboru final.pdf. Opravte ji, nebo znovu spusťte: "
+"seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "Soubor config.toml chybí nebo ho nelze přečíst. Nejprve spusťte: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "Soubor {path} není text v UTF-8."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "Soubor {path} je prázdný."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "K těmto souborům mají přístup jiní uživatelé. Opravte jejich oprávnění:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "Poštovní schránku nelze přečíst: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "E-maily nelze odesílat: {error}"
+
+msgid "the arm command was run"
+msgstr "byl spuštěn příkaz arm"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+"Upozornění: první výstraha přichází tak pozdě, že minimální předstih odkládá poslední e-mail až "
+"za lhůtu."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "Není uložen žádný stav. Poprvé je to normální. Jinak se stav ztratil."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "Uložený stav je poškozený a bude nahrazen."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "Hodiny ukazují {now}, ale poslední kontrola proběhla {last}."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Opětovná aktivace spustí odpočet od začátku."
+
+msgid "Nothing was changed."
+msgstr "Nic nebylo změněno."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "Spínač bude deaktivován, jakmile bude nasazena platná konfigurace."
+
+msgid "the disarm command was run"
+msgstr "byl spuštěn příkaz disarm"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "Komu: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Předmět: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Příloha: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "Testovací e-maily odeslané na {address}: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Není uložen žádný stav: spínač nebyl nikdy aktivován, nebo se jeho stav ztratil. Vytvoříte ho "
+"příkazem: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "Konfigurace je platná."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Důvod: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Chcete-li ho znovu spustit, nasaďte platnou konfiguraci, nebo odstraňte problém a spusťte: "
+"simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Odmítnutá přihlášení: {count}. Další pokus: {time}"
+
+msgid "The settings are not available."
+msgstr "Nastavení nejsou k dispozici."
+
+msgid "Recipients:"
+msgstr "Příjemci:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "odesláno {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "přerušeno, možná odesláno"
+
+msgid "not sent yet"
+msgstr "zatím neodesláno"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "Poslední e-mail na {address}: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "vyberte jednu z hodnot: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "tento text má více znaků než {limit}"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "tento text obsahuje tajemství z nastavení {setting}"
+
+msgid "this section is missing or invalid"
+msgstr "tato sekce chybí nebo není platná"
+
+msgid "this setting is required"
+msgstr "toto nastavení je povinné"
+
+msgid "this setting must be a text that is not empty"
+msgstr "toto nastavení musí být neprázdný text"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "konce řádků a řídicí znaky nejsou povoleny"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "písmena s diakritikou a zvláštní znaky nejsou povoleny"
+
+msgid "this is not a valid email address"
+msgstr "toto není platná e-mailová adresa"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "musí to být číslo portu od 1 do 65535"
+
+msgid "this must be a list of valid texts"
+msgstr "musí to být seznam platných textů"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "musí to být doba trvání, například \"30s\", \"5m\", \"24h\" nebo \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "heslová fráze nesmí nikdy být v konfiguraci: uchovávejte ji ve správci hesel"
+
+msgid "this setting is unknown"
+msgstr "toto nastavení je neznámé"
+
+msgid "this is not a valid time zone name"
+msgstr "toto není platný název časového pásma"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "použijte alespoň 6 znaků bez mezer, z toho alespoň 4 písmena"
+
+msgid "this address is already used by another recipient"
+msgstr "tuto adresu už používá jiný příjemce"
+
+msgid "this must be a list of different durations"
+msgstr "musí to být seznam různých dob trvání"
+
+msgid "this must be shorter than the countdown"
+msgstr "musí to být kratší než odpočet"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "nesmí to být kratší než retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "musí to být velikost od \"100KiB\" do \"20MiB\""
+
+msgid "this title must contain at least one word"
+msgstr "tento předmět musí obsahovat alespoň jedno slovo"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "tento předmět nesmí obsahovat všechna slova z proof_of_life.subject"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "účet služby a sledovaná osoba potřebují různé adresy"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "příjemce nemůže používat adresu účtu služby"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "toto tajemství se vyskytuje v textu, který odesílá simple-dms: zvolte jiné"
+
+msgid "the file cannot be read"
+msgstr "soubor nelze přečíst"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "minimální počet znaků heslové fráze: {count}"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "maximální počet znaků heslové fráze: {count}"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "heslová fráze nesmí obsahovat písmena s diakritikou ani zvláštní symboly"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "minimální počet různých znaků heslové fráze: {count}"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"heslová fráze musí obsahovat alespoň tři z těchto druhů: malá písmena, velká písmena, číslice, "
+"jiné znaky"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "heslová fráze obsahuje jméno sledované osoby"
+
+msgid "the passphrase contains a configured email address"
+msgstr "heslová fráze obsahuje nastavenou e-mailovou adresu"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "heslová fráze a jiné tajemství jsou obsaženy jedno v druhém"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "heslová fráze se vyskytuje v textu, který odesílá simple-dms"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "heslová fráze se vyskytuje v nastavení {setting}"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} den"
+msgstr[1] "{count} dny"
+msgstr[2] "{count} dní"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} hodina"
+msgstr[1] "{count} hodiny"
+msgstr[2] "{count} hodin"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minuta"
+msgstr[1] "{count} minuty"
+msgstr[2] "{count} minut"
+
+msgid "less than a minute"
+msgstr "méně než minuta"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "API Kubernetes odpovědělo {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "volání API Kubernetes selhalo: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "API Kubernetes poslalo neočekávanou odpověď"
+
+msgid "the tool is not running in a cluster"
+msgstr "nástroj neběží v clusteru"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "poštovní server poslal neočekávanou odpověď"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "zbývající čas: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"simple-dms od vás v poslední době neobdržel žádnou známku života. Pokud nic neuděláte, vaše "
+"poslední zpráva bude odeslána.\n"
+"\n"
+"Zbývající čas: {remaining}\n"
+"Lhůta: {deadline}\n"
+"\n"
+"Chcete-li potvrdit, že jste naživu, odpovězte na tento e-mail a do odpovědi napište své tajemství"
+" pro známku života. Můžete také poslat nový e-mail na adresu {service} s tímto předmětem: {title}"
+"\n"
+"\n"
+"Obdržíte potvrzení. Pokud ho neobdržíte, vaše známka života nebyla přijata.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "Zpráva od: {name}"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Dobrý den,\n"
+"\n"
+"přiloženou zprávu pro vás má připravenou {name}. Měla být odeslána, kdyby {name} přestal(a) "
+"odpovídat, a {name} už nějakou dobu neodpovídá.\n"
+"\n"
+"Tento e-mail odeslal automaticky simple-dms.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Zpráva je chráněna heslovou frází, kterou od odesílatele ({name}) už máte. Jak ji přečíst:\n"
+"\n"
+"1. Uložte přílohu do počítače nebo telefonu.\n"
+"2. Otevřete ji ve webovém prohlížeči nebo v libovolné čtečce PDF.\n"
+"3. Zadejte heslovou frázi přesně tak, jak jste ji dostali, včetně velkých písmen a mezer.\n"
+"4. Pokud se soubor neotevře, zkuste jinou bezplatnou čtečku PDF.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "Poznámka, kterou píše {name}:"
+
+msgid "[TEST]"
+msgstr "[TEST]"
+
+msgid "Can you open this message?"
+msgstr "Můžete otevřít tuto zprávu?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Dobrý den,\n"
+"\n"
+"toto je test. {name} je v pořádku a nic se nestalo. {name} vám možná jednou pošle zašifrovanou "
+"zprávu pomocí simple-dms a chce ověřit, že ji dokážete otevřít. Přiložený soubor je jen ukázka.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Soubor obsahuje 6místný kód. Odpovězte na tento e-mail a uveďte kód: vaši odpověď dostane {name}."
+"\n"
+"\n"
+"Pokud už heslovou frázi nemáte nebo soubor nemůžete otevřít, napište to v odpovědi. Dostane ji "
+"{name}.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "O tuto kopii jste požádali příkazem dry-run. Odpočet se nezměnil."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Výstraha {number} z {count}, naplánováno: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "Poslední e-mail na {address}, nejdříve: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Žádná data: spínač nebyl nikdy aktivován, nebo se jeho stav ztratil."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Žádná data: jsou známa pouze v podu."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Žádná data: uložený stav nelze použít."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Žádná data: spínač je deaktivován."
+
+msgid "No dates: the final message is being sent."
+msgstr "Žádná data: poslední zpráva se právě odesílá."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Žádná data: poslední zpráva byla odeslána všem příjemcům."
+
+msgid "No dates: the switch has failed."
+msgstr "Žádná data: spínač selhal."
+
+msgid "Proof of life accepted"
+msgstr "Známka života přijata"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"vaše známka života byla přijata.\n"
+"\n"
+"Přijato: {received}\n"
+"Nová lhůta: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "První výstraha: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Pokud jste ji neposlali vy, zná vaše tajemství pro známku života někdo jiný. Změňte nastavení "
+"{setting} a znovu nasaďte konfiguraci.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Konečné odesílání přerušeno"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"vaše známka života dorazila během odesílání vaší poslední zprávy. Zbývající e-maily byly zrušeny "
+"a spínač je nyní deaktivován. Až budete chtít, znovu ho aktivujte.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "Tito příjemci už poslední zprávu obdrželi:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "Tito příjemci ji možná obdrželi, protože odesílání bylo přerušeno:"
+
+msgid "No recipient was contacted."
+msgstr "Žádný příjemce nebyl kontaktován."
+
+msgid "The mailbox cannot be read"
+msgstr "Poštovní schránku nelze přečíst"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"simple-dms nemůže přečíst poštovní schránku účtu služby. Vaše poslední zpráva je pozastavena, "
+"protože tam může čekat známka života.\n"
+"\n"
+"Čas selhání: {time}\n"
+"Chyba: {error}\n"
+"\n"
+"simple-dms to bude zkoušet dál. Pokud teď pošlete známku života, započítá se, jakmile bude možné "
+"schránku znovu přečíst.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"Poštovní server odmítl přihlášení. Zkontrolujte heslo účtu služby. Pokud se změnilo, nasaďte "
+"nové.\n"
+"\n"
+"Další pokus: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Používá se nová konfigurace"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"vaše nová konfigurace je platná a nyní se používá.\n"
+
+msgid "Changed settings:"
+msgstr "Změněná nastavení:"
+
+msgid "The list of changed settings is not available."
+msgstr "Seznam změněných nastavení není k dispozici."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Odpočet začal znovu. Nová lhůta: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Nyní platné doby trvání:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Není nastaven žádný příjemce. K aktivaci spínače je potřeba alespoň jeden."
+
+msgid "Configuration error"
+msgstr "Chyba konfigurace"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"vaše nová konfigurace není platná, a proto se nepoužívá. Nadále se používá předchozí konfigurace."
+"\n"
+
+msgid "Settings in error:"
+msgstr "Chybná nastavení:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Všichni příjemci byli odstraněni. Předchozí příjemci poslední zprávu přesto obdrží, pokud spínač "
+"nedeaktivujete.\n"
+
+msgid "The switch has failed"
+msgstr "Spínač selhal"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"poštovní server odmítl přihlášení s vaší novou konfigurací. Spínač selhal a už nic nedělá: "
+"nedostanete žádnou výstrahu a vaše poslední zpráva nebude odeslána.\n"
+"\n"
+"Zkontrolujte uživatelské jméno a heslo účtu služby a potom nasaďte opravenou konfiguraci. Pokud "
+"už byly správné, spusťte tento příkaz, až je poštovní server znovu přijme: simple-dms arm\n"
+"\n"
+"Toto je jediný e-mail o tomto problému.\n"
+
+msgid "The switch has never been armed."
+msgstr "Spínač nebyl nikdy aktivován."
+
+msgid "The switch is disarmed."
+msgstr "Spínač je deaktivován."
+
+msgid "The switch is armed."
+msgstr "Spínač je aktivován."
+
+msgid "The final message is being sent."
+msgstr "Poslední zpráva se právě odesílá."
+
+msgid "The final message was sent to every recipient."
+msgstr "Poslední zpráva byla odeslána všem příjemcům."
+
+msgid "The switch has failed and does nothing more."
+msgstr "Spínač selhal a už nic nedělá."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Zbývající čas: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Lhůta: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Další výstraha: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "Poslední e-mail nejdříve: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Poslední známka života: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Poslední kontrola: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Poslední úspěšné čtení schránky: {time}"
+
+msgid "none"
+msgstr "zatím ne"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Chyba ({category}) od {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "Nejnovější konfigurace byla odmítnuta."
+
+msgid "Status of the switch"
+msgstr "Stav spínače"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Dobrý den, {name},\n"
+"\n"
+"požádali jste o stav simple-dms.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "Vaše žádost odpočet nezměnila."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr "Lhůta už uplynula, proto se vaše žádost počítala jako známka života: odpočet začal znovu.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Vaše poslední zpráva se právě odesílala, proto se vaše žádost počítala jako známka života: "
+"zbývající e-maily byly zrušeny a spínač je nyní deaktivován.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Toto je test simple-dms. Tento soubor jste otevřeli správně.\n"
+"\n"
+"Kód: {code}\n"
+"\n"
+"Sdělte tento kód osobě, která vás o tento test požádala. Bude pak vědět, že dokážete otevřít "
+"zprávu, kterou možná jednou dostanete.\n"
+"\n"
+"Heslovou frázi si uschovejte: budete ji ještě potřebovat.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "písmo {name} nelze použít"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "zpráva obsahuje znaky, které nelze zobrazit"
+
+msgid "final.check cannot be read"
+msgstr "soubor final.check nelze přečíst"
+
+msgid "final.check is damaged"
+msgstr "soubor final.check je poškozený"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "soubor final.check má neznámou verzi nebo neplatné hodnoty"
+
+msgid "final.check contains invalid values"
+msgstr "soubor final.check obsahuje neplatné hodnoty"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf neodpovídá souboru final.check"
+
+msgid "the email contains a secret and was not sent"
+msgstr "e-mail obsahuje tajemství a nebyl odeslán"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "nekonzistentní stav: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "stav nelze přečíst: {error}"
+
+msgid "no state is stored"
+msgstr "není uložen žádný stav"
+
+msgid "the state file is damaged"
+msgstr "soubor se stavem je poškozený"
+

@@ -12,6 +12,7 @@ from typing import Protocol
 
 from simple_dms.config import Config
 from simple_dms.events import clean
+from simple_dms.i18n import N_
 from simple_dms.proof import Rejected, check_body, check_headers, identifier
 from simple_dms.state import Position
 
@@ -141,7 +142,7 @@ class ImapMailbox:
             logged_in = True
             yield imap
         except _Unexpected as error:
-            text = "the mail server sent an unexpected reply"
+            text = N_("the mail server sent an unexpected reply")
             raise MailboxError(text, logged_in) from error
         except (imaplib.IMAP4.error, OSError) as error:
             raise MailboxError(self._text(error), logged_in) from error

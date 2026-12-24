@@ -13,12 +13,18 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from simple_dms.i18n import E_, N_
+
 VERSION = 1
 STATUSES = ("disarmed", "armed", "delivering", "delivered", "failed")
 DELIVERY_STATUSES = ("pending", "sending", "sent")
 LOGINS = ("reading", "sending")
 ERROR_CATEGORIES = ("config", "mailbox", "sending", "clock")
 LOCK_TIMEOUT = 60.0
+
+
+INCONSISTENT = E_("inconsistent state: {what}")
+UNREADABLE = E_("the state cannot be read: {error}")
 
 
 class StateError(Exception):
@@ -99,7 +105,7 @@ class State:
 def validate(state: State) -> None:
     def require(condition: bool, what: str) -> None:
         if not condition:
-            raise StateError(f"inconsistent state: {what}")
+            raise StateError(INCONSISTENT.format(what=what))
 
     require(state.version == VERSION, "version")
     require(state.status in STATUSES, "status")
@@ -202,13 +208,13 @@ class StateStore:
         try:
             content = self.path.read_bytes()
         except FileNotFoundError as error:
-            raise StateMissing("no state is stored") from error
+            raise StateMissing(N_("no state is stored")) from error
         except OSError as error:
-            raise StateError(f"the state cannot be read: {error.strerror}") from error
+            raise StateError(UNREADABLE.format(error=error.strerror)) from error
         try:
             state = _decode(State, json.loads(content))
         except (ValueError, OverflowError, RecursionError) as error:
-            raise StateError("the state file is damaged") from error
+            raise StateError(N_("the state file is damaged")) from error
         validate(state)
         return state
 

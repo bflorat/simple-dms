@@ -1,0 +1,951 @@
+# el translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: el\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "δεν βρέθηκαν αρχεία ρυθμίσεων που να μπορούν να χρησιμοποιηθούν"
+
+msgid "at least one recipient is required"
+msgstr "απαιτείται τουλάχιστον ένας παραλήπτης"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "ο διακομιστής αλληλογραφίας απέρριψε τη σύνδεση με τις νέες ρυθμίσεις"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "το κρυπτογραφημένο μήνυμα είναι κατεστραμμένο: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "δεν ήταν δυνατή η δοκιμή των νέων ρυθμίσεων: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "δεν ήταν δυνατή η αποθήκευση των τελευταίων έγκυρων ρυθμίσεων: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "οι πιο πρόσφατες ρυθμίσεις απορρίφθηκαν"
+
+msgid "this file is missing or cannot be read"
+msgstr "αυτό το αρχείο λείπει ή δεν μπορεί να διαβαστεί"
+
+msgid "a valid configuration was deployed"
+msgstr "εγκαταστάθηκαν έγκυρες ρυθμίσεις"
+
+msgid "the clock is earlier than the last check"
+msgstr "το ρολόι είναι πίσω σε σχέση με τον τελευταίο έλεγχο"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "μια απόδειξη ζωής διέκοψε την τελική αποστολή"
+
+msgid "the deadline has passed"
+msgstr "η προθεσμία έληξε"
+
+msgid "the final email was sent to every recipient"
+msgstr "το τελικό email στάλθηκε σε όλους τους παραλήπτες"
+
+msgid "as soon as it is needed"
+msgstr "μόλις χρειαστεί"
+
+msgid "Email dead man's switch"
+msgstr "Διακόπτης νεκρού ανθρώπου μέσω email"
+
+msgid "show the version"
+msgstr "εμφάνιση της έκδοσης"
+
+msgid "create a commented configuration file"
+msgstr "δημιουργία αρχείου ρυθμίσεων με σχόλια"
+
+msgid "encrypt the final message"
+msgstr "κρυπτογράφηση του τελικού μηνύματος"
+
+msgid "final message, in UTF-8"
+msgstr "τελικό μήνυμα, σε UTF-8"
+
+msgid "default: final.pdf"
+msgstr "προεπιλογή: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "έλεγχος ότι οι παραλήπτες μπορούν να ανοίξουν το μήνυμα"
+
+msgid "default: every recipient"
+msgstr "προεπιλογή: όλοι οι παραλήπτες"
+
+msgid "show the emails that would be sent"
+msgstr "εμφάνιση των email που θα στέλνονταν"
+
+msgid "also send them to yourself"
+msgstr "αποστολή τους και σε εσάς"
+
+msgid "start the countdown"
+msgstr "έναρξη της αντίστροφης μέτρησης"
+
+msgid "cancel all pending sends"
+msgstr "ακύρωση όλων των εκκρεμών αποστολών"
+
+msgid "show the state of the switch"
+msgstr "εμφάνιση της κατάστασης του διακόπτη"
+
+msgid "machine-readable output"
+msgstr "έξοδος αναγνώσιμη από μηχανή"
+
+msgid "repeat checks until stopped"
+msgstr "επανάληψη των ελέγχων μέχρι τη διακοπή"
+
+msgid "run one check"
+msgstr "εκτέλεση ενός ελέγχου"
+
+msgid "Another command is still running. Try again."
+msgstr "Μια άλλη εντολή εκτελείται ακόμη. Δοκιμάστε ξανά."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "Η αποθηκευμένη κατάσταση δεν μπορεί να χρησιμοποιηθεί: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Σφάλμα αποθήκευσης: {error}"
+
+msgid "Interrupted."
+msgstr "Διακόπηκε."
+
+msgid "Type \"y\" to continue:"
+msgstr "Πληκτρολογήστε \"y\" για να συνεχίσετε:"
+
+msgid "The configuration is not valid:"
+msgstr "Οι ρυθμίσεις δεν είναι έγκυρες:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "Το {path} υπάρχει ήδη και δεν άλλαξε."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "Το {path} δημιουργήθηκε. Συμπληρώστε το και μετά εκτελέστε: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+"Αυτή η εντολή χρειάζεται τη φράση πρόσβασης, που δεν πρέπει ποτέ να μπει στο cluster. Εκτελέστε "
+"την στον υπολογιστή σας."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Αυτή η εντολή χρειάζεται τερματικό για να ζητήσει τη φράση πρόσβασης."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "Οι παραλήπτες δεν θα έβλεπαν σωστά αυτούς τους χαρακτήρες:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Αφαιρέστε τους ή προσθέστε μια γραμματοσειρά με τη ρύθμιση final.extra_fonts."
+
+msgid "Passphrase of the final message: "
+msgstr "Φράση πρόσβασης του τελικού μηνύματος: "
+
+msgid "Type it again: "
+msgstr "Πληκτρολογήστε την ξανά: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "Οι δύο τιμές διαφέρουν. Δεν γράφτηκε τίποτα."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Το κρυπτογραφημένο μήνυμα είναι πολύ μεγάλο: {size} KiB αντί για {limit} KiB."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Κρυπτογραφημένο μήνυμα: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "Αρχείο ελέγχου: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Το αρχικό αρχείο δεν διαγράφηκε: {path}\n"
+"Μην το εγκαταστήσετε ποτέ στο cluster και φυλάξτε τη φράση πρόσβασης στον διαχειριστή κωδικών σας."
+
+msgid "This passphrase cannot be used:"
+msgstr "Αυτή η φράση πρόσβασης δεν μπορεί να χρησιμοποιηθεί:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Θα σταλεί ένα δοκιμαστικό email σε αυτούς τους παραλήπτες:"
+
+msgid "Nothing was sent."
+msgstr "Δεν στάλθηκε τίποτα."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Κωδικός που πρέπει να σας δώσει κάθε παραλήπτης: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: στάλθηκε"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: δεν στάλθηκε ({error})"
+
+msgid "No recipient is configured."
+msgstr "Δεν έχει οριστεί κανένας παραλήπτης."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "Η διεύθυνση {address} δεν ανήκει στους ορισμένους παραλήπτες."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr ""
+"Αυτή δεν είναι η φράση πρόσβασης με την οποία δημιουργήθηκε το final.pdf. Διορθώστε την ή "
+"εκτελέστε ξανά: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "Το config.toml λείπει ή δεν μπορεί να διαβαστεί. Εκτελέστε πρώτα: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "Το {path} δεν είναι κείμενο UTF-8."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "Το {path} είναι κενό."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "Άλλοι χρήστες έχουν πρόσβαση σε αυτά τα αρχεία. Διορθώστε τα δικαιώματά τους:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "Το γραμματοκιβώτιο δεν μπορεί να διαβαστεί: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "Δεν είναι δυνατή η αποστολή email: {error}"
+
+msgid "the arm command was run"
+msgstr "εκτελέστηκε η εντολή arm"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+"Προειδοποίηση: η πρώτη ειδοποίηση είναι τόσο αργά που η ελάχιστη προειδοποίηση καθυστερεί το "
+"τελικό email πέρα από την προθεσμία."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr ""
+"Δεν υπάρχει αποθηκευμένη κατάσταση. Την πρώτη φορά αυτό είναι φυσιολογικό. Διαφορετικά, η "
+"κατάσταση χάθηκε."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "Η αποθηκευμένη κατάσταση είναι κατεστραμμένη και θα αντικατασταθεί."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "Το ρολόι δείχνει {now}, αλλά ο τελευταίος έλεγχος έγινε στις {last}."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Αν οπλιστεί ξανά, η αντίστροφη μέτρηση αρχίζει από την αρχή."
+
+msgid "Nothing was changed."
+msgstr "Δεν άλλαξε τίποτα."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "Θα αφοπλιστεί μόλις εγκατασταθούν έγκυρες ρυθμίσεις."
+
+msgid "the disarm command was run"
+msgstr "εκτελέστηκε η εντολή disarm"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "Προς: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Θέμα: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Συνημμένο: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "Δοκιμαστικά email που στάλθηκαν στη διεύθυνση {address}: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Δεν υπάρχει αποθηκευμένη κατάσταση: ο διακόπτης δεν οπλίστηκε ποτέ ή η κατάστασή του χάθηκε. Για "
+"να τη δημιουργήσετε, εκτελέστε: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "Οι ρυθμίσεις είναι έγκυρες."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Αιτία: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Για να ξεκινήσει πάλι, εγκαταστήστε έγκυρες ρυθμίσεις ή διορθώστε το πρόβλημα και εκτελέστε: "
+"simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Συνδέσεις που απορρίφθηκαν: {count}. Επόμενη προσπάθεια: {time}"
+
+msgid "The settings are not available."
+msgstr "Οι ρυθμίσεις δεν είναι διαθέσιμες."
+
+msgid "Recipients:"
+msgstr "Παραλήπτες:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "στάλθηκε στις {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "διακόπηκε, ίσως στάλθηκε"
+
+msgid "not sent yet"
+msgstr "δεν στάλθηκε ακόμη"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "Τελικό email προς {address}: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "επιλέξτε μία από τις τιμές: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "αυτό το κείμενο έχει περισσότερους από {limit} χαρακτήρες"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "αυτό το κείμενο περιέχει το μυστικό της ρύθμισης {setting}"
+
+msgid "this section is missing or invalid"
+msgstr "αυτή η ενότητα λείπει ή δεν είναι έγκυρη"
+
+msgid "this setting is required"
+msgstr "αυτή η ρύθμιση είναι υποχρεωτική"
+
+msgid "this setting must be a text that is not empty"
+msgstr "αυτή η ρύθμιση πρέπει να είναι μη κενό κείμενο"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "δεν επιτρέπονται αλλαγές γραμμής και χαρακτήρες ελέγχου"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "δεν επιτρέπονται τονισμένα γράμματα και ειδικοί χαρακτήρες"
+
+msgid "this is not a valid email address"
+msgstr "αυτή δεν είναι έγκυρη διεύθυνση email"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "πρέπει να είναι αριθμός θύρας από 1 έως 65535"
+
+msgid "this must be a list of valid texts"
+msgstr "πρέπει να είναι λίστα έγκυρων κειμένων"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "πρέπει να είναι διάρκεια όπως \"30s\", \"5m\", \"24h\" ή \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr ""
+"η φράση πρόσβασης δεν πρέπει ποτέ να βρίσκεται στις ρυθμίσεις: φυλάξτε την στον διαχειριστή "
+"κωδικών σας"
+
+msgid "this setting is unknown"
+msgstr "αυτή η ρύθμιση είναι άγνωστη"
+
+msgid "this is not a valid time zone name"
+msgstr "αυτό δεν είναι έγκυρο όνομα ζώνης ώρας"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr ""
+"χρησιμοποιήστε τουλάχιστον 6 χαρακτήρες χωρίς να μετρούν τα κενά, από τους οποίους τουλάχιστον 4 "
+"γράμματα"
+
+msgid "this address is already used by another recipient"
+msgstr "αυτή η διεύθυνση χρησιμοποιείται ήδη από άλλον παραλήπτη"
+
+msgid "this must be a list of different durations"
+msgstr "πρέπει να είναι λίστα διαφορετικών διαρκειών"
+
+msgid "this must be shorter than the countdown"
+msgstr "πρέπει να είναι μικρότερο από την αντίστροφη μέτρηση"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "δεν πρέπει να είναι μικρότερο από το retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "πρέπει να είναι μέγεθος από \"100KiB\" έως \"20MiB\""
+
+msgid "this title must contain at least one word"
+msgstr "αυτό το θέμα πρέπει να περιέχει τουλάχιστον μία λέξη"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "αυτό το θέμα δεν πρέπει να περιέχει όλες τις λέξεις του proof_of_life.subject"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "ο λογαριασμός υπηρεσίας και το πρόσωπο υπό παρακολούθηση χρειάζονται διαφορετικές διευθύνσεις"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "ένας παραλήπτης δεν μπορεί να χρησιμοποιεί τη διεύθυνση του λογαριασμού υπηρεσίας"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "αυτό το μυστικό εμφανίζεται σε κείμενο που στέλνει το simple-dms: επιλέξτε άλλο"
+
+msgid "the file cannot be read"
+msgstr "το αρχείο δεν μπορεί να διαβαστεί"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "η φράση πρόσβασης χρειάζεται τουλάχιστον {count} χαρακτήρες"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "η φράση πρόσβασης έχει περισσότερους από {count} χαρακτήρες"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "η φράση πρόσβασης δεν μπορεί να περιέχει τονισμένα γράμματα ή ειδικά σύμβολα"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "η φράση πρόσβασης χρειάζεται τουλάχιστον {count} διαφορετικούς χαρακτήρες"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"η φράση πρόσβασης χρειάζεται τουλάχιστον τρία από αυτά τα είδη: πεζά, κεφαλαία, ψηφία, άλλους "
+"χαρακτήρες"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "η φράση πρόσβασης περιέχει το όνομα του προσώπου υπό παρακολούθηση"
+
+msgid "the passphrase contains a configured email address"
+msgstr "η φράση πρόσβασης περιέχει μια ορισμένη διεύθυνση email"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "η φράση πρόσβασης και ένα άλλο μυστικό περιέχονται το ένα στο άλλο"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "η φράση πρόσβασης εμφανίζεται σε κείμενο που στέλνει το simple-dms"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "η φράση πρόσβασης εμφανίζεται στη ρύθμιση {setting}"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ημέρα"
+msgstr[1] "{count} ημέρες"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ώρα"
+msgstr[1] "{count} ώρες"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} λεπτό"
+msgstr[1] "{count} λεπτά"
+
+msgid "less than a minute"
+msgstr "λιγότερο από ένα λεπτό"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "το API του Kubernetes απάντησε {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "η κλήση στο API του Kubernetes απέτυχε: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "το API του Kubernetes έστειλε μη αναμενόμενη απάντηση"
+
+msgid "the tool is not running in a cluster"
+msgstr "το εργαλείο δεν εκτελείται σε cluster"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "ο διακομιστής αλληλογραφίας έστειλε μη αναμενόμενη απάντηση"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "χρόνος που απομένει: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Το simple-dms δεν έχει λάβει πρόσφατα καμία απόδειξη ζωής από εσάς. Αν δεν κάνετε τίποτα, το "
+"τελικό σας μήνυμα θα σταλεί.\n"
+"\n"
+"Χρόνος που απομένει: {remaining}\n"
+"Προθεσμία: {deadline}\n"
+"\n"
+"Για να επιβεβαιώσετε ότι είστε στη ζωή, απαντήστε σε αυτό το email και γράψτε στην απάντηση το "
+"μυστικό σας για την απόδειξη ζωής. Μπορείτε επίσης να στείλετε νέο email στη διεύθυνση {service} "
+"με αυτό το θέμα: {title}\n"
+"\n"
+"Θα λάβετε επιβεβαίωση. Χωρίς επιβεβαίωση, η απόδειξη ζωής σας δεν έγινε δεκτή.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "Μήνυμα από: {name}"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Γεια σας,\n"
+"\n"
+"Το συνημμένο μήνυμα έχει ετοιμαστεί για εσάς. Αποστολέας: {name}. Θα στελνόταν αν ο αποστολέας "
+"σταματούσε να απαντά, και δεν έχει απαντήσει εδώ και αρκετό καιρό.\n"
+"\n"
+"Αυτό το email στάλθηκε αυτόματα από το simple-dms.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Το μήνυμα προστατεύεται από μια φράση πρόσβασης που σας έχει δοθεί από πριν (αποστολέας: {name})."
+" Για να το διαβάσετε:\n"
+"\n"
+"1. Αποθηκεύστε το συνημμένο σε υπολογιστή ή τηλέφωνο.\n"
+"2. Ανοίξτε το με ένα πρόγραμμα περιήγησης ή οποιοδήποτε πρόγραμμα ανάγνωσης PDF.\n"
+"3. Πληκτρολογήστε τη φράση πρόσβασης ακριβώς όπως σας δόθηκε, μαζί με τα κεφαλαία και τα κενά.\n"
+"4. Αν δεν ανοίγει, δοκιμάστε άλλο δωρεάν πρόγραμμα ανάγνωσης PDF.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "Σημείωση από: {name}"
+
+msgid "[TEST]"
+msgstr "[ΔΟΚΙΜΗ]"
+
+msgid "Can you open this message?"
+msgstr "Μπορείτε να ανοίξετε αυτό το μήνυμα;"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Γεια σας,\n"
+"\n"
+"Αυτή είναι μια δοκιμή που ζήτησε: {name}. Όλα είναι καλά και δεν έχει συμβεί τίποτα. Ίσως κάποια "
+"μέρα λάβετε ένα κρυπτογραφημένο μήνυμα μέσω του simple-dms, και πρέπει να ελεγχθεί ότι μπορείτε "
+"να το ανοίξετε. Το συνημμένο αρχείο είναι μόνο ένα παράδειγμα.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Το αρχείο περιέχει έναν εξαψήφιο κωδικό. Απαντήστε σε αυτό το email με τον κωδικό. Παραλήπτης της"
+" απάντησής σας: {name}.\n"
+"\n"
+"Αν δεν έχετε πια τη φράση πρόσβασης ή δεν μπορείτε να ανοίξετε το αρχείο, γράψτε το στην απάντησή"
+" σας.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "Ζητήσατε αυτό το αντίγραφο με την εντολή dry-run. Η αντίστροφη μέτρηση δεν άλλαξε."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Ειδοποίηση {number} από {count}, προγραμματισμένη: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "Τελικό email προς {address}, το νωρίτερο: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Χωρίς ημερομηνίες: ο διακόπτης δεν οπλίστηκε ποτέ ή η κατάστασή του χάθηκε."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Χωρίς ημερομηνίες: είναι γνωστές μόνο στο pod."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Χωρίς ημερομηνίες: η αποθηκευμένη κατάσταση δεν μπορεί να χρησιμοποιηθεί."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Χωρίς ημερομηνίες: ο διακόπτης είναι αφοπλισμένος."
+
+msgid "No dates: the final message is being sent."
+msgstr "Χωρίς ημερομηνίες: το τελικό μήνυμα αποστέλλεται αυτή τη στιγμή."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Χωρίς ημερομηνίες: το τελικό μήνυμα στάλθηκε σε όλους τους παραλήπτες."
+
+msgid "No dates: the switch has failed."
+msgstr "Χωρίς ημερομηνίες: ο διακόπτης έχει αποτύχει."
+
+msgid "Proof of life accepted"
+msgstr "Η απόδειξη ζωής έγινε δεκτή"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Η απόδειξη ζωής σας έγινε δεκτή.\n"
+"\n"
+"Ελήφθη: {received}\n"
+"Νέα προθεσμία: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "Πρώτη ειδοποίηση: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Αν δεν τη στείλατε εσείς, κάποιος άλλος γνωρίζει το μυστικό σας για την απόδειξη ζωής. Αλλάξτε τη"
+" ρύθμιση {setting} και εγκαταστήστε ξανά τις ρυθμίσεις.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Η τελική αποστολή διακόπηκε"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Η απόδειξη ζωής σας έφτασε ενώ στελνόταν το τελικό σας μήνυμα. Τα υπόλοιπα email ακυρώθηκαν και ο"
+" διακόπτης είναι πλέον αφοπλισμένος. Οπλίστε τον ξανά όποτε θέλετε.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "Αυτοί οι παραλήπτες έχουν ήδη λάβει το τελικό μήνυμα:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "Αυτοί οι παραλήπτες ίσως το έλαβαν, επειδή μια αποστολή διακόπηκε:"
+
+msgid "No recipient was contacted."
+msgstr "Δεν έγινε επικοινωνία με κανέναν παραλήπτη."
+
+msgid "The mailbox cannot be read"
+msgstr "Το γραμματοκιβώτιο δεν μπορεί να διαβαστεί"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Το simple-dms δεν μπορεί να διαβάσει το γραμματοκιβώτιο του λογαριασμού υπηρεσίας. Το τελικό σας "
+"μήνυμα είναι σε αναμονή, επειδή εκεί μπορεί να περιμένει μια απόδειξη ζωής.\n"
+"\n"
+"Ώρα της βλάβης: {time}\n"
+"Σφάλμα: {error}\n"
+"\n"
+"Το simple-dms θα συνεχίσει να προσπαθεί. Αν στείλετε τώρα μια απόδειξη ζωής, θα ληφθεί υπόψη "
+"μόλις το γραμματοκιβώτιο μπορεί να διαβαστεί ξανά.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"Ο διακομιστής αλληλογραφίας απέρριψε τη σύνδεση. Ελέγξτε τον κωδικό του λογαριασμού υπηρεσίας. Αν"
+" άλλαξε, εγκαταστήστε τον νέο.\n"
+"\n"
+"Επόμενη προσπάθεια: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Χρησιμοποιούνται νέες ρυθμίσεις"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Οι νέες ρυθμίσεις σας είναι έγκυρες και χρησιμοποιούνται πλέον.\n"
+
+msgid "Changed settings:"
+msgstr "Ρυθμίσεις που άλλαξαν:"
+
+msgid "The list of changed settings is not available."
+msgstr "Η λίστα των ρυθμίσεων που άλλαξαν δεν είναι διαθέσιμη."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Η αντίστροφη μέτρηση άρχισε από την αρχή. Νέα προθεσμία: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Διάρκειες που ισχύουν τώρα:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Δεν έχει οριστεί κανένας παραλήπτης. Χρειάζεται τουλάχιστον ένας για να οπλιστεί ο διακόπτης."
+
+msgid "Configuration error"
+msgstr "Σφάλμα ρυθμίσεων"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Οι νέες ρυθμίσεις σας δεν είναι έγκυρες, γι' αυτό δεν χρησιμοποιούνται. Οι προηγούμενες ρυθμίσεις"
+" παραμένουν σε χρήση.\n"
+
+msgid "Settings in error:"
+msgstr "Ρυθμίσεις με σφάλματα:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Όλοι οι παραλήπτες αφαιρέθηκαν. Οι προηγούμενοι παραλήπτες θα λάβουν παρ' όλα αυτά το τελικό "
+"μήνυμα, εκτός αν αφοπλίσετε τον διακόπτη.\n"
+
+msgid "The switch has failed"
+msgstr "Ο διακόπτης έχει αποτύχει"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Ο διακομιστής αλληλογραφίας απέρριψε τη σύνδεση με τις νέες ρυθμίσεις σας. Ο διακόπτης έχει "
+"αποτύχει και δεν κάνει πλέον τίποτα: δεν θα λάβετε καμία ειδοποίηση και το τελικό σας μήνυμα δεν "
+"θα σταλεί.\n"
+"\n"
+"Ελέγξτε το όνομα χρήστη και τον κωδικό του λογαριασμού υπηρεσίας και μετά εγκαταστήστε τις "
+"διορθωμένες ρυθμίσεις. Αν ήταν ήδη σωστά, εκτελέστε αυτή την εντολή όταν ο διακομιστής "
+"αλληλογραφίας τα δεχτεί ξανά: simple-dms arm\n"
+"\n"
+"Αυτό είναι το μοναδικό email για αυτό το πρόβλημα.\n"
+
+msgid "The switch has never been armed."
+msgstr "Ο διακόπτης δεν οπλίστηκε ποτέ."
+
+msgid "The switch is disarmed."
+msgstr "Ο διακόπτης είναι αφοπλισμένος."
+
+msgid "The switch is armed."
+msgstr "Ο διακόπτης είναι οπλισμένος."
+
+msgid "The final message is being sent."
+msgstr "Το τελικό μήνυμα αποστέλλεται αυτή τη στιγμή."
+
+msgid "The final message was sent to every recipient."
+msgstr "Το τελικό μήνυμα στάλθηκε σε όλους τους παραλήπτες."
+
+msgid "The switch has failed and does nothing more."
+msgstr "Ο διακόπτης έχει αποτύχει και δεν κάνει πλέον τίποτα."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Χρόνος που απομένει: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Προθεσμία: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Επόμενη ειδοποίηση: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "Τελικό email το νωρίτερο: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Τελευταία απόδειξη ζωής: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Τελευταίος έλεγχος: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Τελευταία επιτυχής ανάγνωση του γραμματοκιβωτίου: {time}"
+
+msgid "none"
+msgstr "όχι ακόμη"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Σφάλμα ({category}) από {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "Οι πιο πρόσφατες ρυθμίσεις απορρίφθηκαν."
+
+msgid "Status of the switch"
+msgstr "Κατάσταση του διακόπτη"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Γεια σας, {name},\n"
+"\n"
+"Ζητήσατε την κατάσταση του simple-dms.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "Το αίτημά σας δεν άλλαξε την αντίστροφη μέτρηση."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr ""
+"Η προθεσμία είχε λήξει, οπότε το αίτημά σας μέτρησε ως απόδειξη ζωής: η αντίστροφη μέτρηση άρχισε"
+" από την αρχή.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Το τελικό σας μήνυμα στελνόταν, οπότε το αίτημά σας μέτρησε ως απόδειξη ζωής: τα υπόλοιπα email "
+"ακυρώθηκαν και ο διακόπτης είναι πλέον αφοπλισμένος.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Αυτή είναι μια δοκιμή του simple-dms. Ανοίξατε σωστά αυτό το αρχείο.\n"
+"\n"
+"Κωδικός: {code}\n"
+"\n"
+"Δώστε αυτόν τον κωδικό στο άτομο που σας ζήτησε να κάνετε αυτή τη δοκιμή. Έτσι θα γνωρίζει ότι "
+"μπορείτε να ανοίξετε το μήνυμα που ίσως λάβετε κάποια μέρα.\n"
+"\n"
+"Φυλάξτε τη φράση πρόσβασης: θα τη χρειαστείτε ξανά.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "η γραμματοσειρά {name} δεν μπορεί να χρησιμοποιηθεί"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "το μήνυμα περιέχει χαρακτήρες που δεν μπορούν να εμφανιστούν"
+
+msgid "final.check cannot be read"
+msgstr "το final.check δεν μπορεί να διαβαστεί"
+
+msgid "final.check is damaged"
+msgstr "το final.check είναι κατεστραμμένο"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "το final.check έχει άγνωστη έκδοση ή μη έγκυρες τιμές"
+
+msgid "final.check contains invalid values"
+msgstr "το final.check περιέχει μη έγκυρες τιμές"
+
+msgid "final.pdf does not match final.check"
+msgstr "το final.pdf δεν αντιστοιχεί στο final.check"
+
+msgid "the email contains a secret and was not sent"
+msgstr "το email περιέχει ένα μυστικό και δεν στάλθηκε"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "ασυνεπής κατάσταση: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "η κατάσταση δεν μπορεί να διαβαστεί: {error}"
+
+msgid "no state is stored"
+msgstr "δεν υπάρχει αποθηκευμένη κατάσταση"
+
+msgid "the state file is damaged"
+msgstr "το αρχείο κατάστασης είναι κατεστραμμένο"
+

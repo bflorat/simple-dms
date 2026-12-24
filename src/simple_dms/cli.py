@@ -84,26 +84,33 @@ def default_services(environment: Mapping[str, str]) -> Services:
     )
 
 
-def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="simple-dms", description="Email dead man's switch")
+def _parser(t: Translator) -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="simple-dms", description=t(N_("Email dead man's switch"))
+    )
     parser.add_argument(
-        "--version", action="version", version=f"simple-dms {version('simple-dms')}"
+        "--version",
+        action="version",
+        version=f"simple-dms {version('simple-dms')}",
+        help=t(N_("show the version")),
     )
     commands = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
-    commands.add_parser("init", help="create a commented configuration file")
-    seal = commands.add_parser("seal", help="encrypt the final message")
-    seal.add_argument("file", type=Path, metavar="FILE", help="final message, in UTF-8")
-    seal.add_argument("--output", type=Path, metavar="PDF", help="default: final.pdf")
-    rehearse = commands.add_parser("rehearse", help="check that recipients can open the message")
-    rehearse.add_argument("--recipient", metavar="ADDRESS", help="default: every recipient")
-    dry_run = commands.add_parser("dry-run", help="show the emails that would be sent")
-    dry_run.add_argument("--send", action="store_true", help="also send them to yourself")
-    commands.add_parser("arm", help="start the countdown")
-    commands.add_parser("disarm", help="cancel all pending sends")
-    status = commands.add_parser("status", help="show the state of the switch")
-    status.add_argument("--json", action="store_true", help="machine-readable output")
-    commands.add_parser("run", help="repeat checks until stopped")
-    commands.add_parser("check", help="run one check")
+    commands.add_parser("init", help=t(N_("create a commented configuration file")))
+    seal = commands.add_parser("seal", help=t(N_("encrypt the final message")))
+    seal.add_argument("file", type=Path, metavar="FILE", help=t(N_("final message, in UTF-8")))
+    seal.add_argument("--output", type=Path, metavar="PDF", help=t(N_("default: final.pdf")))
+    rehearse = commands.add_parser(
+        "rehearse", help=t(N_("check that recipients can open the message"))
+    )
+    rehearse.add_argument("--recipient", metavar="ADDRESS", help=t(N_("default: every recipient")))
+    dry_run = commands.add_parser("dry-run", help=t(N_("show the emails that would be sent")))
+    dry_run.add_argument("--send", action="store_true", help=t(N_("also send them to yourself")))
+    commands.add_parser("arm", help=t(N_("start the countdown")))
+    commands.add_parser("disarm", help=t(N_("cancel all pending sends")))
+    status = commands.add_parser("status", help=t(N_("show the state of the switch")))
+    status.add_argument("--json", action="store_true", help=t(N_("machine-readable output")))
+    commands.add_parser("run", help=t(N_("repeat checks until stopped")))
+    commands.add_parser("check", help=t(N_("run one check")))
     return parser
 
 
@@ -118,7 +125,7 @@ def main(
     ask_secret: Callable[[str], str] = getpass.getpass,
     is_terminal: Callable[[], bool] = lambda: sys.stdin.isatty(),
 ) -> int:
-    options = _parser().parse_args(arguments)
+    options = _parser(translator(system_language(environment))).parse_args(arguments)
     command = Command(
         options,
         services or default_services(environment),
@@ -278,7 +285,7 @@ class Command:
         try:
             sealed.refused_characters("", fonts)
         except sealed.SealedError as error:
-            raise Stop(FAILED, str(error)) from error
+            raise Stop(FAILED, self.t.known(str(error))) from error
         return fonts
 
     def check_passphrase(self, passphrase: str, config: Config, code: int) -> None:
@@ -321,7 +328,7 @@ class Command:
                 self.say(self.t(N_("{address}: sent"), address=address))
             else:
                 text = N_("{address}: not sent ({error})")
-                self.say(self.t(text, address=address, error=error))
+                self.say(self.t(text, address=address, error=self.t.known(error)))
                 result = FAILED
         return result
 
@@ -442,7 +449,7 @@ class Command:
                 )
             )
         if copy_error is not None:
-            self.warn(copy_error)
+            self.warn(self.t.known(copy_error))
         return OK
 
     def confirm_arming(self, config: Config) -> State | None:

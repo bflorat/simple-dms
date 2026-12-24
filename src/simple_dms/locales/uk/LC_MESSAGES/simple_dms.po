@@ -1,0 +1,946 @@
+# uk translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: uk\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 &&"
+" (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "не знайдено придатних файлів конфігурації"
+
+msgid "at least one recipient is required"
+msgstr "потрібен щонайменше один отримувач"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "поштовий сервер відхилив вхід із новою конфігурацією"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "зашифроване повідомлення пошкоджено: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "не вдалося перевірити нову конфігурацію: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "не вдалося зберегти останню правильну конфігурацію: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "останню конфігурацію відхилено"
+
+msgid "this file is missing or cannot be read"
+msgstr "цей файл відсутній або його не можна прочитати"
+
+msgid "a valid configuration was deployed"
+msgstr "розгорнуто правильну конфігурацію"
+
+msgid "the clock is earlier than the last check"
+msgstr "годинник відстає від часу останньої перевірки"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "підтвердження життя перервало остаточне надсилання"
+
+msgid "the deadline has passed"
+msgstr "термін минув"
+
+msgid "the final email was sent to every recipient"
+msgstr "останній лист надіслано всім отримувачам"
+
+msgid "as soon as it is needed"
+msgstr "щойно це буде потрібно"
+
+msgid "Email dead man's switch"
+msgstr "Вимикач мертвої людини через електронну пошту"
+
+msgid "show the version"
+msgstr "показати версію"
+
+msgid "create a commented configuration file"
+msgstr "створити файл конфігурації з коментарями"
+
+msgid "encrypt the final message"
+msgstr "зашифрувати останнє повідомлення"
+
+msgid "final message, in UTF-8"
+msgstr "останнє повідомлення, у UTF-8"
+
+msgid "default: final.pdf"
+msgstr "типово: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "перевірити, що отримувачі можуть відкрити повідомлення"
+
+msgid "default: every recipient"
+msgstr "типово: усі отримувачі"
+
+msgid "show the emails that would be sent"
+msgstr "показати листи, які було б надіслано"
+
+msgid "also send them to yourself"
+msgstr "також надіслати їх собі"
+
+msgid "start the countdown"
+msgstr "почати зворотний відлік"
+
+msgid "cancel all pending sends"
+msgstr "скасувати всі заплановані надсилання"
+
+msgid "show the state of the switch"
+msgstr "показати стан вимикача"
+
+msgid "machine-readable output"
+msgstr "машиночитний результат"
+
+msgid "repeat checks until stopped"
+msgstr "повторювати перевірки до зупинки"
+
+msgid "run one check"
+msgstr "виконати одну перевірку"
+
+msgid "Another command is still running. Try again."
+msgstr "Інша команда ще виконується. Спробуйте ще раз."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "Збережений стан не можна використати: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Помилка сховища: {error}"
+
+msgid "Interrupted."
+msgstr "Перервано."
+
+msgid "Type \"y\" to continue:"
+msgstr "Введіть \"y\", щоб продовжити:"
+
+msgid "The configuration is not valid:"
+msgstr "Конфігурація неправильна:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} вже існує, файл не змінено."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} створено. Заповніть цей файл, а потім виконайте: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+"Цій команді потрібна парольна фраза, яка ніколи не повинна потрапити в кластер. Виконайте команду"
+" на своєму комп'ютері."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Цій команді потрібен термінал, щоб запитати парольну фразу."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "Отримувачі не побачили б правильно ці символи:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Вилучіть їх або додайте шрифт у налаштуванні final.extra_fonts."
+
+msgid "Passphrase of the final message: "
+msgstr "Парольна фраза останнього повідомлення: "
+
+msgid "Type it again: "
+msgstr "Введіть її ще раз: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "Ці два значення різні. Нічого не записано."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Зашифроване повідомлення завелике: {size} КіБ замість {limit} КіБ."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Зашифроване повідомлення: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "Файл перевірки: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Початковий файл не вилучено: {path}\n"
+"Ніколи не розгортайте його, а парольну фразу зберігайте в менеджері паролів."
+
+msgid "This passphrase cannot be used:"
+msgstr "Цю парольну фразу не можна використати:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Тестовий лист буде надіслано цим отримувачам:"
+
+msgid "Nothing was sent."
+msgstr "Нічого не надіслано."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Код, який має назвати вам кожен отримувач: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: надіслано"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: не надіслано ({error})"
+
+msgid "No recipient is configured."
+msgstr "Не налаштовано жодного отримувача."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} немає серед налаштованих отримувачів."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr "Це не та парольна фраза, з якою створено final.pdf. Виправте її або виконайте знову: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "Файл config.toml відсутній або його не можна прочитати. Спочатку виконайте: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} не є текстом у UTF-8."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "Файл {path} порожній."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "Інші користувачі мають доступ до цих файлів. Виправте права доступу:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "Поштову скриньку не можна прочитати: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "Листи не можна надсилати: {error}"
+
+msgid "the arm command was run"
+msgstr "виконано команду arm"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+"Увага: перше попередження настає так пізно, що мінімальний час попередження відкладає останній "
+"лист за межі терміну."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "Збереженого стану немає. Уперше це нормально. Інакше стан утрачено."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "Збережений стан пошкоджено, його буде замінено."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "Годинник показує {now}, але остання перевірка відбулася {last}."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Повторна активація починає зворотний відлік заново."
+
+msgid "Nothing was changed."
+msgstr "Нічого не змінено."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "Вимикач буде деактивовано, щойно буде розгорнуто правильну конфігурацію."
+
+msgid "the disarm command was run"
+msgstr "виконано команду disarm"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "Кому: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Тема: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Вкладення: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "Тестових листів надіслано на {address}: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Збереженого стану немає: вимикач ніколи не активували або його стан утрачено. Щоб створити стан, "
+"виконайте: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "Конфігурація правильна."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Причина: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Щоб запустити вимикач знову, розгорніть правильну конфігурацію або усуньте проблему й виконайте: "
+"simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Відхилених спроб входу: {count}. Наступна спроба: {time}"
+
+msgid "The settings are not available."
+msgstr "Налаштування недоступні."
+
+msgid "Recipients:"
+msgstr "Отримувачі:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "надіслано {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "перервано, можливо, надіслано"
+
+msgid "not sent yet"
+msgstr "ще не надіслано"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "Останній лист на {address}: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "виберіть одне зі значень: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "кількість символів у цьому тексті перевищує {limit}"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "цей текст містить секрет із {setting}"
+
+msgid "this section is missing or invalid"
+msgstr "цей розділ відсутній або неправильний"
+
+msgid "this setting is required"
+msgstr "це налаштування обов'язкове"
+
+msgid "this setting must be a text that is not empty"
+msgstr "це налаштування має бути непорожнім текстом"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "розриви рядків і керівні символи не дозволені"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "літери з діакритичними знаками та спеціальні символи не дозволені"
+
+msgid "this is not a valid email address"
+msgstr "це неправильна адреса електронної пошти"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "це має бути номер порту від 1 до 65535"
+
+msgid "this must be a list of valid texts"
+msgstr "це має бути список правильних текстів"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "це має бути тривалість, наприклад \"30s\", \"5m\", \"24h\" або \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "парольна фраза ніколи не повинна бути в конфігурації: зберігайте її в менеджері паролів"
+
+msgid "this setting is unknown"
+msgstr "це налаштування невідоме"
+
+msgid "this is not a valid time zone name"
+msgstr "це неправильна назва часового поясу"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "використайте щонайменше 6 символів без урахування пробілів, з них щонайменше 4 літери"
+
+msgid "this address is already used by another recipient"
+msgstr "цю адресу вже використовує інший отримувач"
+
+msgid "this must be a list of different durations"
+msgstr "це має бути список різних тривалостей"
+
+msgid "this must be shorter than the countdown"
+msgstr "це має бути коротше за зворотний відлік"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "це не може бути коротше за retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "це має бути розмір від \"100KiB\" до \"20MiB\""
+
+msgid "this title must contain at least one word"
+msgstr "ця тема має містити щонайменше одне слово"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "ця тема не повинна містити всі слова з proof_of_life.subject"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "службовий обліковий запис і особа під наглядом повинні мати різні адреси"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "отримувач не може використовувати адресу службового облікового запису"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "цей секрет трапляється в тексті, який надсилає simple-dms: виберіть інший"
+
+msgid "the file cannot be read"
+msgstr "файл не можна прочитати"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "мінімальна кількість символів парольної фрази: {count}"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "максимальна кількість символів парольної фрази: {count}"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "парольна фраза не може містити літер із діакритичними знаками чи спеціальних символів"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "мінімальна кількість різних символів парольної фрази: {count}"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"парольна фраза має містити щонайменше три з цих видів: малі літери, великі літери, цифри, інші "
+"символи"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "парольна фраза містить ім'я особи під наглядом"
+
+msgid "the passphrase contains a configured email address"
+msgstr "парольна фраза містить налаштовану адресу електронної пошти"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "парольна фраза та інший секрет містяться одне в одному"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "парольна фраза трапляється в тексті, який надсилає simple-dms"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "парольна фраза трапляється в налаштуванні {setting}"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} день"
+msgstr[1] "{count} дні"
+msgstr[2] "{count} днів"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} година"
+msgstr[1] "{count} години"
+msgstr[2] "{count} годин"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} хвилина"
+msgstr[1] "{count} хвилини"
+msgstr[2] "{count} хвилин"
+
+msgid "less than a minute"
+msgstr "менше хвилини"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "API Kubernetes відповів {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "не вдалося звернутися до API Kubernetes: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "API Kubernetes надіслав неочікувану відповідь"
+
+msgid "the tool is not running in a cluster"
+msgstr "програма працює не в кластері"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "поштовий сервер надіслав неочікувану відповідь"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "залишилося часу: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"Останнім часом simple-dms не отримував від вас підтвердження життя. Якщо ви нічого не зробите, "
+"ваше останнє повідомлення буде надіслано.\n"
+"\n"
+"Залишилося часу: {remaining}\n"
+"Термін: {deadline}\n"
+"\n"
+"Щоб підтвердити, що ви живі, дайте відповідь на цей лист і напишіть у ній свій секрет для "
+"підтвердження життя. Ви також можете надіслати новий лист на {service} з цією темою: {title}\n"
+"\n"
+"Ви отримаєте підтвердження. Якщо його немає, ваше підтвердження життя не прийнято.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "Повідомлення від: {name}"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Вітаємо!\n"
+"\n"
+"Для вас підготовлено повідомлення, яке ви знайдете у вкладенні. Відправник: {name}. Його мали "
+"надіслати, якщо відправник перестане відповідати, а відповідей немає вже певний час.\n"
+"\n"
+"Цей лист автоматично надіслав simple-dms.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Повідомлення захищено парольною фразою, яку вам передали заздалегідь (відправник: {name}). Щоб "
+"прочитати його:\n"
+"\n"
+"1. Збережіть вкладення на комп'ютері або телефоні.\n"
+"2. Відкрийте його у веббраузері або в будь-якій програмі для читання PDF.\n"
+"3. Введіть парольну фразу точно так, як вам її передали, з великими літерами та пробілами.\n"
+"4. Якщо файл не відкривається, спробуйте іншу безкоштовну програму для читання PDF.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "Примітка від: {name}"
+
+msgid "[TEST]"
+msgstr "[ТЕСТ]"
+
+msgid "Can you open this message?"
+msgstr "Чи можете ви відкрити це повідомлення?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Вітаємо!\n"
+"\n"
+"Це тест. {name} почувається добре, нічого не сталося. Можливо, колись {name} надішле вам "
+"зашифроване повідомлення за допомогою simple-dms і хоче перевірити, що ви зможете його відкрити. "
+"Вкладений файл — лише приклад.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Файл містить код із 6 цифр. Дайте відповідь на цей лист і вкажіть код: вашу відповідь отримає "
+"{name}.\n"
+"\n"
+"Якщо у вас більше немає парольної фрази або ви не можете відкрити файл, напишіть про це у "
+"відповіді. Її отримає {name}.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "Ви замовили цю копію командою dry-run. Зворотний відлік не змінився."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Попередження {number} з {count}, заплановано: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "Останній лист на {address}, не раніше: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Дат немає: вимикач ніколи не активували або його стан утрачено."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Дат немає: вони відомі лише в поді."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Дат немає: збережений стан не можна використати."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Дат немає: вимикач деактивовано."
+
+msgid "No dates: the final message is being sent."
+msgstr "Дат немає: останнє повідомлення зараз надсилається."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Дат немає: останнє повідомлення надіслано всім отримувачам."
+
+msgid "No dates: the switch has failed."
+msgstr "Дат немає: у роботі вимикача стався збій."
+
+msgid "Proof of life accepted"
+msgstr "Підтвердження життя прийнято"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"Ваше підтвердження життя прийнято.\n"
+"\n"
+"Отримано: {received}\n"
+"Новий термін: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "Перше попередження: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Якщо його надіслали не ви, хтось інший знає ваш секрет для підтвердження життя. Змініть "
+"налаштування {setting} і розгорніть конфігурацію знову.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Остаточне надсилання перервано"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"Ваше підтвердження життя надійшло під час надсилання вашого останнього повідомлення. Решту листів"
+" скасовано, вимикач тепер деактивовано. Активуйте його знову, коли забажаєте.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "Ці отримувачі вже отримали останнє повідомлення:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "Ці отримувачі могли його отримати, бо надсилання було перервано:"
+
+msgid "No recipient was contacted."
+msgstr "З жодним отримувачем не зв'язувалися."
+
+msgid "The mailbox cannot be read"
+msgstr "Поштову скриньку не можна прочитати"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"simple-dms не може прочитати поштову скриньку службового облікового запису. Ваше останнє "
+"повідомлення затримано, бо там може чекати підтвердження життя.\n"
+"\n"
+"Час збою: {time}\n"
+"Помилка: {error}\n"
+"\n"
+"simple-dms продовжить спроби. Якщо ви зараз надішлете підтвердження життя, його буде враховано, "
+"щойно скриньку знову можна буде прочитати.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"Поштовий сервер відхилив вхід. Перевірте пароль службового облікового запису. Якщо він змінився, "
+"розгорніть новий.\n"
+"\n"
+"Наступна спроба: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Використовується нова конфігурація"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"Ваша нова конфігурація правильна й тепер використовується.\n"
+
+msgid "Changed settings:"
+msgstr "Змінені налаштування:"
+
+msgid "The list of changed settings is not available."
+msgstr "Список змінених налаштувань недоступний."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Зворотний відлік почався заново. Новий термін: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Чинні тепер тривалості:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Не налаштовано жодного отримувача. Щоб активувати вимикач, потрібен щонайменше один."
+
+msgid "Configuration error"
+msgstr "Помилка конфігурації"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"Ваша нова конфігурація неправильна, тому вона не використовується. Надалі використовується "
+"попередня конфігурація.\n"
+
+msgid "Settings in error:"
+msgstr "Налаштування з помилками:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Усіх отримувачів вилучено. Попередні отримувачі все одно отримають останнє повідомлення, якщо ви "
+"не деактивуєте вимикач.\n"
+
+msgid "The switch has failed"
+msgstr "У роботі вимикача стався збій"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"Поштовий сервер відхилив вхід із вашою новою конфігурацією. У роботі вимикача стався збій, і він "
+"більше нічого не робить: ви не отримаєте жодного попередження, а ваше останнє повідомлення не "
+"буде надіслано.\n"
+"\n"
+"Перевірте ім'я користувача та пароль службового облікового запису, а потім розгорніть виправлену "
+"конфігурацію. Якщо вони вже були правильні, виконайте цю команду, коли поштовий сервер знову їх "
+"прийме: simple-dms arm\n"
+"\n"
+"Це єдиний лист про цю проблему.\n"
+
+msgid "The switch has never been armed."
+msgstr "Вимикач ніколи не активували."
+
+msgid "The switch is disarmed."
+msgstr "Вимикач деактивовано."
+
+msgid "The switch is armed."
+msgstr "Вимикач активовано."
+
+msgid "The final message is being sent."
+msgstr "Останнє повідомлення зараз надсилається."
+
+msgid "The final message was sent to every recipient."
+msgstr "Останнє повідомлення надіслано всім отримувачам."
+
+msgid "The switch has failed and does nothing more."
+msgstr "У роботі вимикача стався збій, і він більше нічого не робить."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Залишилося часу: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Термін: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Наступне попередження: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "Останній лист не раніше: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Останнє підтвердження життя: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Остання перевірка: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Останнє успішне читання поштової скриньки: {time}"
+
+msgid "none"
+msgstr "ще не було"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Помилка ({category}) з {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "Останню конфігурацію відхилено."
+
+msgid "Status of the switch"
+msgstr "Стан вимикача"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Вітаємо, {name}!\n"
+"\n"
+"Ви запитали про стан simple-dms.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "Ваш запит не змінив зворотний відлік."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr ""
+"Термін уже минув, тому ваш запит зараховано як підтвердження життя: зворотний відлік почався "
+"заново.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Ваше останнє повідомлення саме надсилалося, тому ваш запит зараховано як підтвердження життя: "
+"решту листів скасовано, вимикач тепер деактивовано.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Це тест simple-dms. Ви правильно відкрили цей файл.\n"
+"\n"
+"Код: {code}\n"
+"\n"
+"Повідомте цей код людині, яка попросила вас пройти цей тест. Тоді вона знатиме, що ви зможете "
+"відкрити повідомлення, яке, можливо, колись отримаєте.\n"
+"\n"
+"Збережіть парольну фразу: вона вам ще знадобиться.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "шрифт {name} не можна використати"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "повідомлення містить символи, які не можна показати"
+
+msgid "final.check cannot be read"
+msgstr "final.check не можна прочитати"
+
+msgid "final.check is damaged"
+msgstr "final.check пошкоджено"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check має невідому версію або неправильні значення"
+
+msgid "final.check contains invalid values"
+msgstr "final.check містить неправильні значення"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf не відповідає final.check"
+
+msgid "the email contains a secret and was not sent"
+msgstr "лист містить секрет, його не надіслано"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "суперечливий стан: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "стан не можна прочитати: {error}"
+
+msgid "no state is stored"
+msgstr "збереженого стану немає"
+
+msgid "the state file is damaged"
+msgstr "файл стану пошкоджено"
+

@@ -1,0 +1,949 @@
+# ro translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: ro\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n == 0 || n != 1 && n % 100 >= 1 && n % 100 <= 19 "
+"? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "nu s-a găsit niciun fișier de configurare utilizabil"
+
+msgid "at least one recipient is required"
+msgstr "este necesar cel puțin un destinatar"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "serverul de e-mail a refuzat autentificarea cu noua configurație"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "mesajul criptat este deteriorat: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "noua configurație nu a putut fi testată: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "ultima configurație validă nu a putut fi salvată: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "ultima configurație a fost respinsă"
+
+msgid "this file is missing or cannot be read"
+msgstr "acest fișier lipsește sau nu poate fi citit"
+
+msgid "a valid configuration was deployed"
+msgstr "a fost instalată o configurație validă"
+
+msgid "the clock is earlier than the last check"
+msgstr "ceasul este în urmă față de ultima verificare"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "o dovadă de viață a întrerupt trimiterea finală"
+
+msgid "the deadline has passed"
+msgstr "termenul a expirat"
+
+msgid "the final email was sent to every recipient"
+msgstr "e-mailul final a fost trimis tuturor destinatarilor"
+
+msgid "as soon as it is needed"
+msgstr "imediat ce este necesar"
+
+msgid "Email dead man's switch"
+msgstr "Comutator de tip „om mort” prin e-mail"
+
+msgid "show the version"
+msgstr "afișează versiunea"
+
+msgid "create a commented configuration file"
+msgstr "creează un fișier de configurare comentat"
+
+msgid "encrypt the final message"
+msgstr "criptează mesajul final"
+
+msgid "final message, in UTF-8"
+msgstr "mesajul final, în UTF-8"
+
+msgid "default: final.pdf"
+msgstr "implicit: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "verifică dacă destinatarii pot deschide mesajul"
+
+msgid "default: every recipient"
+msgstr "implicit: toți destinatarii"
+
+msgid "show the emails that would be sent"
+msgstr "afișează e-mailurile care ar fi trimise"
+
+msgid "also send them to yourself"
+msgstr "vi le trimite și dumneavoastră"
+
+msgid "start the countdown"
+msgstr "pornește numărătoarea inversă"
+
+msgid "cancel all pending sends"
+msgstr "anulează toate trimiterile în așteptare"
+
+msgid "show the state of the switch"
+msgstr "afișează starea comutatorului"
+
+msgid "machine-readable output"
+msgstr "rezultat care poate fi citit de un program"
+
+msgid "repeat checks until stopped"
+msgstr "repetă verificările până la oprire"
+
+msgid "run one check"
+msgstr "face o singură verificare"
+
+msgid "Another command is still running. Try again."
+msgstr "O altă comandă este încă în curs. Încercați din nou."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "Starea salvată nu poate fi folosită: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Eroare de stocare: {error}"
+
+msgid "Interrupted."
+msgstr "Întrerupt."
+
+msgid "Type \"y\" to continue:"
+msgstr "Tastați \"y\" pentru a continua:"
+
+msgid "The configuration is not valid:"
+msgstr "Configurația nu este validă:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} există deja și nu a fost modificat."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} a fost creat. Completați-l, apoi rulați: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+"Această comandă are nevoie de fraza secretă, care nu trebuie să ajungă niciodată în cluster. "
+"Rulați-o pe calculatorul dumneavoastră."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Această comandă are nevoie de un terminal pentru a cere fraza secretă."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "Destinatarii nu ar vedea corect aceste caractere:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Eliminați-le sau adăugați un font cu setarea final.extra_fonts."
+
+msgid "Passphrase of the final message: "
+msgstr "Fraza secretă a mesajului final: "
+
+msgid "Type it again: "
+msgstr "Tastați-o din nou: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "Cele două valori sunt diferite. Nu s-a scris nimic."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Mesajul criptat este prea mare: {size} KiB în loc de {limit} KiB."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Mesaj criptat: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "Fișier de verificare: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Fișierul original nu a fost șters: {path}\n"
+"Nu îl instalați niciodată în cluster și păstrați fraza secretă în managerul dumneavoastră de "
+"parole."
+
+msgid "This passphrase cannot be used:"
+msgstr "Această frază secretă nu poate fi folosită:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Un e-mail de test va fi trimis acestor destinatari:"
+
+msgid "Nothing was sent."
+msgstr "Nu s-a trimis nimic."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Codul pe care trebuie să vi-l dea fiecare destinatar: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: trimis"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: netrimis ({error})"
+
+msgid "No recipient is configured."
+msgstr "Nu este configurat niciun destinatar."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} nu se află printre destinatarii configurați."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr ""
+"Aceasta nu este fraza secretă folosită pentru a crea final.pdf. Corectați-o sau rulați din nou: "
+"seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml lipsește sau nu poate fi citit. Rulați mai întâi: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} nu este un text UTF-8."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} este gol."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "Alți utilizatori pot accesa aceste fișiere. Corectați permisiunile lor:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "Căsuța poștală nu poate fi citită: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "E-mailurile nu pot fi trimise: {error}"
+
+msgid "the arm command was run"
+msgstr "a fost rulată comanda arm"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr "Atenție: prima alertă este atât de târzie încât preavizul minim amână e-mailul final după termen."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "Nu este salvată nicio stare. Prima dată este normal. Altfel, starea s-a pierdut."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "Starea salvată este deteriorată și va fi înlocuită."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "Ceasul indică {now}, dar ultima verificare a fost făcută la {last}."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Rearmarea repornește numărătoarea inversă."
+
+msgid "Nothing was changed."
+msgstr "Nu s-a modificat nimic."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "Va fi dezarmat imediat ce este instalată o configurație validă."
+
+msgid "the disarm command was run"
+msgstr "a fost rulată comanda disarm"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "Către: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Subiect: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Atașament: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "E-mailuri de test trimise către {address}: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Nu este salvată nicio stare: comutatorul nu a fost niciodată armat sau starea lui s-a pierdut. "
+"Pentru a o crea, rulați: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "Configurația este validă."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Motiv: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Pentru a-l reporni, instalați o configurație validă sau corectați problema și rulați: simple-dms "
+"arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Autentificări refuzate: {count}. Următoarea încercare: {time}"
+
+msgid "The settings are not available."
+msgstr "Setările nu sunt disponibile."
+
+msgid "Recipients:"
+msgstr "Destinatari:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "trimis la {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "întrerupt, posibil trimis"
+
+msgid "not sent yet"
+msgstr "încă netrimis"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "E-mail final către {address}: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "alegeți una dintre valorile: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "numărul de caractere ale acestui text depășește {limit}"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "acest text conține secretul setării {setting}"
+
+msgid "this section is missing or invalid"
+msgstr "această secțiune lipsește sau nu este validă"
+
+msgid "this setting is required"
+msgstr "această setare este obligatorie"
+
+msgid "this setting must be a text that is not empty"
+msgstr "această setare trebuie să fie un text care nu este gol"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "sfârșiturile de linie și caracterele de control nu sunt permise"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "literele cu diacritice și caracterele speciale nu sunt permise"
+
+msgid "this is not a valid email address"
+msgstr "aceasta nu este o adresă de e-mail validă"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "trebuie să fie un număr de port între 1 și 65535"
+
+msgid "this must be a list of valid texts"
+msgstr "trebuie să fie o listă de texte valide"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "trebuie să fie o durată precum \"30s\", \"5m\", \"24h\" sau \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr ""
+"fraza secretă nu trebuie să fie niciodată în configurație: păstrați-o în managerul dumneavoastră "
+"de parole"
+
+msgid "this setting is unknown"
+msgstr "această setare este necunoscută"
+
+msgid "this is not a valid time zone name"
+msgstr "acesta nu este un nume valid de fus orar"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "folosiți cel puțin 6 caractere fără a număra spațiile, dintre care cel puțin 4 litere"
+
+msgid "this address is already used by another recipient"
+msgstr "această adresă este deja folosită de alt destinatar"
+
+msgid "this must be a list of different durations"
+msgstr "trebuie să fie o listă de durate diferite"
+
+msgid "this must be shorter than the countdown"
+msgstr "trebuie să fie mai scurt decât numărătoarea inversă"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "nu trebuie să fie mai scurt decât retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "trebuie să fie o dimensiune între \"100KiB\" și \"20MiB\""
+
+msgid "this title must contain at least one word"
+msgstr "acest subiect trebuie să conțină cel puțin un cuvânt"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "acest subiect nu trebuie să conțină toate cuvintele din proof_of_life.subject"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "contul de serviciu și persoana monitorizată au nevoie de adrese diferite"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "un destinatar nu poate folosi adresa contului de serviciu"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "acest secret apare într-un text trimis de simple-dms: alegeți altul"
+
+msgid "the file cannot be read"
+msgstr "fișierul nu poate fi citit"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "numărul minim de caractere al frazei secrete: {count}"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "numărul maxim de caractere al frazei secrete: {count}"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "fraza secretă nu poate conține litere cu diacritice sau simboluri speciale"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "numărul minim de caractere diferite al frazei secrete: {count}"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"fraza secretă trebuie să conțină cel puțin trei dintre aceste tipuri: litere mici, litere mari, "
+"cifre, alte caractere"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "fraza secretă conține numele persoanei monitorizate"
+
+msgid "the passphrase contains a configured email address"
+msgstr "fraza secretă conține o adresă de e-mail configurată"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "fraza secretă și un alt secret se conțin unul pe celălalt"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "fraza secretă apare într-un text trimis de simple-dms"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "fraza secretă apare în setarea {setting}"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} zi"
+msgstr[1] "{count} zile"
+msgstr[2] "{count} de zile"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} oră"
+msgstr[1] "{count} ore"
+msgstr[2] "{count} de ore"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minut"
+msgstr[1] "{count} minute"
+msgstr[2] "{count} de minute"
+
+msgid "less than a minute"
+msgstr "mai puțin de un minut"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "API-ul Kubernetes a răspuns {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "apelul către API-ul Kubernetes a eșuat: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "API-ul Kubernetes a trimis un răspuns neașteptat"
+
+msgid "the tool is not running in a cluster"
+msgstr "instrumentul nu rulează într-un cluster"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "serverul de e-mail a trimis un răspuns neașteptat"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "timp rămas: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"simple-dms nu a primit recent nicio dovadă de viață de la dumneavoastră. Dacă nu faceți nimic, "
+"mesajul dumneavoastră final va fi trimis.\n"
+"\n"
+"Timp rămas: {remaining}\n"
+"Termen: {deadline}\n"
+"\n"
+"Pentru a confirma că sunteți în viață, răspundeți la acest e-mail și scrieți în răspuns secretul "
+"dumneavoastră pentru dovada de viață. Puteți trimite și un e-mail nou la {service} cu acest "
+"subiect: {title}\n"
+"\n"
+"Veți primi o confirmare. Fără confirmare, dovada dumneavoastră de viață nu a fost acceptată.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "Un mesaj de la {name}"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Bună ziua,\n"
+"\n"
+"{name} a pregătit pentru dumneavoastră mesajul atașat. Acesta urma să fie trimis dacă {name} nu "
+"mai răspundea, iar {name} nu a mai răspuns de ceva timp.\n"
+"\n"
+"Acest e-mail a fost trimis automat de simple-dms.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Mesajul este protejat de o frază secretă, pe care {name} v-a dat-o din timp. Pentru a-l citi:\n"
+"\n"
+"1. Salvați atașamentul pe un calculator sau pe un telefon.\n"
+"2. Deschideți-l cu un browser web sau cu orice cititor PDF.\n"
+"3. Introduceți fraza secretă exact așa cum v-a fost dată, inclusiv majusculele și spațiile.\n"
+"4. Dacă nu se deschide, încercați un alt cititor PDF gratuit.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "Notă de la {name}:"
+
+msgid "[TEST]"
+msgstr "[TEST]"
+
+msgid "Can you open this message?"
+msgstr "Puteți deschide acest mesaj?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Bună ziua,\n"
+"\n"
+"Acesta este un test. {name} este bine și nu s-a întâmplat nimic. Este posibil ca într-o zi {name}"
+" să vă trimită un mesaj criptat cu simple-dms și vrea să verifice dacă îl puteți deschide. "
+"Fișierul atașat este doar un exemplu.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Fișierul conține un cod din 6 cifre. Răspundeți la acest e-mail cu codul: răspunsul dumneavoastră"
+" ajunge la {name}.\n"
+"\n"
+"Dacă nu mai aveți fraza secretă sau nu puteți deschide fișierul, anunțați pe {name}.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "Ați cerut această copie cu comanda dry-run. Numărătoarea inversă nu s-a schimbat."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Alerta {number} din {count}, planificată: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "E-mail final către {address}, cel mai devreme: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Fără date calendaristice: comutatorul nu a fost niciodată armat sau starea lui s-a pierdut."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Fără date calendaristice: sunt cunoscute doar în pod."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Fără date calendaristice: starea salvată nu poate fi folosită."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Fără date calendaristice: comutatorul este dezarmat."
+
+msgid "No dates: the final message is being sent."
+msgstr "Fără date calendaristice: mesajul final este în curs de trimitere."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Fără date calendaristice: mesajul final a fost trimis tuturor destinatarilor."
+
+msgid "No dates: the switch has failed."
+msgstr "Fără date calendaristice: comutatorul este în eroare."
+
+msgid "Proof of life accepted"
+msgstr "Dovadă de viață acceptată"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"Dovada dumneavoastră de viață a fost acceptată.\n"
+"\n"
+"Primită: {received}\n"
+"Termen nou: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "Prima alertă: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Dacă nu ați trimis-o dumneavoastră, altcineva cunoaște secretul dumneavoastră pentru dovada de "
+"viață. Schimbați setarea {setting} și instalați din nou configurația.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Trimitere finală întreruptă"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"Dovada dumneavoastră de viață a sosit în timp ce mesajul dumneavoastră final era trimis. "
+"E-mailurile rămase au fost anulate, iar comutatorul este acum dezarmat. Armați-l din nou când "
+"doriți.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "Acești destinatari au primit deja mesajul final:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "Este posibil ca acești destinatari să îl fi primit, deoarece o trimitere a fost întreruptă:"
+
+msgid "No recipient was contacted."
+msgstr "Niciun destinatar nu a fost contactat."
+
+msgid "The mailbox cannot be read"
+msgstr "Căsuța poștală nu poate fi citită"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"simple-dms nu poate citi căsuța poștală a contului de serviciu. Mesajul dumneavoastră final este "
+"în așteptare, deoarece acolo s-ar putea afla o dovadă de viață.\n"
+"\n"
+"Momentul defecțiunii: {time}\n"
+"Eroare: {error}\n"
+"\n"
+"simple-dms va continua să încerce. Dacă trimiteți acum o dovadă de viață, va fi luată în "
+"considerare imediat ce căsuța poștală poate fi citită din nou.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"Serverul de e-mail a refuzat autentificarea. Verificați parola contului de serviciu. Dacă s-a "
+"schimbat, instalați-o pe cea nouă.\n"
+"\n"
+"Următoarea încercare: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Configurație nouă în uz"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"Noua dumneavoastră configurație este validă și este acum folosită.\n"
+
+msgid "Changed settings:"
+msgstr "Setări modificate:"
+
+msgid "The list of changed settings is not available."
+msgstr "Lista setărilor modificate nu este disponibilă."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Numărătoarea inversă a repornit. Termen nou: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Durate aplicate acum:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Nu este configurat niciun destinatar. Este nevoie de cel puțin unul pentru a arma comutatorul."
+
+msgid "Configuration error"
+msgstr "Eroare de configurare"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"Noua dumneavoastră configurație nu este validă, deci nu este folosită. Configurația anterioară "
+"rămâne în uz.\n"
+
+msgid "Settings in error:"
+msgstr "Setări cu erori:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Toți destinatarii au fost eliminați. Destinatarii anteriori vor primi totuși mesajul final, dacă "
+"nu dezarmați comutatorul.\n"
+
+msgid "The switch has failed"
+msgstr "Comutatorul este în eroare"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"Serverul de e-mail a refuzat autentificarea cu noua dumneavoastră configurație. Comutatorul este "
+"în eroare și nu mai face nimic: nu veți primi nicio alertă, iar mesajul dumneavoastră final nu va"
+" fi trimis.\n"
+"\n"
+"Verificați numele de utilizator și parola contului de serviciu, apoi instalați configurația "
+"corectată. Dacă erau deja corecte, rulați această comandă când serverul de e-mail le acceptă din "
+"nou: simple-dms arm\n"
+"\n"
+"Acesta este singurul e-mail despre această problemă.\n"
+
+msgid "The switch has never been armed."
+msgstr "Comutatorul nu a fost niciodată armat."
+
+msgid "The switch is disarmed."
+msgstr "Comutatorul este dezarmat."
+
+msgid "The switch is armed."
+msgstr "Comutatorul este armat."
+
+msgid "The final message is being sent."
+msgstr "Mesajul final este în curs de trimitere."
+
+msgid "The final message was sent to every recipient."
+msgstr "Mesajul final a fost trimis tuturor destinatarilor."
+
+msgid "The switch has failed and does nothing more."
+msgstr "Comutatorul este în eroare și nu mai face nimic."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Timp rămas: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Termen: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Următoarea alertă: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "E-mailul final, cel mai devreme: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Ultima dovadă de viață: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Ultima verificare: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Ultima citire reușită a căsuței poștale: {time}"
+
+msgid "none"
+msgstr "niciuna"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Eroare ({category}) din {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "Ultima configurație a fost respinsă."
+
+msgid "Status of the switch"
+msgstr "Starea comutatorului"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Bună ziua, {name},\n"
+"\n"
+"Ați cerut starea simple-dms.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "Cererea dumneavoastră nu a modificat numărătoarea inversă."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr ""
+"Termenul expirase, așa că cererea dumneavoastră a contat ca dovadă de viață: numărătoarea inversă"
+" a repornit.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Mesajul dumneavoastră final era în curs de trimitere, așa că cererea dumneavoastră a contat ca "
+"dovadă de viață: e-mailurile rămase au fost anulate, iar comutatorul este acum dezarmat.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Acesta este un test simple-dms. Ați deschis corect acest fișier.\n"
+"\n"
+"Cod: {code}\n"
+"\n"
+"Dați acest cod persoanei care v-a cerut să faceți acest test. Va ști astfel că puteți deschide "
+"mesajul pe care poate îl veți primi într-o zi.\n"
+"\n"
+"Păstrați fraza secretă: veți mai avea nevoie de ea.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "fontul {name} nu poate fi folosit"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "mesajul conține caractere care nu pot fi afișate"
+
+msgid "final.check cannot be read"
+msgstr "final.check nu poate fi citit"
+
+msgid "final.check is damaged"
+msgstr "final.check este deteriorat"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check are o versiune necunoscută sau valori nevalide"
+
+msgid "final.check contains invalid values"
+msgstr "final.check conține valori nevalide"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf nu corespunde cu final.check"
+
+msgid "the email contains a secret and was not sent"
+msgstr "e-mailul conține un secret și nu a fost trimis"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "stare incoerentă: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "starea nu poate fi citită: {error}"
+
+msgid "no state is stored"
+msgstr "nu este salvată nicio stare"
+
+msgid "the state file is damaged"
+msgstr "fișierul de stare este deteriorat"
+

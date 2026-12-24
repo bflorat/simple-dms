@@ -9,7 +9,7 @@ from datetime import timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from simple_dms.i18n import LANGUAGES, N_, Message, translator
+from simple_dms.i18n import E_, LANGUAGES, N_, Message, translator
 
 DAY = timedelta(days=1)
 HOUR = timedelta(hours=1)
@@ -18,6 +18,9 @@ LONGEST = 36500 * DAY  # keeps every date computation in range
 KIB = 1024
 MIB = 1024 * KIB
 
+CHOICES = E_("choose one of: {choices}")
+TOO_LONG = E_("this text has more than {limit} characters")
+CONTAINS_SECRET = E_("this text contains the secret of {setting}")
 _UNITS = {"s": timedelta(seconds=1), "m": MINUTE, "h": HOUR, "d": DAY}
 _ADDRESS = re.compile(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*")
 _MISSING = object()
@@ -204,7 +207,7 @@ class _Reader:
     def choice(self, key: str, choices: tuple[str, ...], default: object = _MISSING) -> str:
         value = self.text(key, default)
         if value and value not in choices:
-            self.problem(key, N_("choose one of: {choices}"), choices=", ".join(choices))
+            self.problem(key, CHOICES, choices=", ".join(choices))
         return value
 
     def port(self, key: str) -> int:
@@ -305,7 +308,7 @@ def _recipients(root: _Reader) -> tuple[Recipient, ...]:
             note=section.text("note", None, lines=True),
         )
         if recipient.note is not None and len(recipient.note) > 1000:
-            section.problem("note", N_("this text has more than {limit} characters"), limit=1000)
+            section.problem("note", TOO_LONG, limit=1000)
         if recipient.address and recipient.address.lower() in known:
             section.problem("address", N_("this address is already used by another recipient"))
         known.add(recipient.address.lower())
@@ -390,7 +393,7 @@ def _final(root: _Reader) -> tuple[str | None, tuple[str, ...]]:
         return None, ()
     subject = section.text("subject", None)
     if subject is not None and len(subject) > 150:
-        section.problem("subject", N_("this text has more than {limit} characters"), limit=150)
+        section.problem("subject", TOO_LONG, limit=150)
     fonts = section.texts("extra_fonts", (), empty=True)
     section.finish()
     return subject, fonts
@@ -432,7 +435,7 @@ def _check_together(config: Config, texts: Iterable[str], problems: list[Problem
             if wanted in normalize(text):
                 problems.append(
                     Problem(
-                        N_("this text contains the secret of {setting}"),
+                        CONTAINS_SECRET,
                         {"setting": setting},
                         name,
                     )

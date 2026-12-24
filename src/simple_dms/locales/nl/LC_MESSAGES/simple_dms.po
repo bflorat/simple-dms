@@ -1,0 +1,945 @@
+# nl translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: nl\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "er zijn geen bruikbare configuratiebestanden gevonden"
+
+msgid "at least one recipient is required"
+msgstr "er is minstens één ontvanger nodig"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "de mailserver heeft de aanmelding met de nieuwe configuratie geweigerd"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "het versleutelde bericht is beschadigd: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "de nieuwe configuratie kon niet worden getest: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "de laatste geldige configuratie kon niet worden opgeslagen: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "de laatste configuratie is afgekeurd"
+
+msgid "this file is missing or cannot be read"
+msgstr "dit bestand ontbreekt of kan niet worden gelezen"
+
+msgid "a valid configuration was deployed"
+msgstr "er is een geldige configuratie uitgerold"
+
+msgid "the clock is earlier than the last check"
+msgstr "de klok loopt achter op de laatste controle"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "een levensteken heeft de definitieve verzending onderbroken"
+
+msgid "the deadline has passed"
+msgstr "de deadline is verstreken"
+
+msgid "the final email was sent to every recipient"
+msgstr "de laatste e-mail is naar alle ontvangers verzonden"
+
+msgid "as soon as it is needed"
+msgstr "zodra het nodig is"
+
+msgid "Email dead man's switch"
+msgstr "Dodemansschakelaar via e-mail"
+
+msgid "show the version"
+msgstr "toon de versie"
+
+msgid "create a commented configuration file"
+msgstr "maak een configuratiebestand met uitleg"
+
+msgid "encrypt the final message"
+msgstr "versleutel het laatste bericht"
+
+msgid "final message, in UTF-8"
+msgstr "laatste bericht, in UTF-8"
+
+msgid "default: final.pdf"
+msgstr "standaard: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "controleer of ontvangers het bericht kunnen openen"
+
+msgid "default: every recipient"
+msgstr "standaard: alle ontvangers"
+
+msgid "show the emails that would be sent"
+msgstr "toon de e-mails die verzonden zouden worden"
+
+msgid "also send them to yourself"
+msgstr "stuur ze ook naar uzelf"
+
+msgid "start the countdown"
+msgstr "start het aftellen"
+
+msgid "cancel all pending sends"
+msgstr "annuleer alle geplande verzendingen"
+
+msgid "show the state of the switch"
+msgstr "toon de toestand van de schakelaar"
+
+msgid "machine-readable output"
+msgstr "uitvoer voor verwerking door een programma"
+
+msgid "repeat checks until stopped"
+msgstr "herhaal de controles tot het programma wordt gestopt"
+
+msgid "run one check"
+msgstr "voer één controle uit"
+
+msgid "Another command is still running. Try again."
+msgstr "Er wordt nog een andere opdracht uitgevoerd. Probeer het opnieuw."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "De opgeslagen toestand kan niet worden gebruikt: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Opslagfout: {error}"
+
+msgid "Interrupted."
+msgstr "Onderbroken."
+
+msgid "Type \"y\" to continue:"
+msgstr "Typ \"y\" om door te gaan:"
+
+msgid "The configuration is not valid:"
+msgstr "De configuratie is niet geldig:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} bestaat al en is niet gewijzigd."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} is aangemaakt. Vul het bestand in en voer daarna uit: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+"Deze opdracht heeft de wachtwoordzin nodig, die nooit in het cluster mag komen. Voer de opdracht "
+"uit op uw computer."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Deze opdracht heeft een terminal nodig om de wachtwoordzin te vragen."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "Ontvangers zouden deze tekens niet goed zien:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Verwijder ze of voeg een lettertype toe met de instelling final.extra_fonts."
+
+msgid "Passphrase of the final message: "
+msgstr "Wachtwoordzin van het laatste bericht: "
+
+msgid "Type it again: "
+msgstr "Typ hem nogmaals: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "De twee waarden zijn verschillend. Er is niets geschreven."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Het versleutelde bericht is te groot: {size} KiB in plaats van {limit} KiB."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Versleuteld bericht: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "Controlebestand: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Het oorspronkelijke bestand is niet verwijderd: {path}\n"
+"Rol het nooit uit en bewaar de wachtwoordzin in uw wachtwoordkluis."
+
+msgid "This passphrase cannot be used:"
+msgstr "Deze wachtwoordzin kan niet worden gebruikt:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Er wordt een test-e-mail naar deze ontvangers verzonden:"
+
+msgid "Nothing was sent."
+msgstr "Er is niets verzonden."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Code die elke ontvanger u moet geven: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: verzonden"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: niet verzonden ({error})"
+
+msgid "No recipient is configured."
+msgstr "Er is geen ontvanger ingesteld."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} is niet een van de ingestelde ontvangers."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr "Dit is niet de wachtwoordzin waarmee final.pdf is gemaakt. Verbeter hem of voer opnieuw uit: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml ontbreekt of kan niet worden gelezen. Voer eerst uit: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} is geen UTF-8-tekst."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} is leeg."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "Andere gebruikers hebben toegang tot deze bestanden. Verbeter de rechten:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "De mailbox kan niet worden gelezen: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "E-mails kunnen niet worden verzonden: {error}"
+
+msgid "the arm command was run"
+msgstr "de opdracht arm is uitgevoerd"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+"Let op: de eerste waarschuwing komt zo laat dat de minimale waarschuwingstijd de laatste e-mail "
+"tot na de deadline uitstelt."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr ""
+"Er is geen toestand opgeslagen. De eerste keer is dat normaal. Anders is de toestand verloren "
+"gegaan."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "De opgeslagen toestand is beschadigd en wordt vervangen."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "De klok geeft {now} aan, maar de laatste controle was op {last}."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Opnieuw inschakelen start het aftellen opnieuw."
+
+msgid "Nothing was changed."
+msgstr "Er is niets gewijzigd."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "De schakelaar wordt uitgeschakeld zodra een geldige configuratie is uitgerold."
+
+msgid "the disarm command was run"
+msgstr "de opdracht disarm is uitgevoerd"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "Aan: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Onderwerp: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Bijlage: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "Test-e-mails verzonden naar {address}: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Er is geen toestand opgeslagen: de schakelaar is nooit ingeschakeld of de toestand is verloren "
+"gegaan. Voer dit uit om hem aan te maken: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "De configuratie is geldig."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Reden: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Rol een geldige configuratie uit om hem opnieuw te starten, of verhelp het probleem en voer uit: "
+"simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Geweigerde aanmeldingen: {count}. Volgende poging: {time}"
+
+msgid "The settings are not available."
+msgstr "De instellingen zijn niet beschikbaar."
+
+msgid "Recipients:"
+msgstr "Ontvangers:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "verzonden op {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "onderbroken, mogelijk verzonden"
+
+msgid "not sent yet"
+msgstr "nog niet verzonden"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "Laatste e-mail naar {address}: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "kies een van deze waarden: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "deze tekst heeft meer dan {limit} tekens"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "deze tekst bevat het geheim van {setting}"
+
+msgid "this section is missing or invalid"
+msgstr "deze sectie ontbreekt of is niet geldig"
+
+msgid "this setting is required"
+msgstr "deze instelling is verplicht"
+
+msgid "this setting must be a text that is not empty"
+msgstr "deze instelling moet een niet-lege tekst zijn"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "regeleinden en besturingstekens zijn niet toegestaan"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "letters met accenten en speciale tekens zijn niet toegestaan"
+
+msgid "this is not a valid email address"
+msgstr "dit is geen geldig e-mailadres"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "dit moet een poortnummer van 1 tot 65535 zijn"
+
+msgid "this must be a list of valid texts"
+msgstr "dit moet een lijst met geldige teksten zijn"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "dit moet een duur zijn, zoals \"30s\", \"5m\", \"24h\" of \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "de wachtwoordzin mag nooit in de configuratie staan: bewaar hem in uw wachtwoordkluis"
+
+msgid "this setting is unknown"
+msgstr "deze instelling is onbekend"
+
+msgid "this is not a valid time zone name"
+msgstr "dit is geen geldige naam van een tijdzone"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "gebruik minstens 6 tekens zonder spaties mee te tellen, waarvan minstens 4 letters"
+
+msgid "this address is already used by another recipient"
+msgstr "dit adres wordt al door een andere ontvanger gebruikt"
+
+msgid "this must be a list of different durations"
+msgstr "dit moet een lijst met verschillende tijdsduren zijn"
+
+msgid "this must be shorter than the countdown"
+msgstr "dit moet korter zijn dan het aftellen"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "dit mag niet korter zijn dan retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "dit moet een grootte van \"100KiB\" tot \"20MiB\" zijn"
+
+msgid "this title must contain at least one word"
+msgstr "dit onderwerp moet minstens één woord bevatten"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "dit onderwerp mag niet alle woorden van proof_of_life.subject bevatten"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "het serviceaccount en de bewaakte persoon hebben verschillende adressen nodig"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "een ontvanger kan niet het adres van het serviceaccount gebruiken"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "dit geheim komt voor in een tekst die simple-dms verzendt: kies een ander"
+
+msgid "the file cannot be read"
+msgstr "het bestand kan niet worden gelezen"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "de wachtwoordzin heeft minstens {count} tekens nodig"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "de wachtwoordzin heeft meer dan {count} tekens"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "de wachtwoordzin mag geen letters met accenten of speciale symbolen bevatten"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "de wachtwoordzin heeft minstens {count} verschillende tekens nodig"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"de wachtwoordzin heeft minstens drie van deze soorten nodig: kleine letters, hoofdletters, "
+"cijfers, andere tekens"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "de wachtwoordzin bevat de naam van de bewaakte persoon"
+
+msgid "the passphrase contains a configured email address"
+msgstr "de wachtwoordzin bevat een ingesteld e-mailadres"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "de wachtwoordzin en een ander geheim komen in elkaar voor"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "de wachtwoordzin komt voor in een tekst die simple-dms verzendt"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "de wachtwoordzin komt voor in de instelling {setting}"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dag"
+msgstr[1] "{count} dagen"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} uur"
+msgstr[1] "{count} uur"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minuut"
+msgstr[1] "{count} minuten"
+
+msgid "less than a minute"
+msgstr "minder dan een minuut"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "de Kubernetes-API antwoordde {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "de aanroep van de Kubernetes-API is mislukt: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "de Kubernetes-API stuurde een onverwacht antwoord"
+
+msgid "the tool is not running in a cluster"
+msgstr "het programma draait niet in een cluster"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "de mailserver stuurde een onverwacht antwoord"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "resterende tijd: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"simple-dms heeft de laatste tijd geen levensteken van u ontvangen. Als u niets doet, wordt uw "
+"laatste bericht verzonden.\n"
+"\n"
+"Resterende tijd: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"Om te bevestigen dat u in leven bent, beantwoordt u deze e-mail en schrijft u uw geheim voor het "
+"levensteken in het antwoord. U kunt ook een nieuwe e-mail naar {service} sturen met dit "
+"onderwerp: {title}\n"
+"\n"
+"U krijgt een bevestiging. Zonder bevestiging is uw levensteken niet geaccepteerd.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "Een bericht van {name}"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Hallo,\n"
+"\n"
+"{name} heeft het bijgevoegde bericht voor u voorbereid. Het zou worden verzonden als {name} niet "
+"meer zou reageren, en {name} heeft al enige tijd niet gereageerd.\n"
+"\n"
+"Deze e-mail is automatisch verzonden door simple-dms.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Het bericht is beveiligd met een wachtwoordzin, die {name} u vooraf heeft gegeven. Zo leest u "
+"het:\n"
+"\n"
+"1. Sla de bijlage op een computer of telefoon op.\n"
+"2. Open de bijlage met een webbrowser of een willekeurige pdf-lezer.\n"
+"3. Voer de wachtwoordzin precies zo in als u hem hebt gekregen, met hoofdletters en spaties.\n"
+"4. Als het bestand niet opent, probeer dan een andere gratis pdf-lezer.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "Notitie van {name}:"
+
+msgid "[TEST]"
+msgstr "[TEST]"
+
+msgid "Can you open this message?"
+msgstr "Kunt u dit bericht openen?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Hallo,\n"
+"\n"
+"Dit is een test. Met {name} gaat het goed en er is niets gebeurd. {name} stuurt u misschien ooit "
+"een versleuteld bericht met simple-dms en wil controleren of u het kunt openen. Het bijgevoegde "
+"bestand is alleen een voorbeeld.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Het bestand bevat een code van 6 cijfers. Beantwoord deze e-mail met de code: uw antwoord gaat "
+"naar {name}.\n"
+"\n"
+"Als u de wachtwoordzin niet meer hebt of het bestand niet kunt openen, laat het {name} dan weten."
+"\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "U hebt deze kopie aangevraagd met de opdracht dry-run. Het aftellen is niet veranderd."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Waarschuwing {number} van {count}, gepland: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "Laatste e-mail naar {address}, op zijn vroegst: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Geen datums: de schakelaar is nooit ingeschakeld of de toestand is verloren gegaan."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Geen datums: ze zijn alleen in de pod bekend."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Geen datums: de opgeslagen toestand kan niet worden gebruikt."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Geen datums: de schakelaar is uitgeschakeld."
+
+msgid "No dates: the final message is being sent."
+msgstr "Geen datums: het laatste bericht wordt verzonden."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Geen datums: het laatste bericht is naar alle ontvangers verzonden."
+
+msgid "No dates: the switch has failed."
+msgstr "Geen datums: de schakelaar heeft een storing."
+
+msgid "Proof of life accepted"
+msgstr "Levensteken geaccepteerd"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"Uw levensteken is geaccepteerd.\n"
+"\n"
+"Ontvangen: {received}\n"
+"Nieuwe deadline: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "Eerste waarschuwing: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Als u het niet hebt verzonden, kent iemand anders uw geheim voor het levensteken. Wijzig de "
+"instelling {setting} en rol de configuratie opnieuw uit.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Definitieve verzending onderbroken"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"Uw levensteken kwam binnen terwijl uw laatste bericht werd verzonden. De resterende e-mails zijn "
+"geannuleerd en de schakelaar is nu uitgeschakeld. Schakel hem weer in wanneer u wilt.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "Deze ontvangers hebben het laatste bericht al ontvangen:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "Deze ontvangers hebben het mogelijk ontvangen, omdat een verzending is onderbroken:"
+
+msgid "No recipient was contacted."
+msgstr "Er is met geen enkele ontvanger contact opgenomen."
+
+msgid "The mailbox cannot be read"
+msgstr "De mailbox kan niet worden gelezen"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"simple-dms kan de mailbox van het serviceaccount niet lezen. Uw laatste bericht wordt "
+"vastgehouden, omdat daar een levensteken kan wachten.\n"
+"\n"
+"Tijdstip van de storing: {time}\n"
+"Fout: {error}\n"
+"\n"
+"simple-dms blijft het proberen. Als u nu een levensteken stuurt, telt het mee zodra de mailbox "
+"weer kan worden gelezen.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"De mailserver heeft de aanmelding geweigerd. Controleer het wachtwoord van het serviceaccount. "
+"Als het is gewijzigd, rol dan het nieuwe uit.\n"
+"\n"
+"Volgende poging: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Nieuwe configuratie in gebruik"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"Uw nieuwe configuratie is geldig en nu in gebruik.\n"
+
+msgid "Changed settings:"
+msgstr "Gewijzigde instellingen:"
+
+msgid "The list of changed settings is not available."
+msgstr "De lijst met gewijzigde instellingen is niet beschikbaar."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Het aftellen is opnieuw begonnen. Nieuwe deadline: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Tijdsduren die nu gelden:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Er is geen ontvanger ingesteld. Er is er minstens één nodig om de schakelaar in te schakelen."
+
+msgid "Configuration error"
+msgstr "Configuratiefout"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"Uw nieuwe configuratie is niet geldig en wordt daarom niet gebruikt. De vorige configuratie "
+"blijft in gebruik.\n"
+
+msgid "Settings in error:"
+msgstr "Instellingen met fouten:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Alle ontvangers zijn verwijderd. De vorige ontvangers krijgen het laatste bericht toch, tenzij u "
+"de schakelaar uitschakelt.\n"
+
+msgid "The switch has failed"
+msgstr "De schakelaar heeft een storing"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"De mailserver heeft de aanmelding met uw nieuwe configuratie geweigerd. De schakelaar heeft een "
+"storing en doet niets meer: u krijgt geen waarschuwingen en uw laatste bericht wordt niet "
+"verzonden.\n"
+"\n"
+"Controleer de gebruikersnaam en het wachtwoord van het serviceaccount en rol daarna de verbeterde"
+" configuratie uit. Als ze al juist waren, voer dan deze opdracht uit zodra de mailserver ze weer "
+"accepteert: simple-dms arm\n"
+"\n"
+"Dit is de enige e-mail over dit probleem.\n"
+
+msgid "The switch has never been armed."
+msgstr "De schakelaar is nooit ingeschakeld."
+
+msgid "The switch is disarmed."
+msgstr "De schakelaar is uitgeschakeld."
+
+msgid "The switch is armed."
+msgstr "De schakelaar is ingeschakeld."
+
+msgid "The final message is being sent."
+msgstr "Het laatste bericht wordt verzonden."
+
+msgid "The final message was sent to every recipient."
+msgstr "Het laatste bericht is naar alle ontvangers verzonden."
+
+msgid "The switch has failed and does nothing more."
+msgstr "De schakelaar heeft een storing en doet niets meer."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Resterende tijd: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Uiterste tijdstip: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Volgende waarschuwing: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "Laatste e-mail op zijn vroegst: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Laatste levensteken: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Laatste controle: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Mailbox voor het laatst gelezen: {time}"
+
+msgid "none"
+msgstr "nog niet"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Fout ({category}) sinds {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "De laatste configuratie is afgekeurd."
+
+msgid "Status of the switch"
+msgstr "Toestand van de schakelaar"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Hallo {name},\n"
+"\n"
+"U hebt de toestand van simple-dms opgevraagd.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "Uw verzoek heeft het aftellen niet veranderd."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr ""
+"De deadline was verstreken, dus uw verzoek gold als levensteken: het aftellen is opnieuw "
+"begonnen.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Uw laatste bericht werd verzonden, dus uw verzoek gold als levensteken: de resterende e-mails "
+"zijn geannuleerd en de schakelaar is nu uitgeschakeld.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Dit is een test van simple-dms. U hebt dit bestand goed geopend.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Geef deze code aan de persoon die u om deze test heeft gevraagd. Die weet dan dat u het bericht "
+"kunt openen dat u misschien ooit ontvangt.\n"
+"\n"
+"Bewaar de wachtwoordzin: u hebt hem nog nodig.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "het lettertype {name} kan niet worden gebruikt"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "het bericht bevat tekens die niet kunnen worden weergegeven"
+
+msgid "final.check cannot be read"
+msgstr "final.check kan niet worden gelezen"
+
+msgid "final.check is damaged"
+msgstr "final.check is beschadigd"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check heeft een onbekende versie of ongeldige waarden"
+
+msgid "final.check contains invalid values"
+msgstr "final.check bevat ongeldige waarden"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf hoort niet bij final.check"
+
+msgid "the email contains a secret and was not sent"
+msgstr "de e-mail bevat een geheim en is niet verzonden"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "tegenstrijdige toestand: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "de toestand kan niet worden gelezen: {error}"
+
+msgid "no state is stored"
+msgstr "er is geen toestand opgeslagen"
+
+msgid "the state file is damaged"
+msgstr "het toestandsbestand is beschadigd"
+

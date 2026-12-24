@@ -1,0 +1,938 @@
+# tr translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: tr\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "kullanılabilir yapılandırma dosyası bulunamadı"
+
+msgid "at least one recipient is required"
+msgstr "en az bir alıcı gerekli"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "posta sunucusu yeni yapılandırmayla oturum açmayı reddetti"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "şifrelenmiş mesaj hasarlı: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "yeni yapılandırma denenemedi: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "son geçerli yapılandırma kaydedilemedi: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "en son yapılandırma reddedildi"
+
+msgid "this file is missing or cannot be read"
+msgstr "bu dosya eksik veya okunamıyor"
+
+msgid "a valid configuration was deployed"
+msgstr "geçerli bir yapılandırma dağıtıldı"
+
+msgid "the clock is earlier than the last check"
+msgstr "saat, son denetimin gerisinde"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "bir yaşam kanıtı son gönderimi durdurdu"
+
+msgid "the deadline has passed"
+msgstr "son tarih geçti"
+
+msgid "the final email was sent to every recipient"
+msgstr "son e-posta bütün alıcılara gönderildi"
+
+msgid "as soon as it is needed"
+msgstr "gerektiği anda"
+
+msgid "Email dead man's switch"
+msgstr "E-posta ile çalışan ölü adam anahtarı"
+
+msgid "show the version"
+msgstr "sürümü göster"
+
+msgid "create a commented configuration file"
+msgstr "açıklamalı bir yapılandırma dosyası oluştur"
+
+msgid "encrypt the final message"
+msgstr "son mesajı şifrele"
+
+msgid "final message, in UTF-8"
+msgstr "son mesaj, UTF-8 olarak"
+
+msgid "default: final.pdf"
+msgstr "varsayılan: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "alıcıların mesajı açabildiğini denetle"
+
+msgid "default: every recipient"
+msgstr "varsayılan: bütün alıcılar"
+
+msgid "show the emails that would be sent"
+msgstr "gönderilecek e-postaları göster"
+
+msgid "also send them to yourself"
+msgstr "bunları size de gönder"
+
+msgid "start the countdown"
+msgstr "geri sayımı başlat"
+
+msgid "cancel all pending sends"
+msgstr "bekleyen bütün gönderimleri iptal et"
+
+msgid "show the state of the switch"
+msgstr "anahtarın durumunu göster"
+
+msgid "machine-readable output"
+msgstr "makine tarafından okunabilir çıktı"
+
+msgid "repeat checks until stopped"
+msgstr "durdurulana kadar denetimleri yinele"
+
+msgid "run one check"
+msgstr "tek bir denetim yap"
+
+msgid "Another command is still running. Try again."
+msgstr "Başka bir komut hâlâ çalışıyor. Yeniden deneyin."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "Kayıtlı durum kullanılamıyor: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Depolama hatası: {error}"
+
+msgid "Interrupted."
+msgstr "Durduruldu."
+
+msgid "Type \"y\" to continue:"
+msgstr "Devam etmek için \"y\" yazın:"
+
+msgid "The configuration is not valid:"
+msgstr "Yapılandırma geçerli değil:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} zaten var ve değiştirilmedi."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} oluşturuldu. Dosyayı doldurun, sonra şunu çalıştırın: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr ""
+"Bu komut, kümeye asla girmemesi gereken parola cümlesine ihtiyaç duyar. Komutu kendi "
+"bilgisayarınızda çalıştırın."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Bu komut, parola cümlesini sormak için bir terminale ihtiyaç duyar."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "Alıcılar şu karakterleri doğru göremez:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Bunları kaldırın veya final.extra_fonts ayarıyla bir yazı tipi ekleyin."
+
+msgid "Passphrase of the final message: "
+msgstr "Son mesajın parola cümlesi: "
+
+msgid "Type it again: "
+msgstr "Yeniden yazın: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "İki değer farklı. Hiçbir şey yazılmadı."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Şifrelenmiş mesaj çok büyük: {size} KiB, sınır {limit} KiB."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Şifrelenmiş mesaj: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "Doğrulama dosyası: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Özgün dosya silinmedi: {path}\n"
+"Bu dosyayı asla dağıtmayın ve parola cümlesini parola yöneticinizde saklayın."
+
+msgid "This passphrase cannot be used:"
+msgstr "Bu parola cümlesi kullanılamaz:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Şu alıcılara bir deneme e-postası gönderilecek:"
+
+msgid "Nothing was sent."
+msgstr "Hiçbir şey gönderilmedi."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Her alıcının size vermesi gereken kod: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: gönderildi"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: gönderilmedi ({error})"
+
+msgid "No recipient is configured."
+msgstr "Hiçbir alıcı yapılandırılmamış."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} yapılandırılmış alıcılardan biri değil."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr ""
+"Bu, final.pdf dosyasını oluştururken kullanılan parola cümlesi değil. Düzeltin veya yeniden "
+"çalıştırın: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml eksik veya okunamıyor. Önce şunu çalıştırın: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} bir UTF-8 metni değil."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} boş."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "Başka kullanıcılar bu dosyalara erişebiliyor. Dosya izinlerini düzeltin:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "Posta kutusu okunamıyor: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "E-posta gönderilemiyor: {error}"
+
+msgid "the arm command was run"
+msgstr "arm komutu çalıştırıldı"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+"Uyarı: ilk uyarı o kadar geç ki en kısa bildirim süresi son e-postayı son tarihten sonraya "
+"erteliyor."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "Kayıtlı durum yok. İlk seferde bu normaldir. Aksi hâlde durum kaybolmuştur."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "Kayıtlı durum hasarlı ve değiştirilecek."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "Saat {now} gösteriyor, ancak son denetim {last} tarihinde yapıldı."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Yeniden kurmak geri sayımı baştan başlatır."
+
+msgid "Nothing was changed."
+msgstr "Hiçbir şey değiştirilmedi."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "Geçerli bir yapılandırma dağıtıldığında devre dışı bırakılacak."
+
+msgid "the disarm command was run"
+msgstr "disarm komutu çalıştırıldı"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "Kime: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Konu: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Ek: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "{address} adresine gönderilen deneme e-postaları: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Kayıtlı durum yok: anahtar hiç kurulmadı veya durumu kayboldu. Oluşturmak için şunu çalıştırın: "
+"simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "Yapılandırma geçerli."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Neden: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Yeniden başlatmak için geçerli bir yapılandırma dağıtın veya sorunu giderip şunu çalıştırın: "
+"simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Reddedilen oturum açmalar: {count}. Sonraki deneme: {time}"
+
+msgid "The settings are not available."
+msgstr "Ayarlara erişilemiyor."
+
+msgid "Recipients:"
+msgstr "Alıcılar:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "gönderildi: {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "yarıda kesildi, gönderilmiş olabilir"
+
+msgid "not sent yet"
+msgstr "henüz gönderilmedi"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "{address} için son e-posta: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "şunlardan birini seçin: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "bu metin {limit} karakterden uzun"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "bu metin {setting} ayarındaki sırrı içeriyor"
+
+msgid "this section is missing or invalid"
+msgstr "bu bölüm eksik veya geçerli değil"
+
+msgid "this setting is required"
+msgstr "bu ayar zorunlu"
+
+msgid "this setting must be a text that is not empty"
+msgstr "bu ayar boş olmayan bir metin olmalı"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "satır sonlarına ve denetim karakterlerine izin verilmez"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "aksanlı harflere ve özel karakterlere izin verilmez"
+
+msgid "this is not a valid email address"
+msgstr "bu geçerli bir e-posta adresi değil"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "bu, 1 ile 65535 arasında bir bağlantı noktası numarası olmalı"
+
+msgid "this must be a list of valid texts"
+msgstr "bu, geçerli metinlerden oluşan bir liste olmalı"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "bu, \"30s\", \"5m\", \"24h\" veya \"14d\" gibi bir süre olmalı"
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "parola cümlesi asla yapılandırmada bulunmamalı: parola yöneticinizde saklayın"
+
+msgid "this setting is unknown"
+msgstr "bu ayar bilinmiyor"
+
+msgid "this is not a valid time zone name"
+msgstr "bu geçerli bir saat dilimi adı değil"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "boşluklar hariç en az 6 karakter kullanın, bunların en az 4'ü harf olsun"
+
+msgid "this address is already used by another recipient"
+msgstr "bu adresi zaten başka bir alıcı kullanıyor"
+
+msgid "this must be a list of different durations"
+msgstr "bu, farklı sürelerden oluşan bir liste olmalı"
+
+msgid "this must be shorter than the countdown"
+msgstr "bu, geri sayımdan kısa olmalı"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "bu, retry_interval değerinden kısa olmamalı"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "bu, \"100KiB\" ile \"20MiB\" arasında bir boyut olmalı"
+
+msgid "this title must contain at least one word"
+msgstr "bu konu en az bir sözcük içermeli"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "bu konu, proof_of_life.subject içindeki bütün sözcükleri içermemeli"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "hizmet hesabı ile izlenen kişinin adresleri farklı olmalı"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "bir alıcı, hizmet hesabının adresini kullanamaz"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "bu sır, simple-dms tarafından gönderilen bir metinde geçiyor: başka bir sır seçin"
+
+msgid "the file cannot be read"
+msgstr "dosya okunamıyor"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "parola cümlesi en az {count} karakter olmalı"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "parola cümlesi {count} karakterden uzun"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "parola cümlesi aksanlı harf veya özel simge içeremez"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "parola cümlesi en az {count} farklı karakter içermeli"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"parola cümlesi şu türlerden en az üçünü içermeli: küçük harfler, büyük harfler, rakamlar, diğer "
+"karakterler"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "parola cümlesi izlenen kişinin adını içeriyor"
+
+msgid "the passphrase contains a configured email address"
+msgstr "parola cümlesi yapılandırılmış bir e-posta adresini içeriyor"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "parola cümlesi ile başka bir sır birbirini içeriyor"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "parola cümlesi, simple-dms tarafından gönderilen bir metinde geçiyor"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "parola cümlesi {setting} ayarında geçiyor"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} gün"
+msgstr[1] "{count} gün"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} saat"
+msgstr[1] "{count} saat"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} dakika"
+msgstr[1] "{count} dakika"
+
+msgid "less than a minute"
+msgstr "bir dakikadan az"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "Kubernetes API yanıtı: {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "Kubernetes API çağrısı başarısız oldu: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "Kubernetes API beklenmeyen bir yanıt gönderdi"
+
+msgid "the tool is not running in a cluster"
+msgstr "araç bir kümede çalışmıyor"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "posta sunucusu beklenmeyen bir yanıt gönderdi"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "kalan süre: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"simple-dms son zamanlarda sizden bir yaşam kanıtı almadı. Hiçbir şey yapmazsanız son mesajınız "
+"gönderilecek.\n"
+"\n"
+"Kalan süre: {remaining}\n"
+"Son tarih: {deadline}\n"
+"\n"
+"Hayatta olduğunuzu doğrulamak için bu e-postayı yanıtlayın ve yanıta yaşam kanıtı sırrınızı "
+"yazın. Ayrıca {service} adresine şu konuyla yeni bir e-posta gönderebilirsiniz: {title}\n"
+"\n"
+"Bir onay alacaksınız. Onay gelmezse yaşam kanıtınız kabul edilmemiştir.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "{name} size bir mesaj bıraktı"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Merhaba,\n"
+"\n"
+"{name} ekteki mesajı sizin için hazırladı. Mesaj, {name} yanıt vermeyi bırakırsa gönderilecekti "
+"ve {name} bir süredir yanıt vermiyor.\n"
+"\n"
+"Bu e-posta simple-dms tarafından otomatik olarak gönderildi.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Mesaj, {name} tarafından size önceden verilen bir parola cümlesiyle korunuyor. Okumak için:\n"
+"\n"
+"1. Eki bir bilgisayara veya telefona kaydedin.\n"
+"2. Bir web tarayıcısıyla veya herhangi bir PDF okuyucuyla açın.\n"
+"3. Parola cümlesini, büyük harfler ve boşluklar dahil, size verildiği gibi aynen girin.\n"
+"4. Açılmazsa başka bir ücretsiz PDF okuyucu deneyin.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "{name} tarafından yazılan not:"
+
+msgid "[TEST]"
+msgstr "[DENEME]"
+
+msgid "Can you open this message?"
+msgstr "Bu mesajı açabiliyor musunuz?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Merhaba,\n"
+"\n"
+"Bu bir denemedir. {name} iyi ve kötü bir şey olmadı. {name} bir gün size simple-dms ile "
+"şifrelenmiş bir mesaj gönderebilir ve bunu açabildiğinizden emin olmak istiyor. Ekteki dosya "
+"yalnızca bir örnektir.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Dosyada 6 basamaklı bir kod var. Bu e-postayı kodla yanıtlayın. Yanıtınızı alacak kişi: {name}.\n"
+"\n"
+"Parola cümlesi artık sizde değilse veya dosyayı açamıyorsanız bunu yanıtınızda yazın.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "Bu kopyayı dry-run komutuyla istediniz. Geri sayım değişmedi."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Uyarı {number}/{count}, planlanan: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "{address} için son e-posta, en erken: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Tarih yok: anahtar hiç kurulmadı veya durumu kayboldu."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Tarih yok: tarihler yalnızca pod içinde bilinir."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Tarih yok: kayıtlı durum kullanılamıyor."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Tarih yok: anahtar devre dışı."
+
+msgid "No dates: the final message is being sent."
+msgstr "Tarih yok: son mesaj şu anda gönderiliyor."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Tarih yok: son mesaj bütün alıcılara gönderildi."
+
+msgid "No dates: the switch has failed."
+msgstr "Tarih yok: anahtar arızalandı."
+
+msgid "Proof of life accepted"
+msgstr "Yaşam kanıtı kabul edildi"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"Yaşam kanıtınız kabul edildi.\n"
+"\n"
+"Alındı: {received}\n"
+"Yeni son tarih: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "İlk uyarı: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Bunu siz göndermediyseniz başka biri yaşam kanıtı sırrınızı biliyor. {setting} ayarını değiştirin"
+" ve yapılandırmayı yeniden dağıtın.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Son gönderim durduruldu"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"Yaşam kanıtınız, son mesajınız gönderilirken geldi. Kalan e-postalar iptal edildi ve anahtar "
+"artık devre dışı. İstediğinizde yeniden kurun.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "Şu alıcılar son mesajı zaten aldı:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "Şu alıcılar mesajı almış olabilir, çünkü bir gönderim yarıda kesildi:"
+
+msgid "No recipient was contacted."
+msgstr "Hiçbir alıcıyla iletişim kurulmadı."
+
+msgid "The mailbox cannot be read"
+msgstr "Posta kutusu okunamıyor"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"simple-dms hizmet hesabının posta kutusunu okuyamıyor. Son mesajınız bekletiliyor, çünkü orada "
+"bir yaşam kanıtı olabilir.\n"
+"\n"
+"Arıza zamanı: {time}\n"
+"Hata: {error}\n"
+"\n"
+"simple-dms denemeyi sürdürecek. Şimdi bir yaşam kanıtı gönderirseniz posta kutusu yeniden "
+"okunabildiğinde dikkate alınacak.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"Posta sunucusu oturum açmayı reddetti. Hizmet hesabının parolasını denetleyin. Değiştiyse "
+"yenisini dağıtın.\n"
+"\n"
+"Sonraki deneme: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Yeni yapılandırma kullanımda"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"Yeni yapılandırmanız geçerli ve artık kullanılıyor.\n"
+
+msgid "Changed settings:"
+msgstr "Değiştirilen ayarlar:"
+
+msgid "The list of changed settings is not available."
+msgstr "Değiştirilen ayarların listesi yok."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Geri sayım yeniden başladı. Yeni son tarih: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Şu anda geçerli süreler:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Hiçbir alıcı yapılandırılmamış. Anahtarı kurmak için en az bir alıcı gerekir."
+
+msgid "Configuration error"
+msgstr "Yapılandırma hatası"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"Yeni yapılandırmanız geçerli değil, bu nedenle kullanılmıyor. Önceki yapılandırma kullanılmaya "
+"devam ediyor.\n"
+
+msgid "Settings in error:"
+msgstr "Hatalı ayarlar:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Bütün alıcılar kaldırıldı. Anahtarı devre dışı bırakmazsanız önceki alıcılar son mesajı yine de "
+"alacak.\n"
+
+msgid "The switch has failed"
+msgstr "Anahtar arızalandı"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"Posta sunucusu yeni yapılandırmanızla oturum açmayı reddetti. Anahtar arızalandı ve artık hiçbir "
+"şey yapmıyor: hiçbir uyarı almayacaksınız ve son mesajınız gönderilmeyecek.\n"
+"\n"
+"Hizmet hesabının kullanıcı adını ve parolasını denetleyin, sonra düzeltilmiş yapılandırmayı "
+"dağıtın. Bunlar zaten doğruysa posta sunucusu onları yeniden kabul ettiğinde şu komutu "
+"çalıştırın: simple-dms arm\n"
+"\n"
+"Bu, bu sorunla ilgili tek e-postadır.\n"
+
+msgid "The switch has never been armed."
+msgstr "Anahtar hiç kurulmadı."
+
+msgid "The switch is disarmed."
+msgstr "Anahtar devre dışı."
+
+msgid "The switch is armed."
+msgstr "Anahtar kurulu."
+
+msgid "The final message is being sent."
+msgstr "Son mesaj şu anda gönderiliyor."
+
+msgid "The final message was sent to every recipient."
+msgstr "Son mesaj bütün alıcılara gönderildi."
+
+msgid "The switch has failed and does nothing more."
+msgstr "Anahtar arızalandı ve artık hiçbir şey yapmıyor."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Kalan süre: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Son tarih: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Sonraki uyarı: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "Son e-posta en erken: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Son yaşam kanıtı: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Son denetim: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Posta kutusunun son başarılı okunması: {time}"
+
+msgid "none"
+msgstr "yok"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Hata ({category}), başlangıç {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "En son yapılandırma reddedildi."
+
+msgid "Status of the switch"
+msgstr "Anahtarın durumu"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Merhaba {name},\n"
+"\n"
+"simple-dms durumunu sordunuz.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "İsteğiniz geri sayımı değiştirmedi."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr "Son tarih geçmişti, bu nedenle isteğiniz yaşam kanıtı sayıldı: geri sayım yeniden başladı.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Son mesajınız gönderiliyordu, bu nedenle isteğiniz yaşam kanıtı sayıldı: kalan e-postalar iptal "
+"edildi ve anahtar artık devre dışı.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Bu bir simple-dms denemesidir. Bu dosyayı doğru şekilde açtınız.\n"
+"\n"
+"Kod: {code}\n"
+"\n"
+"Bu kodu, sizden bu denemeyi yapmanızı isteyen kişiye verin. Böylece bir gün size gelebilecek "
+"mesajı açabildiğinizi bilecek.\n"
+"\n"
+"Parola cümlesini saklayın: ona yine ihtiyacınız olacak.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "{name} yazı tipi kullanılamıyor"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "mesaj, görüntülenemeyen karakterler içeriyor"
+
+msgid "final.check cannot be read"
+msgstr "final.check okunamıyor"
+
+msgid "final.check is damaged"
+msgstr "final.check hasarlı"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check bilinmeyen bir sürüme veya geçersiz değerlere sahip"
+
+msgid "final.check contains invalid values"
+msgstr "final.check geçersiz değerler içeriyor"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf ile final.check eşleşmiyor"
+
+msgid "the email contains a secret and was not sent"
+msgstr "e-posta bir sır içeriyor ve gönderilmedi"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "tutarsız durum: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "durum okunamıyor: {error}"
+
+msgid "no state is stored"
+msgstr "kayıtlı durum yok"
+
+msgid "the state file is damaged"
+msgstr "durum dosyası hasarlı"
+

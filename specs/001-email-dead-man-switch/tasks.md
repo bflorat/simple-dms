@@ -231,12 +231,12 @@ deadline has not moved.
 
 **Independent Test**: Generate every output and email in each language and look for missing text.
 
-- [ ] T064 [P] [US6] Write tests for complete catalogs, matching placeholders, up-to-date `.mo` files, every email and command in every language, and an unchanged final message in `tests/contract/test_translations.py`
-- [ ] T065 [US6] Extract all text to `src/simple_dms/locales/simple_dms.pot` and create the 17 non-English catalogs under `src/simple_dms/locales/` (depends on all previous stories)
-- [ ] T066 [P] [US6] Translate French, Spanish, German, Italian, Portuguese and Dutch in `src/simple_dms/locales/{fr,es,de,it,pt,nl}/LC_MESSAGES/simple_dms.po`
-- [ ] T067 [P] [US6] Translate Polish, Czech, Romanian, Swedish, Danish and Greek in `src/simple_dms/locales/{pl,cs,ro,sv,da,el}/LC_MESSAGES/simple_dms.po`
-- [ ] T068 [P] [US6] Translate Ukrainian, Turkish, Simplified Chinese, Japanese and Korean in `src/simple_dms/locales/{uk,tr,zh_CN,ja,ko}/LC_MESSAGES/simple_dms.po`
-- [ ] T069 [US6] Compile the catalogs and use English in the PDF explanation when no suitable font is available, in `src/simple_dms/rehearsal.py` (depends on T066, T067, T068)
+- [X] T064 [P] [US6] Write tests for complete catalogs, matching placeholders, up-to-date `.mo` files, every email and command in every language, and an unchanged final message in `tests/contract/test_translations.py`
+- [X] T065 [US6] Extract all text to `src/simple_dms/locales/simple_dms.pot` and create the 17 non-English catalogs under `src/simple_dms/locales/` (depends on all previous stories)
+- [X] T066 [P] [US6] Translate French, Spanish, German, Italian, Portuguese and Dutch in `src/simple_dms/locales/{fr,es,de,it,pt,nl}/LC_MESSAGES/simple_dms.po`
+- [X] T067 [P] [US6] Translate Polish, Czech, Romanian, Swedish, Danish and Greek in `src/simple_dms/locales/{pl,cs,ro,sv,da,el}/LC_MESSAGES/simple_dms.po`
+- [X] T068 [P] [US6] Translate Ukrainian, Turkish, Simplified Chinese, Japanese and Korean in `src/simple_dms/locales/{uk,tr,zh_CN,ja,ko}/LC_MESSAGES/simple_dms.po`
+- [X] T069 [US6] Compile the catalogs and use English in the PDF explanation when no suitable font is available, in `src/simple_dms/rehearsal.py` (depends on T066, T067, T068)
 - [ ] T070 [US6] **Human task**: have a fluent speaker review the decryption instructions in each language, and record the reviews in `src/simple_dms/locales/REVIEWS.md`
 
 **Checkpoint**: All stories complete

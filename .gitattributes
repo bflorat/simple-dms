@@ -1,2 +1,3 @@
 # Emails use CRLF line endings: keep them exactly as they are.
 *.eml -text
+*.mo binary

@@ -2,6 +2,7 @@
 
 import gettext
 import os
+import re
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -15,11 +16,24 @@ LANGUAGES = (
 DOMAIN = "simple_dms"
 LOCALES = Path(__file__).parent / "locales"
 
+_errors: dict[str, re.Pattern[str]] = {}
 _sent: list[tuple[str, ...]] = []
 
 
 def N_(text: str) -> str:
     """Mark a text displayed by commands for translation."""
+    return text
+
+
+def E_(text: str) -> str:
+    """Mark an error with values: it can be translated after being stored in English.
+
+    Only for constants of modules, so that every process knows them.
+    """
+    parts = re.split(r"{(\w+)}", text)
+    parts[::2] = map(re.escape, parts[::2])
+    parts[1::2] = [f"(?P<{name}>.*)" for name in parts[1::2]]
+    _errors[text] = re.compile("".join(parts), re.DOTALL)
     return text
 
 
@@ -54,11 +68,28 @@ class Translator:
         self._catalog = gettext.translation(DOMAIN, LOCALES, [language], fallback=True)
 
     def __call__(self, text: str, /, **values: object) -> str:
-        return self._catalog.gettext(text).format(**values)
+        shown = {
+            k: self.known(str(v)) if isinstance(v, Exception) else v for k, v in values.items()
+        }
+        return self._catalog.gettext(text).format(**shown)
 
     def known(self, text: str) -> str:
         """Translate a stored text, or show it unchanged if it is not one of the tool's."""
-        return self._catalog.gettext(text)
+        # An invalid configuration has several errors.
+        return "; ".join(map(self._known, text.split("; ")))
+
+    def _known(self, text: str) -> str:
+        if not text:
+            return text  # gettext would return the header of the catalog
+        if (exact := self._catalog.gettext(text)) != text:
+            return exact
+        for template, pattern in _errors.items():
+            if match := pattern.fullmatch(text):
+                return self(template, **{k: self.known(v) for k, v in match.groupdict().items()})
+        setting, separator, error = text.partition(": ")
+        if separator and (known := self._known(error)) != error:
+            return f"{setting}: {known}"
+        return text
 
     def message(self, message: Message) -> str:
         return self(message.text, **message.values)

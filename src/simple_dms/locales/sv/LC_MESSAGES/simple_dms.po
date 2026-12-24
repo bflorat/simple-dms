@@ -1,0 +1,936 @@
+# sv translations for simple-dms.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simple-dms 0.1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 12:00+0000\n"
+"PO-Revision-Date: 2026-12-24 12:00+0000\n"
+"Last-Translator: none\n"
+"Language: sv\n"
+"Language-Team: none\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "no usable configuration files were found"
+msgstr "inga användbara konfigurationsfiler hittades"
+
+msgid "at least one recipient is required"
+msgstr "minst en mottagare krävs"
+
+msgid "the mail server refused the login of the new configuration"
+msgstr "e-postservern nekade inloggningen med den nya konfigurationen"
+
+#, python-brace-format
+msgid "the encrypted message is damaged: {error}"
+msgstr "det krypterade meddelandet är skadat: {error}"
+
+#, python-brace-format
+msgid "the new configuration could not be tested: {error}"
+msgstr "den nya konfigurationen kunde inte testas: {error}"
+
+#, python-brace-format
+msgid "the last valid configuration could not be saved: {error}"
+msgstr "den senaste giltiga konfigurationen kunde inte sparas: {error}"
+
+msgid "the latest configuration was rejected"
+msgstr "den senaste konfigurationen avvisades"
+
+msgid "this file is missing or cannot be read"
+msgstr "den här filen saknas eller kan inte läsas"
+
+msgid "a valid configuration was deployed"
+msgstr "en giltig konfiguration har installerats"
+
+msgid "the clock is earlier than the last check"
+msgstr "klockan går efter den senaste kontrollen"
+
+msgid "a proof of life interrupted the final delivery"
+msgstr "ett livstecken avbröt det slutliga utskicket"
+
+msgid "the deadline has passed"
+msgstr "tidsfristen har gått ut"
+
+msgid "the final email was sent to every recipient"
+msgstr "det sista mejlet har skickats till alla mottagare"
+
+msgid "as soon as it is needed"
+msgstr "så snart det behövs"
+
+msgid "Email dead man's switch"
+msgstr "Död mans grepp via e-post"
+
+msgid "show the version"
+msgstr "visa versionen"
+
+msgid "create a commented configuration file"
+msgstr "skapa en konfigurationsfil med kommentarer"
+
+msgid "encrypt the final message"
+msgstr "kryptera det sista meddelandet"
+
+msgid "final message, in UTF-8"
+msgstr "sista meddelandet, i UTF-8"
+
+msgid "default: final.pdf"
+msgstr "standard: final.pdf"
+
+msgid "check that recipients can open the message"
+msgstr "kontrollera att mottagarna kan öppna meddelandet"
+
+msgid "default: every recipient"
+msgstr "standard: alla mottagare"
+
+msgid "show the emails that would be sent"
+msgstr "visa mejlen som skulle skickas"
+
+msgid "also send them to yourself"
+msgstr "skicka dem också till dig själv"
+
+msgid "start the countdown"
+msgstr "starta nedräkningen"
+
+msgid "cancel all pending sends"
+msgstr "ställ in alla väntande utskick"
+
+msgid "show the state of the switch"
+msgstr "visa brytarens tillstånd"
+
+msgid "machine-readable output"
+msgstr "maskinläsbart resultat"
+
+msgid "repeat checks until stopped"
+msgstr "upprepa kontrollerna tills programmet stoppas"
+
+msgid "run one check"
+msgstr "gör en enda kontroll"
+
+msgid "Another command is still running. Try again."
+msgstr "Ett annat kommando körs fortfarande. Försök igen."
+
+#, python-brace-format
+msgid "The state cannot be used: {error}"
+msgstr "Det sparade tillståndet kan inte användas: {error}"
+
+#, python-brace-format
+msgid "Storage failure: {error}"
+msgstr "Lagringsfel: {error}"
+
+msgid "Interrupted."
+msgstr "Avbrutet."
+
+msgid "Type \"y\" to continue:"
+msgstr "Skriv \"y\" för att fortsätta:"
+
+msgid "The configuration is not valid:"
+msgstr "Konfigurationen är inte giltig:"
+
+#, python-brace-format
+msgid "{path} already exists and was not changed."
+msgstr "{path} finns redan och har inte ändrats."
+
+#, python-brace-format
+msgid "{path} was created. Complete it, then run: seal"
+msgstr "{path} har skapats. Fyll i filen och kör sedan: seal"
+
+msgid "This command needs the passphrase, which must never enter the cluster. Run it on your computer."
+msgstr "Det här kommandot behöver lösenfrasen, som aldrig får hamna i klustret. Kör det på din dator."
+
+msgid "This command needs a terminal to ask for the passphrase."
+msgstr "Det här kommandot behöver en terminal för att fråga efter lösenfrasen."
+
+msgid "Recipients would not see these characters correctly:"
+msgstr "Mottagarna skulle inte se de här tecknen korrekt:"
+
+msgid "Remove them, or add a font with the setting final.extra_fonts."
+msgstr "Ta bort dem eller lägg till ett typsnitt med inställningen final.extra_fonts."
+
+msgid "Passphrase of the final message: "
+msgstr "Lösenfras för det sista meddelandet: "
+
+msgid "Type it again: "
+msgstr "Skriv den igen: "
+
+msgid "The two values are different. Nothing was written."
+msgstr "De två värdena är olika. Inget har skrivits."
+
+#, python-brace-format
+msgid "The encrypted message is too large: {size} KiB instead of {limit} KiB."
+msgstr "Det krypterade meddelandet är för stort: {size} KiB i stället för {limit} KiB."
+
+#, python-brace-format
+msgid "Encrypted message: {path}"
+msgstr "Krypterat meddelande: {path}"
+
+#, python-brace-format
+msgid "Verification file: {path}"
+msgstr "Kontrollfil: {path}"
+
+#, python-brace-format
+msgid ""
+"The original file was not deleted: {path}\n"
+"Never deploy it, and keep the passphrase in your vault."
+msgstr ""
+"Originalfilen har inte tagits bort: {path}\n"
+"Installera den aldrig i klustret och förvara lösenfrasen i din lösenordshanterare."
+
+msgid "This passphrase cannot be used:"
+msgstr "Den här lösenfrasen kan inte användas:"
+
+msgid "A test email will be sent to these recipients:"
+msgstr "Ett testmejl kommer att skickas till de här mottagarna:"
+
+msgid "Nothing was sent."
+msgstr "Inget har skickats."
+
+#, python-brace-format
+msgid "Code that each recipient must give you: {code}"
+msgstr "Kod som varje mottagare måste ge dig: {code}"
+
+#, python-brace-format
+msgid "{address}: sent"
+msgstr "{address}: skickat"
+
+#, python-brace-format
+msgid "{address}: not sent ({error})"
+msgstr "{address}: inte skickat ({error})"
+
+msgid "No recipient is configured."
+msgstr "Ingen mottagare är konfigurerad."
+
+#, python-brace-format
+msgid "{address} is not one of the configured recipients."
+msgstr "{address} är inte en av de konfigurerade mottagarna."
+
+msgid "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+msgstr "Det här är inte lösenfrasen som användes för att skapa final.pdf. Rätta den eller kör igen: seal"
+
+msgid "config.toml is missing or cannot be read. Run first: init"
+msgstr "config.toml saknas eller kan inte läsas. Kör först: init"
+
+#, python-brace-format
+msgid "{path} is not a UTF-8 text."
+msgstr "{path} är inte en UTF-8-text."
+
+#, python-brace-format
+msgid "{path} is empty."
+msgstr "{path} är tom."
+
+msgid "Other users can access these files. Correct their permissions:"
+msgstr "Andra användare har åtkomst till de här filerna. Rätta behörigheterna:"
+
+#, python-brace-format
+msgid "The mailbox cannot be read: {error}"
+msgstr "Brevlådan kan inte läsas: {error}"
+
+#, python-brace-format
+msgid "Emails cannot be sent: {error}"
+msgstr "Mejl kan inte skickas: {error}"
+
+msgid "the arm command was run"
+msgstr "kommandot arm kördes"
+
+msgid ""
+"Warning: the first alert is so late that the minimum notice delays the final email beyond the "
+"deadline."
+msgstr ""
+"Varning: den första varningen kommer så sent att den kortaste förvarningen skjuter upp det sista "
+"mejlet förbi tidsfristen."
+
+msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
+msgstr "Inget tillstånd är sparat. Det är normalt första gången. Annars har tillståndet gått förlorat."
+
+msgid "The stored state is damaged and will be replaced."
+msgstr "Det sparade tillståndet är skadat och kommer att ersättas."
+
+#, python-brace-format
+msgid "The clock shows {now}, but the last check was made at {last}."
+msgstr "Klockan visar {now}, men den senaste kontrollen gjordes {last}."
+
+msgid "Arming it again restarts the countdown."
+msgstr "Om den aktiveras igen startar nedräkningen om."
+
+msgid "Nothing was changed."
+msgstr "Inget har ändrats."
+
+msgid "It will be disarmed once a valid configuration is deployed."
+msgstr "Den inaktiveras så snart en giltig konfiguration har installerats."
+
+msgid "the disarm command was run"
+msgstr "kommandot disarm kördes"
+
+#, python-brace-format
+msgid "To: {address}"
+msgstr "Till: {address}"
+
+#, python-brace-format
+msgid "Title: {title}"
+msgstr "Ämne: {title}"
+
+#, python-brace-format
+msgid "Attachment: {name}"
+msgstr "Bilaga: {name}"
+
+#, python-brace-format
+msgid "Test emails sent to {address}: {count}"
+msgstr "Testmejl skickade till {address}: {count}"
+
+msgid ""
+"No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
+"simple-dms arm"
+msgstr ""
+"Inget tillstånd är sparat: brytaren har aldrig aktiverats eller så har dess tillstånd gått "
+"förlorat. Skapa det genom att köra: simple-dms arm"
+
+msgid "The configuration is valid."
+msgstr "Konfigurationen är giltig."
+
+#, python-brace-format
+msgid "Reason: {reason}"
+msgstr "Orsak: {reason}"
+
+msgid "To restart it, deploy a valid configuration, or correct the problem and run: simple-dms arm"
+msgstr ""
+"Starta om den genom att installera en giltig konfiguration, eller rätta till problemet och kör: "
+"simple-dms arm"
+
+#, python-brace-format
+msgid "Refused logins: {count}. Next attempt: {time}"
+msgstr "Nekade inloggningar: {count}. Nästa försök: {time}"
+
+msgid "The settings are not available."
+msgstr "Inställningarna är inte tillgängliga."
+
+msgid "Recipients:"
+msgstr "Mottagare:"
+
+#, python-brace-format
+msgid "sent at {time}"
+msgstr "skickat {time}"
+
+msgid "interrupted, may have been sent"
+msgstr "avbrutet, kan ha skickats"
+
+msgid "not sent yet"
+msgstr "inte skickat än"
+
+#, python-brace-format
+msgid "Final email to {address}: {text}"
+msgstr "Sista mejl till {address}: {text}"
+
+#, python-brace-format
+msgid "choose one of: {choices}"
+msgstr "välj ett av värdena: {choices}"
+
+#, python-brace-format
+msgid "this text has more than {limit} characters"
+msgstr "den här texten har fler än {limit} tecken"
+
+#, python-brace-format
+msgid "this text contains the secret of {setting}"
+msgstr "den här texten innehåller hemligheten i {setting}"
+
+msgid "this section is missing or invalid"
+msgstr "det här avsnittet saknas eller är inte giltigt"
+
+msgid "this setting is required"
+msgstr "den här inställningen krävs"
+
+msgid "this setting must be a text that is not empty"
+msgstr "den här inställningen måste vara en text som inte är tom"
+
+msgid "line breaks and control characters are not allowed"
+msgstr "radbrytningar och styrtecken är inte tillåtna"
+
+msgid "accented letters and special characters are not allowed"
+msgstr "bokstäver med accent och specialtecken är inte tillåtna"
+
+msgid "this is not a valid email address"
+msgstr "det här är inte en giltig e-postadress"
+
+msgid "this must be a port number from 1 to 65535"
+msgstr "det här måste vara ett portnummer från 1 till 65535"
+
+msgid "this must be a list of valid texts"
+msgstr "det här måste vara en lista med giltiga texter"
+
+msgid "this must be a duration such as \"30s\", \"5m\", \"24h\" or \"14d\""
+msgstr "det här måste vara en tidslängd som \"30s\", \"5m\", \"24h\" eller \"14d\""
+
+msgid "the passphrase must never be in the configuration: keep it in your vault"
+msgstr "lösenfrasen får aldrig finnas i konfigurationen: förvara den i din lösenordshanterare"
+
+msgid "this setting is unknown"
+msgstr "den här inställningen är okänd"
+
+msgid "this is not a valid time zone name"
+msgstr "det här är inte ett giltigt namn på en tidszon"
+
+msgid "use at least 6 characters without spaces, including at least 4 letters"
+msgstr "använd minst 6 tecken utan att räkna blanksteg, varav minst 4 bokstäver"
+
+msgid "this address is already used by another recipient"
+msgstr "den här adressen används redan av en annan mottagare"
+
+msgid "this must be a list of different durations"
+msgstr "det här måste vara en lista med olika tidslängder"
+
+msgid "this must be shorter than the countdown"
+msgstr "det här måste vara kortare än nedräkningen"
+
+msgid "this must not be shorter than retry_interval"
+msgstr "det här får inte vara kortare än retry_interval"
+
+msgid "this must be a size from \"100KiB\" to \"20MiB\""
+msgstr "det här måste vara en storlek från \"100KiB\" till \"20MiB\""
+
+msgid "this title must contain at least one word"
+msgstr "det här ämnet måste innehålla minst ett ord"
+
+msgid "this title must not contain all the words of proof_of_life.subject"
+msgstr "det här ämnet får inte innehålla alla ord i proof_of_life.subject"
+
+msgid "the service account and the monitored person need different addresses"
+msgstr "tjänstkontot och den övervakade personen behöver olika adresser"
+
+msgid "a recipient cannot use the address of the service account"
+msgstr "en mottagare kan inte använda tjänstkontots adress"
+
+msgid "this secret appears in a text sent by simple-dms: choose another one"
+msgstr "den här hemligheten finns i en text som skickas av simple-dms: välj en annan"
+
+msgid "the file cannot be read"
+msgstr "filen kan inte läsas"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} characters"
+msgstr "lösenfrasen behöver minst {count} tecken"
+
+#, python-brace-format
+msgid "the passphrase has more than {count} characters"
+msgstr "lösenfrasen har fler än {count} tecken"
+
+msgid "the passphrase cannot contain accented letters or special symbols"
+msgstr "lösenfrasen får inte innehålla bokstäver med accent eller specialtecken"
+
+#, python-brace-format
+msgid "the passphrase needs at least {count} different characters"
+msgstr "lösenfrasen behöver minst {count} olika tecken"
+
+msgid ""
+"the passphrase needs at least three of: lowercase letters, uppercase letters, digits, other "
+"characters"
+msgstr ""
+"lösenfrasen behöver minst tre av de här typerna: små bokstäver, stora bokstäver, siffror, andra "
+"tecken"
+
+msgid "the passphrase contains the name of the monitored person"
+msgstr "lösenfrasen innehåller den övervakade personens namn"
+
+msgid "the passphrase contains a configured email address"
+msgstr "lösenfrasen innehåller en konfigurerad e-postadress"
+
+msgid "the passphrase and another secret contain each other"
+msgstr "lösenfrasen och en annan hemlighet ingår i varandra"
+
+msgid "the passphrase appears in a text sent by simple-dms"
+msgstr "lösenfrasen finns i en text som skickas av simple-dms"
+
+#, python-brace-format
+msgid "the passphrase appears in the setting {setting}"
+msgstr "lösenfrasen finns i inställningen {setting}"
+
+#, python-brace-format
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dag"
+msgstr[1] "{count} dagar"
+
+#, python-brace-format
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} timme"
+msgstr[1] "{count} timmar"
+
+#, python-brace-format
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minut"
+msgstr[1] "{count} minuter"
+
+msgid "less than a minute"
+msgstr "mindre än en minut"
+
+#, python-brace-format
+msgid "the Kubernetes API answered {code}"
+msgstr "Kubernetes API svarade {code}"
+
+#, python-brace-format
+msgid "the Kubernetes API failed: {error}"
+msgstr "anropet till Kubernetes API misslyckades: {error}"
+
+msgid "the Kubernetes API sent an unexpected reply"
+msgstr "Kubernetes API skickade ett oväntat svar"
+
+msgid "the tool is not running in a cluster"
+msgstr "verktyget körs inte i ett kluster"
+
+msgid "the mail server sent an unexpected reply"
+msgstr "e-postservern skickade ett oväntat svar"
+
+#, python-brace-format
+msgid "{remaining} left"
+msgstr "tid kvar: {remaining}"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms has not received any proof of life from you recently. If you do nothing, your final "
+"message will be sent.\n"
+"\n"
+"Time remaining: {remaining}\n"
+"Deadline: {deadline}\n"
+"\n"
+"To confirm that you are alive, reply to this email and write your proof-of-life secret in your "
+"reply. You can also send a new email to {service} with this title: {title}\n"
+"\n"
+"You will receive a confirmation. Without a confirmation, your proof of life was not accepted.\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"simple-dms har inte fått något livstecken från dig den senaste tiden. Om du inte gör något kommer"
+" ditt sista meddelande att skickas.\n"
+"\n"
+"Tid kvar: {remaining}\n"
+"Tidsfrist: {deadline}\n"
+"\n"
+"Bekräfta att du lever genom att svara på det här mejlet och skriva din hemlighet för livstecken i"
+" svaret. Du kan också skicka ett nytt mejl till {service} med det här ämnet: {title}\n"
+"\n"
+"Du får en bekräftelse. Om du inte får någon bekräftelse har ditt livstecken inte godkänts.\n"
+
+#, python-brace-format
+msgid "A message from {name}"
+msgstr "Ett meddelande från {name}"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and"
+" {name} has not responded for some time.\n"
+"\n"
+"This email was sent automatically by simple-dms.\n"
+msgstr ""
+"Hej!\n"
+"\n"
+"{name} har förberett det bifogade meddelandet till dig. Det skulle skickas om {name} slutade "
+"svara, och {name} har inte svarat på ett tag.\n"
+"\n"
+"Det här mejlet skickades automatiskt av simple-dms.\n"
+
+#, python-brace-format
+msgid ""
+"The message is protected by a passphrase, which {name} shared with you in advance. To read it:\n"
+"\n"
+"1. Save the attachment on a computer or phone.\n"
+"2. Open it with a web browser or any PDF reader.\n"
+"3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.\n"
+"4. If it does not open, try another free PDF reader.\n"
+msgstr ""
+"Meddelandet skyddas av en lösenfras som {name} har gett dig i förväg. Så här läser du det:\n"
+"\n"
+"1. Spara bilagan på en dator eller telefon.\n"
+"2. Öppna den med en webbläsare eller valfri PDF-läsare.\n"
+"3. Skriv lösenfrasen exakt som du fick den, med stora bokstäver och mellanslag.\n"
+"4. Om filen inte öppnas kan du prova en annan gratis PDF-läsare.\n"
+
+#, python-brace-format
+msgid "Note from {name}:"
+msgstr "Anteckning från {name}:"
+
+msgid "[TEST]"
+msgstr "[TEST]"
+
+msgid "Can you open this message?"
+msgstr "Kan du öppna det här meddelandet?"
+
+#, python-brace-format
+msgid ""
+"Hello,\n"
+"\n"
+"This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted"
+" message with simple-dms, and wants to check that you can open it. The attached file is only an "
+"example.\n"
+msgstr ""
+"Hej!\n"
+"\n"
+"Det här är ett test. {name} mår bra och inget har hänt. {name} kanske en dag skickar ett "
+"krypterat meddelande till dig med simple-dms och vill kontrollera att du kan öppna det. Den "
+"bifogade filen är bara ett exempel.\n"
+
+#, python-brace-format
+msgid ""
+"The file contains a 6-digit code. Reply to this email with the code: your reply goes to {name}.\n"
+"\n"
+"If you no longer have the passphrase or cannot open the file, tell {name}.\n"
+msgstr ""
+"Filen innehåller en 6-siffrig kod. Svara på det här mejlet med koden: ditt svar går till {name}.\n"
+"\n"
+"Om du inte har kvar lösenfrasen eller inte kan öppna filen, säg till {name}.\n"
+
+msgid "You asked for this copy with the dry-run command. The countdown has not changed."
+msgstr "Du bad om den här kopian med kommandot dry-run. Nedräkningen har inte ändrats."
+
+#, python-brace-format
+msgid "Alert {number} of {count}, planned: {time}"
+msgstr "Varning {number} av {count}, planerad: {time}"
+
+#, python-brace-format
+msgid "Final email to {address}, at the earliest: {time}"
+msgstr "Sista mejl till {address}, tidigast: {time}"
+
+msgid "No dates: the switch has never been armed, or its state was lost."
+msgstr "Inga datum: brytaren har aldrig aktiverats eller så har dess tillstånd gått förlorat."
+
+msgid "No dates: they are known only in the pod."
+msgstr "Inga datum: de är bara kända i podden."
+
+msgid "No dates: the stored state cannot be used."
+msgstr "Inga datum: det sparade tillståndet kan inte användas."
+
+msgid "No dates: the switch is disarmed."
+msgstr "Inga datum: brytaren är inaktiverad."
+
+msgid "No dates: the final message is being sent."
+msgstr "Inga datum: det sista meddelandet håller på att skickas."
+
+msgid "No dates: the final message was sent to every recipient."
+msgstr "Inga datum: det sista meddelandet har skickats till alla mottagare."
+
+msgid "No dates: the switch has failed."
+msgstr "Inga datum: brytaren har slutat fungera."
+
+msgid "Proof of life accepted"
+msgstr "Livstecken godkänt"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life was accepted.\n"
+"\n"
+"Received: {received}\n"
+"New deadline: {deadline}\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"Ditt livstecken har godkänts.\n"
+"\n"
+"Mottaget: {received}\n"
+"Ny tidsfrist: {deadline}\n"
+
+#, python-brace-format
+msgid "First alert: {time}"
+msgstr "Första varningen: {time}"
+
+#, python-brace-format
+msgid ""
+"If you did not send it, someone else knows your proof-of-life secret. Change the setting "
+"{setting} and deploy the configuration again.\n"
+msgstr ""
+"Om du inte skickade det känner någon annan till din hemlighet för livstecken. Ändra inställningen"
+" {setting} och installera konfigurationen igen.\n"
+
+msgid "Final delivery interrupted"
+msgstr "Slutligt utskick avbrutet"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your proof of life arrived while your final message was being sent. The remaining emails were "
+"cancelled and the switch is now disarmed. Arm it again when you are ready.\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"Ditt livstecken kom medan ditt sista meddelande skickades. De återstående mejlen har ställts in "
+"och brytaren är nu inaktiverad. Aktivera den igen när du vill.\n"
+
+msgid "These recipients have already received the final message:"
+msgstr "De här mottagarna har redan fått det sista meddelandet:"
+
+msgid "These recipients may have received it, because a send was interrupted:"
+msgstr "De här mottagarna kan ha fått det, eftersom ett utskick avbröts:"
+
+msgid "No recipient was contacted."
+msgstr "Ingen mottagare har kontaktats."
+
+msgid "The mailbox cannot be read"
+msgstr "Brevlådan kan inte läsas"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"simple-dms cannot read the mailbox of the service account. Your final message is on hold, because"
+" a proof of life could be waiting there.\n"
+"\n"
+"Time of the failure: {time}\n"
+"Error: {error}\n"
+"\n"
+"simple-dms will keep trying. If you send a proof of life now, it will be taken into account once "
+"the mailbox can be read again.\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"simple-dms kan inte läsa tjänstkontots brevlåda. Ditt sista meddelande hålls kvar, eftersom ett "
+"livstecken kan vänta där.\n"
+"\n"
+"Tidpunkt för felet: {time}\n"
+"Fel: {error}\n"
+"\n"
+"simple-dms fortsätter att försöka. Om du skickar ett livstecken nu räknas det så snart brevlådan "
+"kan läsas igen.\n"
+
+#, python-brace-format
+msgid ""
+"The mail server refused the login. Check the password of the service account. If it has changed, "
+"deploy the new one.\n"
+"\n"
+"Next attempt: {time}\n"
+msgstr ""
+"E-postservern nekade inloggningen. Kontrollera lösenordet för tjänstkontot. Om det har ändrats, "
+"installera det nya.\n"
+"\n"
+"Nästa försök: {time}\n"
+
+msgid "New configuration in use"
+msgstr "Ny konfiguration används"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is valid and now in use.\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"Din nya konfiguration är giltig och används nu.\n"
+
+msgid "Changed settings:"
+msgstr "Ändrade inställningar:"
+
+msgid "The list of changed settings is not available."
+msgstr "Listan över ändrade inställningar är inte tillgänglig."
+
+#, python-brace-format
+msgid "The countdown has restarted. New deadline: {deadline}"
+msgstr "Nedräkningen har startat om. Ny tidsfrist: {deadline}"
+
+msgid "Durations now in effect:"
+msgstr "Tidslängder som gäller nu:"
+
+msgid "No recipient is configured. At least one is needed to arm the switch."
+msgstr "Ingen mottagare är konfigurerad. Minst en behövs för att aktivera brytaren."
+
+msgid "Configuration error"
+msgstr "Konfigurationsfel"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"Your new configuration is not valid, so it is not used. The previous configuration stays in use.\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"Din nya konfiguration är inte giltig och används därför inte. Den tidigare konfigurationen "
+"används fortfarande.\n"
+
+msgid "Settings in error:"
+msgstr "Felaktiga inställningar:"
+
+msgid ""
+"All recipients were removed. The previous recipients will still receive the final message, unless"
+" you disarm the switch.\n"
+msgstr ""
+"Alla mottagare har tagits bort. De tidigare mottagarna får ändå det sista meddelandet, om du inte"
+" inaktiverar brytaren.\n"
+
+msgid "The switch has failed"
+msgstr "Brytaren har slutat fungera"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"The mail server refused the login of your new configuration. The switch has failed and does "
+"nothing more: you will receive no alert, and your final message will not be sent.\n"
+"\n"
+"Check the username and password of the service account, then deploy the corrected configuration. "
+"If they were already correct, run this command once the mail server accepts them again: simple-"
+"dms arm\n"
+"\n"
+"This is the only email about this problem.\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"E-postservern nekade inloggningen med din nya konfiguration. Brytaren har slutat fungera och gör "
+"inget mer: du får inga varningar och ditt sista meddelande kommer inte att skickas.\n"
+"\n"
+"Kontrollera användarnamnet och lösenordet för tjänstkontot och installera sedan den rättade "
+"konfigurationen. Om de redan var rätt kör du det här kommandot när e-postservern godtar dem igen:"
+" simple-dms arm\n"
+"\n"
+"Det här är det enda mejlet om det här problemet.\n"
+
+msgid "The switch has never been armed."
+msgstr "Brytaren har aldrig aktiverats."
+
+msgid "The switch is disarmed."
+msgstr "Brytaren är inaktiverad."
+
+msgid "The switch is armed."
+msgstr "Brytaren är aktiverad."
+
+msgid "The final message is being sent."
+msgstr "Det sista meddelandet håller på att skickas."
+
+msgid "The final message was sent to every recipient."
+msgstr "Det sista meddelandet har skickats till alla mottagare."
+
+msgid "The switch has failed and does nothing more."
+msgstr "Brytaren har slutat fungera och gör inget mer."
+
+#, python-brace-format
+msgid "Time remaining: {remaining}"
+msgstr "Tid kvar: {remaining}"
+
+#, python-brace-format
+msgid "Deadline: {time}"
+msgstr "Tidsfrist: {time}"
+
+#, python-brace-format
+msgid "Next alert: {time}"
+msgstr "Nästa varning: {time}"
+
+#, python-brace-format
+msgid "Earliest final email: {time}"
+msgstr "Sista mejlet tidigast: {time}"
+
+#, python-brace-format
+msgid "Last proof of life: {time}"
+msgstr "Senaste livstecken: {time}"
+
+#, python-brace-format
+msgid "Last check: {time}"
+msgstr "Senaste kontroll: {time}"
+
+#, python-brace-format
+msgid "Last successful mailbox reading: {time}"
+msgstr "Brevlådan lästes senast: {time}"
+
+msgid "none"
+msgstr "inte än"
+
+#, python-brace-format
+msgid "Error ({category}) since {time}: {error}"
+msgstr "Fel ({category}) sedan {time}: {error}"
+
+msgid "The latest configuration was rejected."
+msgstr "Den senaste konfigurationen avvisades."
+
+msgid "Status of the switch"
+msgstr "Brytarens tillstånd"
+
+#, python-brace-format
+msgid ""
+"Hello {name},\n"
+"\n"
+"You asked for the status of simple-dms.\n"
+msgstr ""
+"Hej {name}!\n"
+"\n"
+"Du bad om tillståndet för simple-dms.\n"
+
+msgid "Your request did not change the countdown."
+msgstr "Din förfrågan ändrade inte nedräkningen."
+
+msgid ""
+"The deadline had passed, so your request counted as a proof of life: the countdown has restarted."
+"\n"
+msgstr ""
+"Tidsfristen hade gått ut, så din förfrågan räknades som ett livstecken: nedräkningen har startat "
+"om.\n"
+
+msgid ""
+"Your final message was being sent, so your request counted as a proof of life: the remaining "
+"emails were cancelled and the switch is now disarmed.\n"
+msgstr ""
+"Ditt sista meddelande höll på att skickas, så din förfrågan räknades som ett livstecken: de "
+"återstående mejlen har ställts in och brytaren är nu inaktiverad.\n"
+
+#, python-brace-format
+msgid ""
+"This is a test of simple-dms. You opened this file correctly.\n"
+"\n"
+"Code: {code}\n"
+"\n"
+"Give this code to the person who asked you to do this test. They will then know that you can open"
+" the message that may be sent to you one day.\n"
+"\n"
+"Keep the passphrase: you will need it again.\n"
+msgstr ""
+"Det här är ett test av simple-dms. Du har öppnat filen på rätt sätt.\n"
+"\n"
+"Kod: {code}\n"
+"\n"
+"Ge koden till personen som bad dig göra testet. Då vet den personen att du kan öppna meddelandet "
+"som du kanske får en dag.\n"
+"\n"
+"Behåll lösenfrasen: du kommer att behöva den igen.\n"
+
+#, python-brace-format
+msgid "the font {name} cannot be used"
+msgstr "typsnittet {name} kan inte användas"
+
+msgid "the message contains characters that cannot be displayed"
+msgstr "meddelandet innehåller tecken som inte kan visas"
+
+msgid "final.check cannot be read"
+msgstr "final.check kan inte läsas"
+
+msgid "final.check is damaged"
+msgstr "final.check är skadad"
+
+msgid "final.check has an unknown version or invalid values"
+msgstr "final.check har en okänd version eller ogiltiga värden"
+
+msgid "final.check contains invalid values"
+msgstr "final.check innehåller ogiltiga värden"
+
+msgid "final.pdf does not match final.check"
+msgstr "final.pdf stämmer inte med final.check"
+
+msgid "the email contains a secret and was not sent"
+msgstr "mejlet innehåller en hemlighet och skickades inte"
+
+#, python-brace-format
+msgid "inconsistent state: {what}"
+msgstr "motsägelsefullt tillstånd: {what}"
+
+#, python-brace-format
+msgid "the state cannot be read: {error}"
+msgstr "tillståndet kan inte läsas: {error}"
+
+msgid "no state is stored"
+msgstr "inget tillstånd är sparat"
+
+msgid "the state file is damaged"
+msgstr "tillståndsfilen är skadad"
+
