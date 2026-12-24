@@ -1,0 +1,252 @@
+"""Content of every email. Rules: contracts/emails.md."""
+
+import re
+from datetime import datetime
+
+from simple_dms import engine
+from simple_dms.config import Config, Recipient, Timing, format_duration
+from simple_dms.i18n import Translator, format_time, sent, translator
+from simple_dms.sender import Attachment, Email
+from simple_dms.state import State
+
+PREFIX = "[simple-dms]"
+
+ALERT_SUBJECT = sent("{remaining} left")
+ALERT_BODY = sent(
+    """Hello {name},
+
+simple-dms has not received any proof of life from you recently. If you do nothing, your final \
+message will be sent.
+
+Time remaining: {remaining}
+Deadline: {deadline}
+
+To confirm that you are alive, reply to this email and write your proof-of-life secret in your \
+reply. You can also send a new email to {service} with this title: {title}
+
+You will receive a confirmation. Without a confirmation, your proof of life was not accepted.
+"""
+)
+
+FINAL_SUBJECT = sent("A message from {name}")
+FINAL_BODY = sent(
+    """Hello,
+
+{name} prepared the attached message for you. It was to be sent if {name} stopped responding, and \
+{name} has not responded for some time.
+
+This email was sent automatically by simple-dms.
+"""
+)
+INSTRUCTIONS = sent(
+    """The message is protected by a passphrase, which {name} shared with you in advance. To read \
+it:
+
+1. Save the attachment on a computer or phone.
+2. Open it with a web browser or any PDF reader.
+3. Enter the passphrase exactly as it was given to you, including capital letters and spaces.
+4. If it does not open, try another free PDF reader.
+"""
+)
+NOTE_HEADING = sent("Note from {name}:")
+
+CONFIRMATION_SUBJECT = sent("Proof of life accepted")
+CONFIRMATION_BODY = sent(
+    """Hello {name},
+
+Your proof of life was accepted.
+
+Received: {received}
+New deadline: {deadline}
+"""
+)
+FIRST_ALERT = sent("First alert: {time}")
+NOT_YOU = sent(
+    """If you did not send it, someone else knows your proof-of-life secret. Change the setting \
+{setting} and deploy the configuration again.
+"""
+)
+
+INTERRUPTION_SUBJECT = sent("Final delivery interrupted")
+INTERRUPTION_BODY = sent(
+    """Hello {name},
+
+Your proof of life arrived while your final message was being sent. The remaining emails were \
+cancelled and the switch is now disarmed. Arm it again when you are ready.
+"""
+)
+CONTACTED = sent("These recipients have already received the final message:")
+MAYBE_CONTACTED = sent("These recipients may have received it, because a send was interrupted:")
+NOBODY_CONTACTED = sent("No recipient was contacted.")
+
+APPLIED_SUBJECT = sent("New configuration in use")
+APPLIED_BODY = sent(
+    """Hello {name},
+
+Your new configuration is valid and now in use.
+"""
+)
+CHANGED = sent("Changed settings:")
+CHANGES_UNKNOWN = sent("The list of changed settings is not available.")
+RESTARTED = sent("The countdown has restarted. New deadline: {deadline}")
+TIMING_VALUES = sent("Durations now in effect:")
+NO_RECIPIENT = sent("No recipient is configured. At least one is needed to arm the switch.")
+
+ERROR_SUBJECT = sent("Configuration error")
+ERROR_BODY = sent(
+    """Hello {name},
+
+Your new configuration is not valid, so it is not used. The previous configuration stays in use.
+"""
+)
+SETTINGS_IN_ERROR = sent("Settings in error:")
+RECIPIENTS_REMOVED = sent(
+    """All recipients were removed. The previous recipients will still receive the final message, \
+unless you disarm the switch.
+"""
+)
+FAILED_SUBJECT = sent("The switch has failed")
+FAILED_BODY = sent(
+    """Hello {name},
+
+The mail server refused the login of your new configuration. The switch has failed and does \
+nothing more: you will receive no alert, and your final message will not be sent.
+
+Check the username and password of the service account, then deploy the corrected configuration. \
+If they were already correct, run this command once the mail server accepts them again: \
+simple-dms arm
+
+This is the only email about this problem.
+"""
+)
+
+STATUS_TEXTS = {
+    None: sent("The switch has never been armed."),
+    "disarmed": sent("The switch is disarmed."),
+    "armed": sent("The switch is armed."),
+    "delivering": sent("The final message is being sent."),
+    "delivered": sent("The final message was sent to every recipient."),
+    "failed": sent("The switch has failed and does nothing more."),
+}
+
+
+def _to_person(config: Config, email_type: str, title: str, body: str) -> Email:
+    return Email(email_type, "monitored_person", config.person.address, f"{PREFIX} {title}", body)
+
+
+def _time(config: Config, time: datetime | None) -> str:
+    assert time is not None  # noqa: S101 - guaranteed by the caller
+    return format_time(time, config.person.timezone)
+
+
+def alert(config: Config, state: State, now: datetime) -> Email:
+    t = translator(config.person.language)
+    assert state.deadline is not None  # noqa: S101 - guaranteed by the validation of the state
+    remaining = t.duration(state.deadline - now)
+    title = t(ALERT_SUBJECT, remaining=remaining)
+    # Every word of the proof-of-life title, so that a reply is a proof of life.
+    expected = re.findall(r"\w+(?:-\w+)*", config.proof_subject)
+    if reminder := " ".join(word for word in expected if word.casefold() != "simple-dms"):
+        title = f"{reminder}? {title}"
+    body = t(
+        ALERT_BODY,
+        name=config.person.name,
+        remaining=remaining,
+        deadline=_time(config, state.deadline),
+        service=config.account.address,
+        title=config.proof_subject,
+    )
+    return _to_person(config, "alert", title, body)
+
+
+def _instructions(t: Translator, config: Config, recipient: Recipient) -> str:
+    text = t(INSTRUCTIONS, name=config.person.name)
+    if recipient.note is not None:
+        text += f"\n{t(NOTE_HEADING, name=config.person.name)}\n{recipient.note}\n"
+    return text
+
+
+def final(config: Config, recipient: Recipient, pdf: bytes) -> Email:
+    t = translator(recipient.language)
+    name = config.person.name
+    subject = config.final_subject
+    return Email(
+        "final",
+        "recipient",
+        recipient.address,
+        t(FINAL_SUBJECT, name=name) if subject is None else subject,
+        t(FINAL_BODY, name=name) + "\n" + _instructions(t, config, recipient),
+        attachment=Attachment("message.pdf", pdf),
+    )
+
+
+def confirmation(config: Config, state: State, received_at: datetime) -> Email:
+    t = translator(config.person.language)
+    body = t(
+        CONFIRMATION_BODY,
+        name=config.person.name,
+        received=_time(config, received_at),
+        deadline=_time(config, state.deadline),
+    )
+    if first := engine.next_alert(state, config.timing):
+        body += t(FIRST_ALERT, time=_time(config, first)) + "\n"
+    body += "\n" + t(NOT_YOU, setting="monitored_person.secret")
+    return _to_person(config, "confirmation", t(CONFIRMATION_SUBJECT), body)
+
+
+def _list(heading: str, items: tuple[str, ...]) -> str:
+    return "\n" + "\n".join([heading, *(f"- {item}" for item in items)]) + "\n"
+
+
+def interruption(config: Config, state: State) -> Email:
+    t = translator(config.person.language)
+    contacted = tuple(d.address for d in state.deliveries if d.status == "sent")
+    maybe = tuple(d.address for d in state.deliveries if d.status == "sending")
+    body = t(INTERRUPTION_BODY, name=config.person.name)
+    if contacted:
+        body += _list(t(CONTACTED), contacted)
+    if maybe:
+        body += _list(t(MAYBE_CONTACTED), maybe)
+    if not contacted and not maybe:
+        body += "\n" + t(NOBODY_CONTACTED) + "\n"
+    return _to_person(config, "interruption", t(INTERRUPTION_SUBJECT), body)
+
+
+def timing_values(timing: Timing) -> tuple[str, ...]:
+    values = {
+        name: ", ".join(map(format_duration, value)) if name == "alerts" else format_duration(value)
+        for name, value in vars(timing).items()
+    }
+    return tuple(f"timing.{name}: {value}" for name, value in values.items())
+
+
+def config_applied(config: Config, state: State | None, changed: tuple[str, ...] | None) -> Email:
+    """`changed` is None if the previous configuration is not known."""
+    t = translator(config.person.language)
+    status = state.status if state else None
+    body = t(APPLIED_BODY, name=config.person.name)
+    body += "\n" + t(STATUS_TEXTS[status]) + "\n"
+    if state is not None and status == "armed":
+        body += t(RESTARTED, deadline=_time(config, state.deadline)) + "\n"
+    if not config.recipients:
+        body += "\n" + t(NO_RECIPIENT) + "\n"
+    if changed is None:
+        body += "\n" + t(CHANGES_UNKNOWN) + "\n"
+    elif changed:
+        body += _list(t(CHANGED), changed)
+    body += _list(t(TIMING_VALUES), timing_values(config.timing))
+    return _to_person(config, "config_applied", t(APPLIED_SUBJECT), body)
+
+
+def config_error(config: Config, settings: tuple[str, ...], kind: str) -> Email:
+    """`kind` is "invalid", "no_recipients" or "login_refused"."""
+    t = translator(config.person.language)
+    if kind == "login_refused":
+        body = t(FAILED_BODY, name=config.person.name)
+        return _to_person(config, "config_error", t(FAILED_SUBJECT), body)
+    body = t(ERROR_BODY, name=config.person.name)
+    if settings:
+        body += _list(t(SETTINGS_IN_ERROR), settings)
+    if kind == "no_recipients":
+        body += "\n" + t(RECIPIENTS_REMOVED)
+    return _to_person(config, "config_error", t(ERROR_SUBJECT), body)

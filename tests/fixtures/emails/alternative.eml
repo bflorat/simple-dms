@@ -1,0 +1,17 @@
+From: "Alex, on the road" <alex@example.org>
+To: switch@example.org
+Subject: =?utf-8?B?U0lNUExFLURNUyBPSw==?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b"
+
+--b
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
+
+blue =
+horse
+--b
+Content-Type: text/html; charset=us-ascii
+
+<p>Nothing here</p>
+--b--

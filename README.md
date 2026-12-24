@@ -1,0 +1,205 @@
+# simple-dms
+
+A dead man's switch by email. If you stop giving proof of life, simple-dms sends an encrypted
+message to the people you chose. You receive several alerts first, and a simple reply restarts the
+countdown.
+
+It runs as one small pod in Kubernetes and is controlled only from the command line.
+
+> **First version: do not entrust a real message to it yet.** Warnings when the mailbox cannot be
+> read, longer waits after refused logins, status by email, recipient rehearsals, dry runs and
+> translations are not implemented. All texts are in English for now, whatever `language` says.
+
+## How it works
+
+1. You write a message and encrypt it on your computer, as a PDF protected by a passphrase that you
+   share with your recipients in advance.
+2. You deploy the encrypted message and arm the switch. A countdown starts, 14 days by default.
+3. During the last 5 days, you receive one alert a day. To restart the countdown, reply to it and
+   write your proof-of-life secret in the reply.
+4. Without any proof of life, each recipient receives the encrypted message and instructions.
+
+The final email is never sent before the deadline, without an alert followed by a notice period (24
+hours by default), or if the mailbox could not be read in the same check.
+
+## The three secrets
+
+| Secret | Purpose | Where to keep it |
+|--------|---------|------------------|
+| Proof-of-life secret (`monitored_person.secret`) | Proves that an email comes from you. It can be simple, such as "blue horse" | `config.toml`, and your memory |
+| Passphrase of the message | Opens the final PDF | Your vault, and your recipients. **Never in the cluster or in a file** |
+| Password of the service account (`service_account.password`) | Sends and receives emails | `config.toml` |
+
+For the passphrase, choose several words at random rather than a known quotation. Use a vault that
+is backed up. If you lose it, your recipients can still open the current message, but a new message
+needs a new passphrase, shared again.
+
+## Requirements
+
+- A mailbox used only by simple-dms, with IMAP and SMTP access by password. Prefer an app password
+  that does not expire: if it is refused later, the final email stays on hold.
+- A Kubernetes cluster whose nodes have a synchronized clock.
+- Podman or Docker on your computer, and `kubectl`.
+
+## Where to run each command
+
+| | On your computer | In the pod |
+|---|---|---|
+| **Purpose** | Create the files that Kustomize deploys | Control the running switch |
+| **Commands** | `init`, `seal` | `arm`, `disarm`, `status`, `check` |
+| **Started with** | Podman or Docker, without Kubernetes | `kubectl exec` |
+
+`seal` refuses to run in the pod, because what you type with `kubectl exec` goes through the cluster.
+
+## Installation
+
+Build the image and push it to your registry:
+
+```bash
+podman build -f Containerfile -t registry.example.org/simple-dms:0.1.0 .
+podman push registry.example.org/simple-dms:0.1.0
+```
+
+Copy the `deploy` directory outside this repository. Then, in your copy of
+`deploy/overlays/example`, set the namespace, image and storage in `kustomization.yaml`.
+
+### 1. Prepare the files, on your computer
+
+Run these commands from your overlay directory:
+
+```bash
+IMAGE=registry.example.org/simple-dms:0.1.0
+podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
+  -v "$PWD:/etc/simple-dms" $IMAGE init
+```
+
+With Docker, remove `--userns=keep-id`. If SELinux is enabled, add `:Z` after `/etc/simple-dms`.
+
+Complete `config.toml`: its comments explain each setting. Then write your message in a UTF-8 text
+file **outside the overlay directory**, and encrypt it:
+
+```bash
+podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
+  -v "$PWD:/etc/simple-dms" -v "$HOME/message.txt:/message.txt:ro" $IMAGE seal /message.txt
+```
+
+It asks for the passphrase twice, without displaying it, and creates `final.pdf` and `final.check`.
+Open `final.pdf` yourself to check it. The original text is not deleted: keep it in a safe place, or
+delete it.
+
+### 2. Deploy
+
+```bash
+kubectl create namespace simple-dms
+kubectl apply --server-side -k .
+```
+
+`--server-side` is needed: a normal `apply` copies the Secret into an annotation that is too small
+for it. You receive the email "New configuration in use" if everything is correct.
+
+The pod is not ready until the switch is armed. This is normal.
+
+### 3. Arm
+
+```bash
+kubectl -n simple-dms exec -it deploy/simple-dms -- simple-dms arm
+```
+
+## Everyday use
+
+**Give proof of life** at any time by replying to an alert, or by sending an email to the service
+account from your usual address:
+
+- title: `simple-dms OK` (uppercase or lowercase, `Re:` is accepted);
+- text: your proof-of-life secret, without any large attachment.
+
+You receive a confirmation at the next check, 5 minutes later at most. **Without a confirmation,
+your proof of life was not accepted.** If you receive one that you did not cause, someone knows your
+secret: change it.
+
+**Show the status**, or cancel everything:
+
+```bash
+kubectl -n simple-dms exec deploy/simple-dms -- simple-dms status
+kubectl -n simple-dms exec deploy/simple-dms -- simple-dms disarm
+```
+
+`status --json` gives the same information to scripts. After `disarm`, use `arm` to start again.
+
+## Changing the configuration
+
+Edit `config.toml`, or run `seal` again for a new message, then run `kubectl apply --server-side -k .`
+The pod restarts and tests the new files:
+
+- **Valid**: they are used at once, and you receive an email with the new deadline.
+- **Invalid**: the previous configuration stays in use, and you receive the names of the settings to
+  correct.
+- **Login refused by the mail server**: the switch becomes `failed`. **It does nothing more: no
+  alert, no final email.** Correct the password and deploy again, or run `arm` once the mail server
+  accepts it again.
+
+**After every change of password, check `status`.** The email about a refused login is sent only
+once, with the previous password, so it may never arrive.
+
+**Every valid change restarts the countdown**, and therefore postpones the final email. Do not let
+an automated process, such as password rotation, change these files regularly. Applying identical
+files changes nothing.
+
+After changing a title or a note, run `seal` again: it checks that they do not contain the
+passphrase.
+
+### Delete the previous Secret
+
+Each change creates a new Secret, `simple-dms-` followed by a hash, and Kubernetes keeps the
+previous one with its passwords. Once you have received the confirmation email:
+
+```bash
+# The Secret in use: keep it
+kubectl -n simple-dms get deploy simple-dms \
+  -o jsonpath='{.spec.template.spec.volumes[?(@.name=="config")].secret.secretName}{"\n"}'
+# All of them
+kubectl -n simple-dms get secrets
+# Delete a previous one
+kubectl -n simple-dms delete secret simple-dms-PREVIOUS
+```
+
+Never delete the one in use, or `simple-dms-active`, which holds the last valid configuration.
+
+## Protecting your secrets
+
+- `config.toml`, `final.pdf` and `final.check` are ignored by this repository's `.gitignore`, but not
+  by yours. If you deploy from Git, encrypt them, for example with SOPS or Sealed Secrets.
+- In the cluster, they are in two Secrets: `simple-dms-...` and `simple-dms-active`. Whoever reads
+  them gets your proof-of-life secret, the mailbox password and the encrypted message, but not the
+  passphrase. Restrict access to the namespace and enable
+  [encryption at rest](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/).
+- The title of the final email and the notes to recipients are **not** encrypted.
+- The passphrase must never be deployed. A `passphrase` setting is refused.
+
+## Monitoring
+
+simple-dms cannot tell you that it is not running. Create an alert in your cluster if the pod is not
+ready: it means that no check has been completed for 15 minutes, or that the switch is `failed`. If
+you increase `check_interval`, increase the limit of the readiness probe in your overlay to at least
+three times its value.
+
+Events are written as JSON lines to the pod's logs, and to `/var/lib/simple-dms/events.jsonl`.
+
+Back up the persistent volume. It contains no secret, but if it is lost, the switch must be armed
+again and nothing is sent until then.
+
+## Development
+
+```bash
+uv sync
+uv run pytest --cov && uv run python tests/check_coverage.py
+uv run ruff check && uv run ruff format --check
+```
+
+To try the pod without a real mailbox, `tests/integration/run_mail_servers.py` starts local IMAP and
+SMTP servers. The design is documented in `specs/001-email-dead-man-switch/`.
+
+## Licenses
+
+The bundled Noto Sans font is distributed under the SIL Open Font License, see
+`src/simple_dms/fonts/OFL.txt`.

@@ -1,0 +1,59 @@
+[project]
+name = "simple-dms"
+version = "0.1.0"
+description = "Email dead man's switch"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=51.0.1",
+    "fpdf2>=2.9.0",
+]
+
+[project.scripts]
+simple-dms = "simple_dms.cli:main"
+
+[dependency-groups]
+dev = [
+    "aiosmtpd",
+    "babel",
+    "pypdf",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "trustme",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/simple_dms"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "--strict-markers --import-mode=importlib"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["simple_dms"]
+
+[tool.coverage.report]
+fail_under = 98
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = [".claude", ".specify"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PT"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "PT011"]

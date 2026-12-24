@@ -1,0 +1,29 @@
+# Copy this directory, then create config.toml, final.pdf and final.check in it with
+# "simple-dms init" and "simple-dms seal". Apply it with: kubectl apply --server-side -k .
+#
+# These three files contain secrets: do not commit them, unless they are encrypted.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: simple-dms            # must exist
+
+resources:
+  - ../../base
+
+images:
+  - name: simple-dms
+    newName: registry.example.org/simple-dms
+    newTag: "0.1.0"
+
+# K8S_1. A hash of its content is added to its name, so any change restarts the pod.
+secretGenerator:
+  - name: simple-dms
+    files:
+      - config.toml
+      - final.pdf
+      - final.check
+
+# patches:
+#   - target: { kind: PersistentVolumeClaim, name: simple-dms }
+#     patch: |
+#       - { op: add, path: /spec/storageClassName, value: my-class }
+#       - { op: replace, path: /spec/resources/requests/storage, value: 200Mi }

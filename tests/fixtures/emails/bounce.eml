@@ -1,0 +1,12 @@
+Return-Path: <>
+From: Mail Delivery System <MAILER-DAEMON@example.org>
+To: switch@example.org
+Subject: Undelivered Mail Returned to Sender: simple-dms OK
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+blue horse
+--b--

@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simple-dms
+spec:
+  replicas: 1            # two instances could send duplicates
+  strategy:
+    type: Recreate       # the old pod stops before the new one starts
+  template:
+    spec:
+      serviceAccountName: simple-dms
+      automountServiceAccountToken: true
+      terminationGracePeriodSeconds: 60    # lets a send in progress finish
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: simple-dms
+          image: simple-dms
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          # Ready if a check was completed within the last 15 minutes. If you increase
+          # check_interval, change this limit in your overlay to at least three times its value.
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - test -n "$(find /var/lib/simple-dms/state.json -mmin -15)"
+            periodSeconds: 60
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /etc/simple-dms
+              readOnly: true
+            - name: active
+              mountPath: /etc/simple-dms-active
+              readOnly: true
+            - name: state
+              mountPath: /var/lib/simple-dms
+      volumes:
+        - name: config
+          secret:
+            secretName: simple-dms    # K8S_1, created by the overlay
+            defaultMode: 0440
+        - name: active
+          secret:
+            secretName: simple-dms-active
+            defaultMode: 0440
+        - name: state
+          persistentVolumeClaim:
+            claimName: simple-dms

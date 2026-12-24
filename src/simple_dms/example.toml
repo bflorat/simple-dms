@@ -1,0 +1,52 @@
+# Configuration of simple-dms. Complete it, then run "simple-dms seal" to encrypt your message.
+# Never write the passphrase of the final message in this file: keep it in your vault.
+
+[service_account]                # mailbox used by simple-dms to send and receive emails
+address = "switch@example.org"
+username = "switch@example.org"
+password = "app-password"        # prefer an app password that does not expire
+imap_host = "imap.example.org"
+imap_port = 993
+smtp_host = "smtp.example.org"
+smtp_port = 465
+smtp_security = "tls"            # "tls" (usually port 465) or "starttls" (usually port 587)
+folders = ["INBOX"]              # the junk folder is added automatically
+
+[monitored_person]
+name = "Alex"
+address = "alex@example.org"
+# en, fr, es, de, it, pt, nl, pl, cs, ro, sv, da, el, uk, tr, zh_CN, ja or ko
+language = "en"
+timezone = "Europe/Paris"
+secret = "blue horse"            # to write in your proofs of life; change this example
+
+[[recipients]]                   # one section for each recipient; none is needed to prepare
+address = "sam@example.org"
+language = "en"
+# note = "The passphrase is in the blue envelope."    # sent unencrypted
+
+# Everything below is optional. The values shown are the defaults.
+
+# [timing]                       # any change restarts the countdown
+# countdown = "14d"
+# alerts = ["5d", "4d", "3d", "2d", "1d"]    # time before the deadline
+# minimum_notice = "24h"         # between the first alert and the final email
+# check_interval = "5m"
+# retry_interval = "5m"
+# max_retry_interval = "6h"
+# mailbox_warning_interval = "24h"
+# mailbox_search_period = "2d"
+
+# [final]
+# subject = "A message from Alex"            # sent unencrypted; translated if not set
+# extra_fonts = []               # needed for Chinese, Japanese or Korean messages
+
+# [mailbox]
+# max_email_size = "5MiB"
+
+# [proof_of_life]
+# subject = "simple-dms OK"
+
+# [status_request]
+# subject = "simple-dms status"
+# minimum_reply_interval = "5m"

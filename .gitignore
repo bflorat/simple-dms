@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Configuration and encrypted message: never commit them
+config.toml
+final.pdf
+final.check
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.tmp

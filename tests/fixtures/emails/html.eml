@@ -1,0 +1,7 @@
+From: alex@example.org
+To: switch@example.org
+Subject: simple-dms ok
+Content-Type: text/html; charset=utf-8
+
+<html><head><style>p { color: red }</style><script>var x = "no";</script></head>
+<body><p>I am fine: <b>bl</b>ue&nbsp;ho<i>r</i>&#115;e</p></body></html>

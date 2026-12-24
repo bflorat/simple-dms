@@ -1,0 +1,10 @@
+# State and event log. They contain no secret.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: simple-dms
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 100Mi

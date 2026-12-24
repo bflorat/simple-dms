@@ -129,7 +129,9 @@ email can be sent.
 
 Kubernetes can take about a minute to show an updated K8S_2 in the pod. The first check that finds
 no usable files therefore only records the error in `last_errors` and does nothing else. The switch
-becomes `failed` if a later check, at least 2 minutes after the first, finds none either.
+becomes `failed` if a later check, at least 2 minutes after the first, finds none either. New files
+that are valid offline but could not be tested, because the mail server cannot be reached, are not
+unusable: the tool only tries them again.
 
 While the status is `failed`, checks only compare the user's files with `failed_files_digest`. They
 do not log in, send anything or write `state.json`, so the pod becomes not ready. If the files

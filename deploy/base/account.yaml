@@ -1,0 +1,28 @@
+# The pod can read and update one Secret, simple-dms-active, and nothing else.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: simple-dms
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: simple-dms
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["simple-dms-active"]
+    verbs: ["get", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: simple-dms
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: simple-dms
+subjects:
+  - kind: ServiceAccount
+    name: simple-dms

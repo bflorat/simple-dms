@@ -95,6 +95,8 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 - `max_email_size` is a whole number followed by `KiB` or `MiB`, from `100KiB` to `20MiB`.
 - `timezone` is a valid IANA time zone name.
 - No setting contains control characters. Only `note` can contain line breaks.
+- `username`, `password` (SECRET_3) and server names contain only unaccented characters, because
+  Python's mail modules accept no others.
 - SECRET_1 (`secret`) has at least 6 characters, not counting spaces, including at least 4 letters.
   It can be simple, for example "blue horse". Digits alone are refused because they could match a
   date, which would block the email that contains it.
