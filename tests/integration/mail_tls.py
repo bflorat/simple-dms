@@ -35,6 +35,8 @@ class Inbox:
         self.messages = []
         self.data_reply = "250 OK"
         self.recipient_reply = "250 OK"
+        self.login_reply = None  # reply to a refused login; None is the usual one
+        self.refuse_logins = False
 
     async def handle_RCPT(self, server, session, envelope, address, options):
         if self.recipient_reply.startswith("250"):
@@ -65,7 +67,8 @@ def free_port():
 def smtp_server(certificates, inbox, password, security="tls", port=0, host="127.0.0.1"):
     def authenticate(server, session, envelope, mechanism, data):
         valid = data.login == USER.encode() and data.password == password.encode()
-        return AuthResult(success=valid, handled=False)
+        valid = valid and not inbox.refuse_logins
+        return AuthResult(success=valid, handled=False, message=inbox.login_reply)
 
     options = {
         "hostname": host,

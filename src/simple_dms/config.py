@@ -3,6 +3,7 @@
 import re
 import tomllib
 import unicodedata
+from base64 import b64encode
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -53,6 +54,13 @@ class ServiceAccount:
     smtp_port: int
     smtp_security: str
     folders: tuple[str, ...]
+
+    @property
+    def transmitted_passwords(self) -> tuple[str, ...]:
+        """SECRET_3 as it is sent to the mail servers, which can repeat it in their errors."""
+        quoted = self.password.replace("\\", "\\\\").replace('"', '\\"')  # IMAP
+        tokens = (self.password, f"\0{self.username}\0{self.password}")  # SMTP
+        return (self.password, quoted, *(b64encode(t.encode()).decode() for t in tokens))
 
 
 @dataclass(frozen=True)

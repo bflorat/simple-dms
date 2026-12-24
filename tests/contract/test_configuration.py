@@ -247,6 +247,16 @@ def test_all_problems_are_reported_together():
     assert len(problems(timing__countdown="0d", monitored_person__language="xx")) == 2
 
 
+def test_the_transmitted_forms_of_the_password():
+    account = c.parse(toml(service_account__password='a"b\\c-1234')).account
+    assert account.transmitted_passwords == (
+        'a"b\\c-1234',
+        'a\\"b\\\\c-1234',  # IMAP
+        "YSJiXGMtMTIzNA==",  # SMTP, LOGIN
+        "AHN3aXRjaEBleGFtcGxlLm9yZwBhImJcYy0xMjM0",  # SMTP, PLAIN
+    )
+
+
 def test_secrets_are_not_in_the_representation():
     text = repr(c.parse(toml()))
     assert SECRET_1 not in text

@@ -35,10 +35,34 @@ needs a new passphrase, shared again.
 
 ## Requirements
 
-- A mailbox used only by simple-dms, with IMAP and SMTP access by password. Prefer an app password
-  that does not expire: if it is refused later, the final email stays on hold.
+- A mailbox used only by simple-dms, with IMAP and SMTP access by password, see
+  [Choosing the mailbox](#choosing-the-mailbox).
 - A Kubernetes cluster whose nodes have a synchronized clock.
 - Podman or Docker on your computer, and `kubectl`.
+
+### Choosing the mailbox
+
+simple-dms logs in with a password, not with OAuth. Prefer an app password that does not expire: if
+it is refused later, the final email stays on hold. On 2026-12-24, the providers' own pages said:
+
+| Provider | Usable? |
+|----------|---------|
+| Personal Gmail | Yes, with an [app password](https://support.google.com/accounts/answer/185833), which needs 2-Step Verification. **Google revokes it when you change the password of the account.** It can delete accounts [unused for 2 years](https://support.google.com/accounts/answer/12418290) |
+| Google account of a company or school | App passwords may not be available: ask its administrator |
+| Fastmail | Yes, with an [app password](https://www.fastmail.com/help/articles/360058752854), except on the Basic plan |
+| Outlook.com, Hotmail | No: [passwords have been refused since September 2024](https://support.microsoft.com/en-us/office/modern-authentication-methods-now-needed-to-continue-syncing-outlook-email-in-non-microsoft-email-apps-c5d65390-9676-4763-b41f-d7986499a90d) |
+| Microsoft 365 | No: [passwords are refused for IMAP](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online) |
+
+These rules change: check them again before you rely on a provider, then once a year. simple-dms has
+not been tested with each of them. For any provider:
+
+- Nothing must stop when you do: consider who pays for the mailbox, its domain name and the cluster,
+  and until when.
+- Do not create filters that move or delete received emails. simple-dms reads the inbox and the junk
+  folder. Add any other folder to `folders`.
+- Each check logs in to the mailbox, 288 times a day with the default `check_interval` of 5 minutes.
+  If the provider limits logins, increase it, for example to `"15m"`, and adapt the
+  [readiness probe](#monitoring).
 
 ## Where to run each command
 
@@ -240,14 +264,65 @@ Never delete the one in use, or `simple-dms-active`, which holds the last valid 
 ## Monitoring
 
 simple-dms cannot tell you that it is not running. Create an alert in your cluster if the pod is not
-ready: it means that no check has been completed for 15 minutes, or that the switch is `failed`. If
-you increase `check_interval`, increase the limit of the readiness probe in your overlay to at least
-three times its value.
+ready: it means that no check has been completed for 15 minutes, or that the switch is `failed`. For
+example, with Prometheus and kube-state-metrics:
+
+```yaml
+- alert: SimpleDmsNotReady
+  expr: |
+    kube_deployment_status_replicas_available{namespace="simple-dms", deployment="simple-dms"} == 0
+    or absent(kube_deployment_status_replicas_available{namespace="simple-dms", deployment="simple-dms"})
+  for: 15m
+```
+
+Send this alert through something other than the mailbox of simple-dms. It does not work if the whole
+cluster is down, so also ask for the status by email from time to time: no reply means that something
+is wrong.
+
+If you increase `check_interval`, increase the limit of the readiness probe in your overlay to at
+least three times its value.
 
 Events are written as JSON lines to the pod's logs, and to `/var/lib/simple-dms/events.jsonl`.
 
-Back up the persistent volume. It contains no secret, but if it is lost, the switch must be armed
-again and nothing is sent until then.
+### Time synchronization
+
+Every decision uses the clock of the node. Keep it synchronized, for example with chrony or
+systemd-timesyncd, and create an alert if it is not.
+
+- **Clock set back**: nothing is read or sent until the time of the last check is reached again.
+  `status` shows the error.
+- **Clock too far ahead**: alerts and the final email leave too early. The notice period is measured
+  with the same clock, so it does not protect you from this.
+
+## Backups
+
+| What | Why |
+|------|-----|
+| Your overlay directory | To deploy again. It contains secrets: encrypt this backup |
+| The passphrase, in your vault | To create a new message without sharing a new passphrase |
+| The original message, if you want to change it later | It cannot be recovered without the passphrase |
+| The persistent volume | It holds the state of the switch, without any secret. If it is lost, **nothing is sent until the switch is armed again** |
+
+**If you lose the volume, do not restore it if you can run `arm` yourself**: arming starts a new full
+countdown. A restored state has its old deadline. If that deadline has passed, the final email can
+leave at the first check, or be sent a second time. Restoring is useful to a trusted person who
+manages your cluster when you no longer can.
+
+## Upgrades
+
+Update simple-dms at least once or twice a year, because its libraries and Python receive security
+fixes. The runtime versions are in `uv.lock`.
+
+1. Get the new version of this repository, and read its changes. If you update the libraries
+   yourself, run `uv lock --upgrade`, then all the [tests](#development).
+2. Build and push the image with a **new tag**, and with `--pull` to get the latest Python image.
+3. Compare your copy of `deploy/base` with the new one, change `newTag` in your overlay, then run
+   `kubectl apply --server-side -k .`
+4. Run `status`, then `dry-run --send`.
+
+An upgrade does not restart the countdown. If the new version cannot use the stored state, it sends
+nothing and `status` says so: run `arm`. If it refuses your configuration, `status` lists the
+settings to correct. To go back, deploy the previous tag.
 
 ## Development
 

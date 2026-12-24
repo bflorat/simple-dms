@@ -124,6 +124,10 @@ def test_a_secret_cut_by_shortening_is_redacted_first():
     assert "blue" not in e.clean(text, ("blue horse",))
 
 
+def test_a_secret_that_contains_another_is_fully_redacted():
+    assert e.clean("say blue horse 42", ("blue horse", "blue horse 42")) == "say [redacted]"
+
+
 def test_an_unwritable_file_does_not_stop_the_tool(tmp_path, clock):
     log = e.EventLog(clock, tmp_path / "missing" / "events.jsonl", io.StringIO(), io.StringIO())
     log.record("final_sent")

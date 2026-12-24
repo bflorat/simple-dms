@@ -64,7 +64,8 @@ def clean(text: str, secrets: Iterable[str] = ()) -> str:
     """One short line without control characters or secrets, for untrusted error texts."""
     text = unicodedata.normalize("NFKC", text)
     text = "".join(" " if unicodedata.category(c)[0] in "CZ" else c for c in text)
-    for secret in secrets:
+    # The longest first: one secret can contain another.
+    for secret in sorted(secrets, key=len, reverse=True):
         letters = "".join(unicodedata.normalize("NFKC", secret).split())
         text = re.sub(r"\s*".join(map(re.escape, letters)), "[redacted]", text, flags=re.I)
     text = " ".join(text.split())

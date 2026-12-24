@@ -128,7 +128,7 @@ class SmtpTransport:
             raise self._error(LoginRefused, f"{error.smtp_code} {text}") from error
 
     def _error(self, kind: type[SendError], text: str, logged_in: bool = False) -> SendError:
-        return kind(clean(text, (self.account.password,)), logged_in)
+        return kind(clean(text, self.account.transmitted_passwords), logged_in)
 
 
 @dataclass(frozen=True)

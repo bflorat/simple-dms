@@ -245,10 +245,10 @@ deadline has not moved.
 
 ## Phase 11: Polish & Cross-Cutting Concerns
 
-- [ ] T071 [P] Write a leak test that runs every scenario and searches all files, logs, outputs and emails for SECRET_1, SECRET_2, SECRET_3 and plaintext in `tests/integration/test_leaks.py`, verifying SC-006, and fix any leak found
-- [ ] T072 [P] Document backups, monitoring of the pod, time synchronization, mail-provider requirements, including an app password that does not expire and the check interval, and upgrades in `README.md`, after rechecking current provider rules
-- [ ] T073 Recheck that every dependency in `uv.lock` is needed, maintained and free of applicable advisories, including `CVE-2026-137940` in `pillow`, and update `specs/001-email-dead-man-switch/plan.md`
-- [ ] T074 Close every remaining coverage gap or justify it next to the code in `src/simple_dms/`, then review the code against every principle in `.specify/memory/constitution.md` and correct any deviation
+- [X] T071 [P] Write a leak test that runs every scenario and searches all files, logs, outputs and emails for SECRET_1, SECRET_2, SECRET_3 and plaintext in `tests/integration/test_leaks.py`, verifying SC-006, and fix any leak found
+- [X] T072 [P] Document backups, monitoring of the pod, time synchronization, mail-provider requirements, including an app password that does not expire and the check interval, and upgrades in `README.md`, after rechecking current provider rules
+- [X] T073 Recheck that every dependency in `uv.lock` is needed, maintained and free of applicable advisories, including `CVE-2026-137940` in `pillow`, and update `specs/001-email-dead-man-switch/plan.md`
+- [X] T074 Close every remaining coverage gap or justify it next to the code in `src/simple_dms/`, then review the code against every principle in `.specify/memory/constitution.md` and correct any deviation
 - [ ] T075 **Human task**: complete the real-mail validation in `specs/001-email-dead-man-switch/quickstart.md` with addresses you own, including opening `message.pdf` on a computer and a phone, and time the setup from `init` to `arm` with an existing service account to verify SC-005 (under 15 minutes)
 - [ ] T076 **Human task**: have ten non-technical testers open a final message, and record the results for SC-004 in `specs/001-email-dead-man-switch/quickstart.md`
 

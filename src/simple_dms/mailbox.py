@@ -156,7 +156,8 @@ class ImapMailbox:
     def _text(self, error: Exception) -> str:
         first = error.args[0] if error.args else ""
         text = first.decode(errors="replace") if isinstance(first, bytes) else str(error)
-        return clean(text or type(error).__name__, self.config.secrets)
+        secrets = (*self.config.secrets, *self.config.account.transmitted_passwords)
+        return clean(text or type(error).__name__, secrets)
 
     @staticmethod
     def _ask(result: tuple[str, list]) -> list:

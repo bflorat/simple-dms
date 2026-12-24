@@ -179,7 +179,8 @@ One JSON object per line: `time`, `level`, `event`, and optional `email_role`, `
 `recipient`, `attempt`, `error`, `reason`, `folder`, `uid` and `deadline`. `level` is `info` or
 `error`. `email_type` is `alert`, `confirmation`, `status`, `warning`, `interruption`,
 `config_applied`, `config_error`, `final`, `rehearsal` or `dry_run`. An `email_rejected` event has
-only a fixed `reason`, `folder` and `uid`, and nothing copied from the email.
+only a fixed `reason`, `folder` and `uid`, and nothing copied from the email. `check_finished` has
+the `deadline` that the check evaluated, if a countdown is running.
 
 Events: `armed`, `disarmed`, `check_started`, `check_finished`, `proof_accepted`,
 `confirmation_sent`, `email_rejected`, `alert_sent`, `mailbox_failed`, `warning_sent`,
@@ -197,7 +198,8 @@ their own: `interruption`, `config_applied`, `config_error` and `dry_run`. The e
 `config_applied` and `config_error` record the change itself, not its email.
 
 SECRET_1, SECRET_2, SECRET_3, rehearsal codes and email contents are never recorded. Errors returned
-by a mail server are redacted before being logged.
+by a mail server are redacted before being logged, stored, displayed or sent, including SECRET_3 in
+the forms in which it is transmitted (escaped or in base64).
 
 ## State transitions
 

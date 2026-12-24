@@ -41,6 +41,7 @@ class Checker:
         self.store = StateStore(services.state_dir)
         self.active = ActiveConfiguration(services, self.store, events)
         self.config: Config | None = None
+        self.deadline: datetime | None = None  # evaluated by the current check
         # Used only before the first arming, when no state can store them.
         self._retry_notification_at: datetime | None = None
         self._notification_refusals = 0
@@ -52,6 +53,7 @@ class Checker:
     def run(self) -> int:
         """Returns an exit code of contracts/cli.md. Unexpected errors are not caught."""
         self.events.record("check_started")
+        self.deadline = None
         try:
             with lock(self.services.state_dir):
                 code = self._check()
@@ -61,7 +63,7 @@ class Checker:
         except OSError as error:
             self.events.record("state_error", error=f"storage failure: {error.strerror}")
             return FAILED
-        self.events.record("check_finished")
+        self.events.record("check_finished", deadline=self.deadline)
         return code
 
     def _check(self) -> int:
@@ -98,7 +100,11 @@ class Checker:
         if loaded is None:
             self.store.save(replace(state, last_check_at=now))
             return BAD_CONFIGURATION
-        return _Check(self, with_error(state, "clock", None, now), loaded, now).run()
+        check = _Check(self, with_error(state, "clock", None, now), loaded, now)
+        code = check.run()
+        if check.state.status in ("armed", "delivering"):
+            self.deadline = check.state.deadline
+        return code
 
     def _notify_before_arming(self, loaded: Loaded, now: datetime) -> None:
         if self._retry_notification_at is not None and now < self._retry_notification_at:

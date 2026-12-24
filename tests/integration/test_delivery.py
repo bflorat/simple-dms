@@ -1,3 +1,4 @@
+import json
 from datetime import timedelta
 
 import pytest
@@ -291,3 +292,18 @@ def test_a_normal_check_is_fast(due):
     start = monotonic()
     due.check()
     assert monotonic() - start < 30
+
+
+def test_each_check_records_the_deadline_that_it_evaluated(world):
+    def evaluated():
+        lines = [json.loads(line) for line in world.stdout.getvalue().splitlines()]
+        return [e.get("deadline") for e in lines if e["event"] == "check_finished"][-1]
+
+    world.arm()
+    assert evaluated() == world.state.deadline.isoformat()
+    world.mailbox.receive(at=world.clock.now + timedelta(minutes=5))
+    world.check(minutes=5)
+    assert evaluated() == (START + timedelta(days=14, minutes=5)).isoformat()
+    world.run("disarm")
+    world.check(minutes=5)
+    assert evaluated() is None

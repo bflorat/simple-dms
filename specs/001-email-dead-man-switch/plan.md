@@ -69,7 +69,7 @@ checks work without it.
 - **`cryptography`**: the standard library has no AES. fpdf2 requires this package for AES-256. It
   brings in `cffi` and `pycparser`.
 
-Maintenance evidence, from PyPI on 2026-12-23:
+Maintenance evidence, from PyPI, checked again on 2026-12-24 (every locked version is the latest):
 
 | Package | Version | Released | Releases in 12 months |
 |---------|---------|----------|-----------------------|
@@ -80,9 +80,17 @@ Maintenance evidence, from PyPI on 2026-12-23:
 | `cffi` (indirect) | 2.1.1 | 2026-08-03 | 2 |
 | `pycparser` (indirect) | 3.12 | 2026-10-22 | 4 |
 
-PyPI lists one open advisory for these versions: `CVE-2026-137940` in `pillow` 13.0.0, with no fixed
-version yet. A crafted image can crash programs that use its `ImageMath` module. simple-dms
-processes no images, so it is not expected to be affected. Update `pillow` when a fix is released.
+All 22 packages of `uv.lock` were checked against the OSV database on 2026-12-24. It lists one open
+advisory: `CVE-2026-137940` (`GHSA-rr9w-vmjp-9cg9`, moderate) in `pillow` 13.0.0, with no fixed
+version yet. An integer division or modulo in `ImageMath` can crash the program. It does not apply:
+neither simple-dms, `fpdf2` nor `fonttools` uses `ImageMath`, and simple-dms processes no images.
+Update `pillow` when a fix is released.
+
+Every direct dependency is used: `fpdf2` by `sealed.py`, `cryptography` by the encryption of `fpdf2`,
+which needs it but does not declare it. `sealed.py` also imports `fontTools`, always installed by
+`fpdf2`. The development dependencies are all used by the tests or the checks, and are not in the
+image. Two of them have had no release for more than a year, `aiosmtpd` (2024-05) and `trustme`
+(2025-01), but both repositories received changes in December 2026.
 
 ## Project Structure
 

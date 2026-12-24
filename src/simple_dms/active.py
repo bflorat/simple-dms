@@ -10,7 +10,7 @@ from pathlib import Path
 
 from simple_dms import engine, messages
 from simple_dms.config import Config, ConfigError, Problem, ServiceAccount, changed_settings, parse
-from simple_dms.events import EventLog
+from simple_dms.events import EventLog, clean
 from simple_dms.i18n import E_, N_, sent_texts
 from simple_dms.kube import KubeError
 from simple_dms.mailbox import Mailbox, MailboxError, MailboxLoginRefused
@@ -242,7 +242,8 @@ class ActiveConfiguration:
             reading = isinstance(error, MailboxError)
             self.events.record("mailbox_failed" if reading else "send_failed", error=str(error))
             self._retry_validation = (user.digest, now + new.config.timing.retry_interval)
-            return state, NOT_TESTED.format(error=error), True
+            text = clean(str(error), new.config.secrets)
+            return state, NOT_TESTED.format(error=text), True
         return self._accept(new, state), None, False
 
     def _reject(self, user: Files, state: State | None, error: str) -> State | None:

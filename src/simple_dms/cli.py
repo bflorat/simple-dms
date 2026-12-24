@@ -418,7 +418,8 @@ class Command:
                 raise Stop(FAILED, self.t(text, error=error)) from error
             except SendError as error:
                 text = N_("Emails cannot be sent: {error}")
-                raise Stop(FAILED, self.t(text, error=error)) from error
+                hidden = clean(str(error), config.secrets)
+                raise Stop(FAILED, self.t(text, error=hidden)) from error
             self.active.activate(loaded)
             copy_error = self.active.save_copy(loaded)
             now = services.clock()
