@@ -19,6 +19,10 @@ TIMEOUT = 30.0
 class SendError(Exception):
     """The email was not accepted by the mail server. The text is safe to display."""
 
+    def __init__(self, text: str, logged_in: bool = False):
+        super().__init__(text)
+        self.logged_in = logged_in  # the login worked before the failure
+
 
 class LoginRefused(SendError):
     """The mail server refused the login."""
@@ -73,19 +77,24 @@ class SmtpTransport:
     @contextmanager
     def _session(self) -> Iterator[smtplib.SMTP]:
         smtp = None
+        logged_in = False
         try:
             smtp = self._connect()
             self._login(smtp)
+            logged_in = True
             yield smtp
         except smtplib.SMTPRecipientsRefused as error:
             [(code, text)] = error.recipients.values()
-            raise self._error(SendError, f"{code} {text.decode(errors='replace')}") from error
+            text = f"{code} {text.decode(errors='replace')}"
+            raise self._error(SendError, text, logged_in) from error
         except smtplib.SMTPResponseException as error:
             text = error.smtp_error
             text = text.decode(errors="replace") if isinstance(text, bytes) else text
-            raise self._error(SendError, f"{error.smtp_code} {text}") from error
+            text = f"{error.smtp_code} {text}"
+            raise self._error(SendError, text, logged_in) from error
         except (smtplib.SMTPException, OSError) as error:
-            raise self._error(SendError, str(error) or type(error).__name__) from error
+            text = str(error) or type(error).__name__
+            raise self._error(SendError, text, logged_in) from error
         finally:
             if smtp is not None:
                 # The result is already known: an error while leaving must not change it.
@@ -117,8 +126,8 @@ class SmtpTransport:
             text = error.smtp_error.decode(errors="replace")
             raise self._error(LoginRefused, f"{error.smtp_code} {text}") from error
 
-    def _error(self, kind: type[SendError], text: str) -> SendError:
-        return kind(clean(text, (self.account.password,)))
+    def _error(self, kind: type[SendError], text: str, logged_in: bool = False) -> SendError:
+        return kind(clean(text, (self.account.password,)), logged_in)
 
 
 @dataclass(frozen=True)
@@ -146,7 +155,7 @@ class Sender:
             self.events.record("send_failed", error=text, **details)
             if isinstance(error, LoginRefused):
                 self.events.record("login_refused", error=text)
-            raise type(error)(text) from error
+            raise type(error)(text, error.logged_in) from error
         self.events.record(success_event(email.email_type), **details)
 
     @property

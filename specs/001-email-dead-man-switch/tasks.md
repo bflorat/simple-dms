@@ -151,9 +151,9 @@ real message before T051, which adds the longer waits after refused logins.
 
 **Independent Test**: Advance the clock through the schedule and check the alerts received.
 
-- [ ] T046 [P] [US3] Write tests for the whole schedule, custom schedules, alerts combined after downtime, downtime beyond the deadline, cancellation by a proof of life and failed alerts in `tests/unit/test_engine_alerts.py`
-- [ ] T047 [P] [US3] Write a one-year simulation with random proofs of life, outages and restarts in `tests/integration/test_simulated_year.py`, verifying SC-001 and SC-003
-- [ ] T048 [US3] Complete alert scheduling and combination in `src/simple_dms/engine.py` and `src/simple_dms/check.py`, following data-model.md `State.alerts_sent` and `State.first_alert_at`
+- [X] T046 [P] [US3] Write tests for the whole schedule, custom schedules, alerts combined after downtime, downtime beyond the deadline, cancellation by a proof of life and failed alerts in `tests/unit/test_engine_alerts.py`
+- [X] T047 [P] [US3] Write a one-year simulation with random proofs of life, outages and restarts in `tests/integration/test_simulated_year.py`, verifying SC-001 and SC-003
+- [X] T048 [US3] Complete alert scheduling and combination in `src/simple_dms/engine.py` and `src/simple_dms/check.py`, following data-model.md `State.alerts_sent` and `State.first_alert_at`
 
 **Checkpoint**: Forgetting a proof of life produces a reliable series of alerts
 
@@ -165,9 +165,9 @@ real message before T051, which adds the longer waits after refused logins.
 
 **Independent Test**: Make the mailbox fail past the deadline, then restore it.
 
-- [ ] T049 [P] [US4] Write tests for login, network, certificate and folder failures, the retry interval, the doubling wait after refused logins and its maximum, for reading, sending and both, no login during the wait even after a restart, its end after a successful login, `arm` or a valid configuration change, the same waits without a warning while disarmed or delivered, one warning per warning interval, a failing warning, the held final email, recovery, and the display of refusals and the next attempt by `status` and its JSON keys, in `tests/integration/test_mailbox_failure.py`
-- [ ] T050 [US4] Add the mailbox warning to `src/simple_dms/messages.py`, with a redacted error, and tests of its content in `tests/contract/test_emails_warning.py` written first
-- [ ] T051 [US4] Implement mailbox retries, warnings and unresolved errors in `src/simple_dms/check.py`, following data-model.md "Waiting after a failure", `State.retry_mailbox_at`, `State.login_refusals`, `State.refused_logins`, `State.retry_login_at` and `State.last_mailbox_warning_at`, and show refused logins in `status` in `src/simple_dms/cli.py` (depends on T050)
+- [X] T049 [P] [US4] Write tests for login, network, certificate and folder failures, the retry interval, the doubling wait after refused logins and its maximum, for reading, sending and both, no login during the wait even after a restart, its end after a successful login, `arm` or a valid configuration change, the same waits without a warning while disarmed or delivered, one warning per warning interval, a failing warning, the held final email, recovery, and the display of refusals and the next attempt by `status` and its JSON keys, in `tests/integration/test_mailbox_failure.py`
+- [X] T050 [US4] Add the mailbox warning to `src/simple_dms/messages.py`, with a redacted error, and tests of its content in `tests/contract/test_emails_warning.py` written first
+- [X] T051 [US4] Implement mailbox retries, warnings and unresolved errors in `src/simple_dms/check.py`, following data-model.md "Waiting after a failure", `State.retry_mailbox_at`, `State.login_refusals`, `State.refused_logins`, `State.retry_login_at` and `State.last_mailbox_warning_at`, and show refused logins in `status` in `src/simple_dms/cli.py` (depends on T050)
 
 **Checkpoint**: A technical failure can no longer cause an unwarranted final email
 

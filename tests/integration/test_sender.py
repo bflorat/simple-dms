@@ -120,6 +120,7 @@ def test_an_unknown_certificate_is_refused(start):
     with pytest.raises(SendError) as error:
         setup.sender.send(email())
     assert not isinstance(error.value, LoginRefused)
+    assert not error.value.logged_in
     assert setup.inbox.messages == []
     assert json.loads(setup.errors.getvalue())["event"] == "send_failed"
 
@@ -141,8 +142,9 @@ def test_starttls_is_required(start, certificates):
 
 def test_a_refused_login_is_distinguished(start):
     setup = start(password="wrong-password")
-    with pytest.raises(LoginRefused):
+    with pytest.raises(LoginRefused) as error:
         setup.sender.send(email())
+    assert not error.value.logged_in
     events = [json.loads(line) for line in setup.errors.getvalue().splitlines()]
     assert [event["event"] for event in events] == ["send_failed", "login_refused"]
     with pytest.raises(LoginRefused):
@@ -161,6 +163,7 @@ def test_a_refused_email_is_a_failure(start, step):
     setattr(setup.inbox, step, f"550 no {SECRET_1}\x1b[2J {'x' * 400}")
     with pytest.raises(SendError) as error:
         setup.sender.send(email())
+    assert error.value.logged_in
     assert setup.inbox.messages == []
     logged = setup.errors.getvalue()
     for text in (logged, str(error.value)):

@@ -50,6 +50,8 @@ from simple_dms.state import (
     write_private,
 )
 
+AS_NEEDED = N_("as soon as it is needed")
+
 
 class Stop(Exception):
     """Ends a command with an exit code, after an optional error message."""
@@ -353,7 +355,7 @@ class Command:
         self.say(self.t(messages.STATUS_TEXTS["armed"]))
         for line in self.dates(config, state):
             self.say(line)
-        earliest = engine.earliest_final(state, config.timing)
+        earliest = engine.earliest_final(state, config.timing, now)
         if earliest != state.deadline:
             self.warn(
                 self.t(
@@ -501,7 +503,7 @@ class Command:
                 (N_("Next alert: {time}"), engine.next_alert(state, config.timing)),
                 (
                     N_("Earliest final email: {time}"),
-                    engine.earliest_final(state, config.timing),
+                    engine.earliest_final(state, config.timing, self.services.clock()),
                 ),
             ):
                 if time is not None:
@@ -535,11 +537,13 @@ class Command:
             shown = format_time(time, zone) if time else t(N_("none"))
             lines.append(t(text, time=shown))
         if state.login_refusals and state.retry_login_at is not None:
+            waiting = now < state.retry_login_at
+            attempt = format_time(state.retry_login_at, zone) if waiting else t(AS_NEEDED)
             lines.append(
                 t(
                     N_("Refused logins: {count}. Next attempt: {time}"),
                     count=state.login_refusals,
-                    time=format_time(state.retry_login_at, zone),
+                    time=attempt,
                 )
             )
         lines += _delivery_lines(t, state, zone)
@@ -613,7 +617,7 @@ def _status_data(
             max(0, int((deadline - now).total_seconds())) if deadline is not None else None
         ),
         "next_alert_at": time(engine.next_alert(shown, timing)) if timing else None,
-        "earliest_final_at": time(engine.earliest_final(shown, timing)) if timing else None,
+        "earliest_final_at": (time(engine.earliest_final(shown, timing, now)) if timing else None),
         "last_check_at": time(shown.last_check_at),
         "last_mailbox_success_at": time(shown.last_mailbox_success_at),
         "timing": {n: seconds(v) for n, v in vars(timing).items()} if timing else None,

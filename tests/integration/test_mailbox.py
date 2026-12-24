@@ -280,8 +280,9 @@ def test_latest_positions(server, connect):
 
 
 def test_a_refused_login_is_distinguished(connect):
-    with pytest.raises(MailboxLoginRefused):
+    with pytest.raises(MailboxLoginRefused) as error:
         read(connect(service_account__password="wrong-password"))
+    assert not error.value.logged_in
 
 
 @pytest.mark.parametrize("reply", ["NO [UNAVAILABLE] try later", "BAD x"])
@@ -295,12 +296,14 @@ def test_a_missing_folder_is_an_error(connect):
     for use in (read, lambda mailbox: mailbox.latest()):
         with pytest.raises(MailboxError) as error:
             use(connect(service_account__folders=["Missing"]))
+        assert error.value.logged_in
         assert not isinstance(error.value, MailboxLoginRefused)
 
 
 def test_an_unknown_certificate_is_refused(server, connect):
-    with pytest.raises(MailboxError):
+    with pytest.raises(MailboxError) as error:
         read(connect(trusted=False))
+    assert not error.value.logged_in
     assert server.commands == []
 
 
@@ -314,6 +317,7 @@ def test_a_lost_connection_is_an_error(server, connect, command):
     with pytest.raises(MailboxError) as error:
         read(connect())
     assert not isinstance(error.value, MailboxLoginRefused)
+    assert error.value.logged_in == (command not in ("CAPABILITY", "LOGIN"))
 
 
 @pytest.mark.parametrize("command", ["LOGIN", "UID FETCH"])

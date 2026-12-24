@@ -6,9 +6,9 @@ countdown.
 
 It runs as one small pod in Kubernetes and is controlled only from the command line.
 
-> **First version: do not entrust a real message to it yet.** Warnings when the mailbox cannot be
-> read, longer waits after refused logins, status by email, recipient rehearsals, dry runs and
-> translations are not implemented. All texts are in English for now, whatever `language` says.
+> **Not implemented yet:** recipient rehearsals, dry runs, status by email and translations. All
+> texts are in English for now, whatever `language` says. Until rehearsals exist, check yourself that
+> your recipients can open a PDF protected by the passphrase.
 
 ## How it works
 
@@ -125,6 +125,19 @@ kubectl -n simple-dms exec deploy/simple-dms -- simple-dms disarm
 ```
 
 `status --json` gives the same information to scripts. After `disarm`, use `arm` to start again.
+
+### If the mailbox cannot be read
+
+The final email stays on hold, without a time limit, because a proof of life could be waiting. You
+receive a warning, repeated at most once a day (`mailbox_warning_interval`).
+
+- **Server unreachable**: simple-dms tries again every 5 minutes (`retry_interval`).
+- **Login refused**: the wait doubles after each refusal, from 5 minutes up to 6 hours
+  (`max_retry_interval`), so that your provider does not block the account. Nothing is read or sent
+  during the wait. If the password has changed, deploy the new one: this ends the wait at once.
+
+Warnings use the same account, so they can fail too. `status` always shows the errors, the number of
+refused logins and the time of the next attempt.
 
 ## Changing the configuration
 

@@ -40,12 +40,50 @@ def next_alert(state: State, timing: Timing) -> datetime | None:
     return state.deadline - max(waiting) if waiting else None
 
 
-def earliest_final(state: State, timing: Timing) -> datetime | None:
+def earliest_final(state: State, timing: Timing, now: datetime) -> datetime | None:
     """Earliest time of the final email if no proof of life arrives and every email works."""
     if state.status != "armed" or state.deadline is None:
         return None
-    alert = state.first_alert_at or state.deadline - max(timing.alerts)
+    alert = state.first_alert_at or max(now, state.deadline - max(timing.alerts))
     return max(state.deadline, alert + timing.minimum_notice)
+
+
+def login_wait(timing: Timing, refusals: int) -> timedelta:
+    """Wait after this number of consecutive refused logins: it doubles, up to the maximum."""
+    factor = 2 ** min(refusals - 1, 64)
+    if timing.max_retry_interval / timing.retry_interval <= factor:
+        return timing.max_retry_interval
+    return timing.retry_interval * factor
+
+
+def login_refused(state: State, timing: Timing, now: datetime, kind: str, *, first: bool) -> State:
+    """`first`: no other login was refused in the same check. `kind`: state.LOGINS."""
+    kinds = tuple(dict.fromkeys((*state.refused_logins, kind)))
+    if not first:
+        return replace(state, refused_logins=kinds)
+    refusals = state.login_refusals + 1
+    return replace(
+        state,
+        login_refusals=refusals,
+        refused_logins=kinds,
+        retry_login_at=now + login_wait(timing, refusals),
+    )
+
+
+def login_accepted(state: State, kind: str) -> State:
+    """The wait ends once every kind of login that was refused works again."""
+    kinds = tuple(refused for refused in state.refused_logins if refused != kind)
+    if kinds:
+        return replace(state, refused_logins=kinds)
+    return replace(state, login_refusals=0, refused_logins=(), retry_login_at=None)
+
+
+def warning_due(state: State, timing: Timing, now: datetime) -> bool:
+    """Whether to warn about a mailbox that has just failed."""
+    last = state.last_mailbox_warning_at
+    return state.status in ("armed", "delivering") and (
+        last is None or now >= last + timing.mailbox_warning_interval
+    )
 
 
 def final_allowed(

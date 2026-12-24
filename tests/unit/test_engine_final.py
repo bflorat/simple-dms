@@ -99,14 +99,14 @@ def test_next_alert():
 
 
 def test_earliest_final():
-    assert engine.earliest_final(armed(), TIMING) == DEADLINE
+    assert engine.earliest_final(armed(), TIMING, START) == DEADLINE
     late = armed(first_alert_at=DEADLINE)
-    assert engine.earliest_final(late, TIMING) == DEADLINE + DAY
+    assert engine.earliest_final(late, TIMING, START) == DEADLINE + DAY
     before_alerts = armed(first_alert_at=None, alerts_sent=())
-    assert engine.earliest_final(before_alerts, TIMING) == DEADLINE
+    assert engine.earliest_final(before_alerts, TIMING, START) == DEADLINE
     short = Timing(alerts=(timedelta(hours=1),))
-    assert engine.earliest_final(before_alerts, short) == DEADLINE + timedelta(hours=23)
-    assert engine.earliest_final(State(), TIMING) is None
+    assert engine.earliest_final(before_alerts, short, START) == DEADLINE + timedelta(hours=23)
+    assert engine.earliest_final(State(), TIMING, START) is None
 
 
 def test_clock_errors():

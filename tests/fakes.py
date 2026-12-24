@@ -37,6 +37,7 @@ class FakeMailbox:
         self.clock = clock
         self.emails = []
         self.error = None
+        self.error_after_login = False
         self.refused_passwords = set()
         self.logins = 0
         self.searches = []
@@ -48,7 +49,7 @@ class FakeMailbox:
     def _login(self):
         self.logins += 1
         if self.error:
-            raise MailboxError(self.error)
+            raise MailboxError(self.error, logged_in=self.error_after_login)
         if self.password in self.refused_passwords:
             raise MailboxLoginRefused("refused")
 
@@ -93,7 +94,7 @@ class FakeTransport:
         self.on_send(to)
         self.test()
         if to in self.errors:
-            raise SendError(self.errors[to])
+            raise SendError(self.errors[to], logged_in=True)
         self.sent.append((to, message_from_bytes(message.as_bytes(), policy=policy.default)))
 
 

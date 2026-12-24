@@ -23,6 +23,10 @@ _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
 class MailboxError(Exception):
     """The mailbox cannot be read. The text is safe to display."""
 
+    def __init__(self, text: str, logged_in: bool = False):
+        super().__init__(text)
+        self.logged_in = logged_in  # the login worked before the failure
+
 
 class MailboxLoginRefused(MailboxError):
     """The mail server refused the login."""
@@ -120,6 +124,7 @@ class ImapMailbox:
     def _session(self) -> Iterator[imaplib.IMAP4_SSL]:
         account = self.config.account
         imap = None
+        logged_in = False
         try:
             imap = imaplib.IMAP4_SSL(
                 account.imap_host,
@@ -133,11 +138,13 @@ class ImapMailbox:
                 raise
             except imaplib.IMAP4.error as error:
                 raise MailboxLoginRefused(self._text(error)) from error
+            logged_in = True
             yield imap
         except _Unexpected as error:
-            raise MailboxError("the mail server sent an unexpected reply") from error
+            text = "the mail server sent an unexpected reply"
+            raise MailboxError(text, logged_in) from error
         except (imaplib.IMAP4.error, OSError) as error:
-            raise MailboxError(self._text(error)) from error
+            raise MailboxError(self._text(error), logged_in) from error
         finally:
             if imap is not None:
                 with suppress(imaplib.IMAP4.error, OSError):

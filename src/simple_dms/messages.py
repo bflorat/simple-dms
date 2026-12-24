@@ -5,6 +5,7 @@ from datetime import datetime
 
 from simple_dms import engine
 from simple_dms.config import Config, Recipient, Timing, format_duration
+from simple_dms.events import clean
 from simple_dms.i18n import Translator, format_time, sent, translator
 from simple_dms.sender import Attachment, Email
 from simple_dms.state import State
@@ -78,6 +79,28 @@ cancelled and the switch is now disarmed. Arm it again when you are ready.
 CONTACTED = sent("These recipients have already received the final message:")
 MAYBE_CONTACTED = sent("These recipients may have received it, because a send was interrupted:")
 NOBODY_CONTACTED = sent("No recipient was contacted.")
+
+WARNING_SUBJECT = sent("The mailbox cannot be read")
+WARNING_BODY = sent(
+    """Hello {name},
+
+simple-dms cannot read the mailbox of the service account. Your final message is on hold, because \
+a proof of life could be waiting there.
+
+Time of the failure: {time}
+Error: {error}
+
+simple-dms will keep trying. If you send a proof of life now, it will be taken into account once \
+the mailbox can be read again.
+"""
+)
+WARNING_LOGIN = sent(
+    """The mail server refused the login. Check the password of the service account. If it has \
+changed, deploy the new one.
+
+Next attempt: {time}
+"""
+)
 
 APPLIED_SUBJECT = sent("New configuration in use")
 APPLIED_BODY = sent(
@@ -210,6 +233,22 @@ def interruption(config: Config, state: State) -> Email:
     if not contacted and not maybe:
         body += "\n" + t(NOBODY_CONTACTED) + "\n"
     return _to_person(config, "interruption", t(INTERRUPTION_SUBJECT), body)
+
+
+def warning(
+    config: Config, error: str, failed_at: datetime, retry_login_at: datetime | None
+) -> Email:
+    """`retry_login_at` is None unless the login was refused."""
+    t = translator(config.person.language)
+    body = t(
+        WARNING_BODY,
+        name=config.person.name,
+        time=_time(config, failed_at),
+        error=clean(error, config.secrets),
+    )
+    if retry_login_at is not None:
+        body += "\n" + t(WARNING_LOGIN, time=_time(config, retry_login_at))
+    return _to_person(config, "warning", t(WARNING_SUBJECT), body)
 
 
 def timing_values(timing: Timing) -> tuple[str, ...]:

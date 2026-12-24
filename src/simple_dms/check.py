@@ -39,7 +39,9 @@ class Checker:
         self.store = StateStore(services.state_dir)
         self.active = ActiveConfiguration(services, self.store, events)
         self.config: Config | None = None
-        self._retry_notification_at: datetime | None = None  # used only before the first arming
+        # Used only before the first arming, when no state can store them.
+        self._retry_notification_at: datetime | None = None
+        self._notification_refusals = 0
 
     @property
     def interval(self) -> timedelta:
@@ -105,8 +107,12 @@ class Checker:
         try:
             transport = self.services.transport(loaded.config.account)
             Sender(loaded.config, transport, self.events).send(email)
-        except SendError:
-            self._retry_notification_at = now + loaded.config.timing.retry_interval
+        except SendError as error:
+            wait = loaded.config.timing.retry_interval
+            if isinstance(error, LoginRefused):
+                self._notification_refusals += 1
+                wait = engine.login_wait(loaded.config.timing, self._notification_refusals)
+            self._retry_notification_at = now + wait
         else:
             self.active.notified()
 
@@ -126,6 +132,9 @@ class _Check:
         self.timing = loaded.config.timing
         self.now = now
         self.code = OK
+        self.refused: set[str] = set()  # kinds of login refused in this check
+        retry_at = state.retry_login_at
+        self.waiting = retry_at is not None and now < retry_at  # no login in this check
         transport = self.services.transport(self.config.account)
         self.sender = Sender(self.config, transport, self.events)
 
@@ -146,6 +155,8 @@ class _Check:
 
     def _read_mailbox(self) -> bool:
         state = self.state
+        if self.waiting:
+            return False
         if state.retry_mailbox_at is not None and self.now < state.retry_mailbox_at:
             return False
         since = self.now - self.timing.mailbox_search_period
@@ -156,14 +167,27 @@ class _Check:
             reading = mailbox.read(state.mailbox_positions, since, self.now)
         except MailboxError as error:
             self.events.record("mailbox_failed", error=str(error))
+            self.code = FAILED
+            self.state = with_error(state, "mailbox", str(error), self.now)
             if isinstance(error, MailboxLoginRefused):
                 self.events.record("login_refused", error=str(error))
-            self.state = with_error(state, "mailbox", str(error), self.now)
-            self._save(retry_mailbox_at=self.now + self.timing.retry_interval)
-            self.code = FAILED
+                self._login_refused("reading")
+            else:
+                if error.logged_in:
+                    self.state = engine.login_accepted(self.state, "reading")
+                self._save(retry_mailbox_at=self.now + self.timing.retry_interval)
+            self._send_warning(str(error))
             return False
+        self.state = engine.login_accepted(state, "reading")
         self._apply(reading)
         return True
+
+    def _login_refused(self, kind: str) -> None:
+        """Saved at once, so that an interruption does not shorten the wait."""
+        first = not self.refused
+        self.refused.add(kind)
+        self.state = engine.login_refused(self.state, self.timing, self.now, kind, first=first)
+        self._save()
 
     def _apply(self, reading: Reading) -> None:
         """Record everything found in a single write."""
@@ -222,6 +246,8 @@ class _Check:
     # Sending
 
     def _can_send(self) -> bool:
+        if self.waiting or "sending" in self.refused:
+            return False
         retry_at = self.state.retry_sending_at
         return retry_at is None or self.now >= retry_at
 
@@ -230,17 +256,30 @@ class _Check:
         try:
             self.sender.send(email)
         except SendError as error:
-            self._sending_failed(str(error))
+            self._sending_failed(error)
             return False
+        self.state = engine.login_accepted(self.state, "sending")
         self.state = with_error(self.state, "sending", None, self.now)
         self.state = replace(self.state, retry_sending_at=None)
         return True
 
-    def _sending_failed(self, error: str) -> None:
+    def _sending_failed(self, error: SendError) -> None:
         self.code = FAILED
-        self.state = with_error(self.state, "sending", error, self.now)
+        self.state = with_error(self.state, "sending", str(error), self.now)
+        if isinstance(error, LoginRefused):
+            self._login_refused("sending")
+            return
+        if error.logged_in:
+            self.state = engine.login_accepted(self.state, "sending")
         retry_at = self.now + self.timing.retry_interval
         self.state = replace(self.state, retry_sending_at=retry_at)
+
+    def _send_warning(self, error: str) -> None:
+        if not engine.warning_due(self.state, self.timing, self.now) or not self._can_send():
+            return
+        retry_at = self.state.retry_login_at if "reading" in self.refused else None
+        if self._send(messages.warning(self.config, error, self.now, retry_at)):
+            self._save(last_mailbox_warning_at=self.now)
 
     def _send_pending(self) -> None:
         state = self.state
@@ -301,7 +340,7 @@ class _Check:
             pending_confirmation_at=None,
             deliveries=tuple(deliveries),
         )
-        failure: str | None = None
+        failure: SendError | None = None
         for index, delivery in enumerate(deliveries):
             if delivery.status == "sent":
                 continue
@@ -315,11 +354,13 @@ class _Check:
             try:
                 self.sender.send(email, attempt=attempt.attempts)
             except SendError as error:
-                failure = str(error)
-                self._save_delivery(index, replace(attempt, status="pending", last_error=failure))
+                failure = error
+                retried = replace(attempt, status="pending", last_error=str(error))
+                self._save_delivery(index, retried)
                 if isinstance(error, LoginRefused):
                     break
             else:
+                self.state = engine.login_accepted(self.state, "sending")
                 accepted_at = self.services.clock()
                 self._save_delivery(
                     index, replace(attempt, status="sent", sent_at=accepted_at, last_error=None)
