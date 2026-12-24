@@ -17,7 +17,7 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import TextIO
 
-from simple_dms import engine, messages, sealed
+from simple_dms import engine, messages, rehearsal, sealed
 from simple_dms.active import (
     ActiveConfiguration,
     Files,
@@ -26,7 +26,14 @@ from simple_dms.active import (
     validate,
 )
 from simple_dms.check import BAD_CONFIGURATION, BAD_STATE, FAILED, LOCKED, OK, Checker
-from simple_dms.config import Config, ConfigError, exposed_files, parse, passphrase_problems
+from simple_dms.config import (
+    Config,
+    ConfigError,
+    Recipient,
+    exposed_files,
+    parse,
+    passphrase_problems,
+)
 from simple_dms.events import EventLog, clean
 from simple_dms.i18n import (
     N_,
@@ -87,6 +94,8 @@ def _parser() -> argparse.ArgumentParser:
     seal = commands.add_parser("seal", help="encrypt the final message")
     seal.add_argument("file", type=Path, metavar="FILE", help="final message, in UTF-8")
     seal.add_argument("--output", type=Path, metavar="PDF", help="default: final.pdf")
+    rehearse = commands.add_parser("rehearse", help="check that recipients can open the message")
+    rehearse.add_argument("--recipient", metavar="ADDRESS", help="default: every recipient")
     commands.add_parser("arm", help="start the countdown")
     commands.add_parser("disarm", help="cancel all pending sends")
     status = commands.add_parser("status", help="show the state of the switch")
@@ -129,6 +138,8 @@ def main(
     except OSError as error:
         text = clean(f"{error.filename or ''} {error.strerror or error}")
         code, lines = FAILED, (command.t(N_("Storage failure: {error}"), error=text),)
+    except (KeyboardInterrupt, EOFError):
+        code, lines = FAILED, ("", command.t(N_("Interrupted.")))
     for line in lines:
         print(line, file=command.stderr)
     return code
@@ -221,12 +232,8 @@ class Command:
         self.refuse_in_the_cluster()
         config = self.load_settings()
         text = self.read_message()
-        fonts = [self.services.config_dir / name for name in config.extra_fonts]
-        try:
-            refused = sealed.refused_characters(text, fonts)
-        except sealed.SealedError as error:
-            raise Stop(FAILED, str(error)) from error
-        if refused:
+        fonts = self.fonts(config)
+        if refused := sealed.refused_characters(text, fonts):
             raise Stop(
                 FAILED,
                 self.t(N_("Recipients would not see these characters correctly:")),
@@ -236,12 +243,7 @@ class Command:
         passphrase = self.ask_secret(self.t(N_("Passphrase of the final message: ")))
         if self.ask_secret(self.t(N_("Type it again: "))) != passphrase:
             raise Stop(FAILED, self.t(N_("The two values are different. Nothing was written.")))
-        if problems := passphrase_problems(passphrase, config, sent_texts()):
-            raise Stop(
-                FAILED,
-                self.t(N_("This passphrase cannot be used:")),
-                *(f"- {self.t.message(problem)}" for problem in problems),
-            )
+        self.check_passphrase(passphrase, config, FAILED)
         pdf = sealed.create_pdf(text, passphrase, fonts)
         if len(pdf) > sealed.MAX_PDF_SIZE:
             raise Stop(
@@ -268,6 +270,78 @@ class Command:
             )
         )
         return OK
+
+    def fonts(self, config: Config) -> list[Path]:
+        fonts = [self.services.config_dir / name for name in config.extra_fonts]
+        try:
+            sealed.refused_characters("", fonts)
+        except sealed.SealedError as error:
+            raise Stop(FAILED, str(error)) from error
+        return fonts
+
+    def check_passphrase(self, passphrase: str, config: Config, code: int) -> None:
+        if problems := passphrase_problems(passphrase, config, sent_texts()):
+            raise Stop(
+                code,
+                self.t(N_("This passphrase cannot be used:")),
+                *(f"- {self.t.message(problem)}" for problem in problems),
+            )
+
+    def rehearse(self) -> int:
+        self.refuse_in_the_cluster()
+        loaded = self.load(recipients_required=False)
+        config = loaded.config
+        recipients = self.chosen_recipients(config)
+        fonts = self.fonts(config)
+        # The computer has no state directory: events are only displayed.
+        events = EventLog(self.services.clock, None, self.stderr, self.stderr, config.secrets)
+        passphrase = self.ask_secret(self.t(N_("Passphrase of the final message: ")))
+        events.add_secrets([passphrase] if passphrase else [])
+        try:
+            self.check_match(loaded, passphrase)
+            self.check_passphrase(passphrase, config, BAD_CONFIGURATION)
+        except Stop:
+            events.record("rehearsal_refused", error="this passphrase cannot be used")
+            raise
+        question = self.t(N_("A test email will be sent to these recipients:"))
+        addresses = "\n".join(f"- {recipient.address}" for recipient in recipients)
+        if not self.confirm(f"{question}\n{addresses}\n"):
+            raise Stop(FAILED, self.t(N_("Nothing was sent.")))
+        code = rehearsal.new_code()
+        # Displayed first, so that an interruption cannot lose a code already sent.
+        self.say(self.t(N_("Code that each recipient must give you: {code}"), code=code))
+        transport = self.services.transport(config.account)
+        result = OK
+        for address, error in rehearsal.send(
+            config, recipients, passphrase, code, transport, events, fonts
+        ):
+            if error is None:
+                self.say(self.t(N_("{address}: sent"), address=address))
+            else:
+                text = N_("{address}: not sent ({error})")
+                self.say(self.t(text, address=address, error=error))
+                result = FAILED
+        return result
+
+    def chosen_recipients(self, config: Config) -> tuple[Recipient, ...]:
+        if not config.recipients:
+            raise Stop(BAD_CONFIGURATION, self.t(N_("No recipient is configured.")))
+        wanted = self.options.recipient
+        if wanted is None:
+            return config.recipients
+        chosen = tuple(r for r in config.recipients if r.address.lower() == wanted.lower())
+        if not chosen:
+            text = N_("{address} is not one of the configured recipients.")
+            raise Stop(BAD_CONFIGURATION, self.t(text, address=clean(wanted)))
+        return chosen
+
+    def check_match(self, loaded: Loaded, passphrase: str) -> None:
+        if passphrase.isascii() and sealed.matches_passphrase(loaded.pdf, loaded.check, passphrase):
+            return
+        text = N_(
+            "This is not the passphrase used to create final.pdf. Correct it, or run again: seal"
+        )
+        raise Stop(BAD_CONFIGURATION, self.t(text))
 
     def load_settings(self) -> Config:
         """config.toml alone, because the encrypted message does not exist yet."""

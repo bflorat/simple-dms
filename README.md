@@ -6,9 +6,8 @@ countdown.
 
 It runs as one small pod in Kubernetes and is controlled only from the command line.
 
-> **Not implemented yet:** recipient rehearsals, dry runs, status by email and translations. All
-> texts are in English for now, whatever `language` says. Until rehearsals exist, check yourself that
-> your recipients can open a PDF protected by the passphrase.
+> **Not implemented yet:** dry runs, status by email and translations. All texts are in English for
+> now, whatever `language` says.
 
 ## How it works
 
@@ -45,11 +44,12 @@ needs a new passphrase, shared again.
 
 | | On your computer | In the pod |
 |---|---|---|
-| **Purpose** | Create the files that Kustomize deploys | Control the running switch |
-| **Commands** | `init`, `seal` | `arm`, `disarm`, `status`, `check` |
+| **Purpose** | Create the files that Kustomize deploys, and test them with your recipients | Control the running switch |
+| **Commands** | `init`, `seal`, `rehearse` | `arm`, `disarm`, `status`, `check` |
 | **Started with** | Podman or Docker, without Kubernetes | `kubectl exec` |
 
-`seal` refuses to run in the pod, because what you type with `kubectl exec` goes through the cluster.
+`seal` and `rehearse` ask for the passphrase, so they refuse to run in the pod: what you type with
+`kubectl exec` goes through the cluster.
 
 ## Installation
 
@@ -104,6 +104,26 @@ The pod is not ready until the switch is armed. This is normal.
 ```bash
 kubectl -n simple-dms exec -it deploy/simple-dms -- simple-dms arm
 ```
+
+### 4. Test with your recipients
+
+Give the passphrase to your recipients, then check that they can open a message protected by it. On
+your computer, from your overlay directory:
+
+```bash
+podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
+  -v "$PWD:/etc/simple-dms" $IMAGE rehearse
+```
+
+The command asks for the passphrase without displaying it, checks that it is the one of `final.pdf`,
+and lists the recipients before contacting them. Add `--recipient sam@example.org` to test only one.
+
+Each recipient receives an email clearly marked as a test, with an encrypted file that contains a
+6-digit code. The command displays the same code. **Ask each recipient for it**: whoever finds it has
+the passphrase and can open the file. The code is not stored, so write it down.
+
+The final message is not sent and the countdown does not change. Repeat this test from time to time,
+for example once a year, and after each change of passphrase.
 
 ## Everyday use
 

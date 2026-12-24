@@ -51,6 +51,24 @@ it:
 )
 NOTE_HEADING = sent("Note from {name}:")
 
+TEST_MARKER = sent("[TEST]")
+REHEARSAL_SUBJECT = sent("Can you open this message?")
+REHEARSAL_BODY = sent(
+    """Hello,
+
+This is a test. {name} is fine and nothing has happened. {name} may one day send you an encrypted \
+message with simple-dms, and wants to check that you can open it. The attached file is only an \
+example.
+"""
+)
+REHEARSAL_CODE = sent(
+    """The file contains a 6-digit code. Reply to this email with the code: your reply goes to \
+{name}.
+
+If you no longer have the passphrase or cannot open the file, tell {name}.
+"""
+)
+
 CONFIRMATION_SUBJECT = sent("Proof of life accepted")
 CONFIRMATION_BODY = sent(
     """Hello {name},
@@ -200,6 +218,25 @@ def final(config: Config, recipient: Recipient, pdf: bytes) -> Email:
         t(FINAL_SUBJECT, name=name) if subject is None else subject,
         t(FINAL_BODY, name=name) + "\n" + _instructions(t, config, recipient),
         attachment=Attachment("message.pdf", pdf),
+    )
+
+
+def rehearsal(config: Config, recipient: Recipient, pdf: bytes) -> Email:
+    t = translator(recipient.language)
+    name = config.person.name
+    body = [
+        t(REHEARSAL_BODY, name=name),
+        _instructions(t, config, recipient),
+        t(REHEARSAL_CODE, name=name),
+    ]
+    return Email(
+        "rehearsal",
+        "recipient",
+        recipient.address,
+        f"{PREFIX} {t(TEST_MARKER)} {t(REHEARSAL_SUBJECT)}",
+        "\n".join(body),
+        reply_to=config.person.address,
+        attachment=Attachment("test.pdf", pdf),
     )
 
 

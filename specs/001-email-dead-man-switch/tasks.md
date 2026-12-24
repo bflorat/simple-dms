@@ -182,15 +182,15 @@ code displayed.
 
 ### Tests for User Story 7
 
-- [ ] T052 [P] [US7] Write tests for code format, the same code for all recipients, a new code for each run, SECRET_2 mismatch, failure for one recipient, and absence of the code from emails to recipients and from logs in `tests/unit/test_rehearsal.py`
-- [ ] T053 [P] [US7] Write tests for the rehearsal email, including `Reply-To`, the test marker and each recipient's own note, in `tests/contract/test_emails_rehearsal.py`
-- [ ] T054 [P] [US7] Write tests for `rehearse` with and without `--recipient`, their confirmation and its refusal, the hidden prompt for SECRET_2, a wrong value, refusal without a terminal or in a pod, displayed code and result for each recipient, exit codes, unchanged state and refusal without recipients in `tests/contract/test_cli_rehearsal.py`
+- [X] T052 [P] [US7] Write tests for code format, the same code for all recipients, a new code for each run, SECRET_2 mismatch, failure for one recipient, and absence of the code from emails to recipients and from logs in `tests/unit/test_rehearsal.py`
+- [X] T053 [P] [US7] Write tests for the rehearsal email, including `Reply-To`, the test marker and each recipient's own note, in `tests/contract/test_emails_rehearsal.py`
+- [X] T054 [P] [US7] Write tests for `rehearse` with and without `--recipient`, their confirmation and its refusal, the hidden prompt for SECRET_2, a wrong value, refusal without a terminal or in a pod, displayed code and result for each recipient, exit codes, unchanged state and refusal without recipients in `tests/contract/test_cli_rehearsal.py`
 
 ### Implementation for User Story 7
 
-- [ ] T055 [P] [US7] Add the rehearsal email to `src/simple_dms/messages.py`
-- [ ] T056 [US7] Implement the recipient rehearsal in `src/simple_dms/rehearsal.py`, reusing `src/simple_dms/sealed.py` (depends on T055)
-- [ ] T057 [US7] Add `rehearse` and its `--recipient` option to `src/simple_dms/cli.py` and document it, including that it runs on the user's computer and asks for SECRET_2, in `README.md` (depends on T056)
+- [X] T055 [P] [US7] Add the rehearsal email to `src/simple_dms/messages.py`
+- [X] T056 [US7] Implement the recipient rehearsal in `src/simple_dms/rehearsal.py`, reusing `src/simple_dms/sealed.py` (depends on T055)
+- [X] T057 [US7] Add `rehearse` and its `--recipient` option to `src/simple_dms/cli.py` and document it, including that it runs on the user's computer and asks for SECRET_2, in `README.md` (depends on T056)
 
 **Checkpoint**: Recipients can be tested at any time
 
