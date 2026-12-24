@@ -46,7 +46,7 @@ from simple_dms.i18n import (
 from simple_dms.kube import SecretWriter
 from simple_dms.loop import repeat
 from simple_dms.mailbox import ImapMailbox, MailboxError
-from simple_dms.sender import SendError, SmtpTransport
+from simple_dms.sender import Email, Sender, SendError, SmtpTransport
 from simple_dms.state import (
     LockTimeout,
     State,
@@ -96,6 +96,8 @@ def _parser() -> argparse.ArgumentParser:
     seal.add_argument("--output", type=Path, metavar="PDF", help="default: final.pdf")
     rehearse = commands.add_parser("rehearse", help="check that recipients can open the message")
     rehearse.add_argument("--recipient", metavar="ADDRESS", help="default: every recipient")
+    dry_run = commands.add_parser("dry-run", help="show the emails that would be sent")
+    dry_run.add_argument("--send", action="store_true", help="also send them to yourself")
     commands.add_parser("arm", help="start the countdown")
     commands.add_parser("disarm", help="cancel all pending sends")
     status = commands.add_parser("status", help="show the state of the switch")
@@ -128,7 +130,7 @@ def main(
         is_terminal,
     )
     try:
-        return getattr(command, options.command)()
+        return getattr(command, options.command.replace("-", "_"))()
     except Stop as stop:
         code, lines = stop.code, stop.lines
     except LockTimeout:
@@ -293,8 +295,8 @@ class Command:
         config = loaded.config
         recipients = self.chosen_recipients(config)
         fonts = self.fonts(config)
-        # The computer has no state directory: events are only displayed.
-        events = EventLog(self.services.clock, None, self.stderr, self.stderr, config.secrets)
+        events = self.displayed_events()
+        events.add_secrets(config.secrets)
         passphrase = self.ask_secret(self.t(N_("Passphrase of the final message: ")))
         events.add_secrets([passphrase] if passphrase else [])
         try:
@@ -503,6 +505,95 @@ class Command:
                 self.events.record("disarmed")
         self.say(self.t(messages.STATUS_TEXTS[state.status]))
         return OK
+
+    # Dry run
+
+    def dry_run(self) -> int:
+        """Never contacts recipients and never writes the state."""
+        loaded = self.active.current() or self.load(recipients_required=False)
+        config = loaded.config
+        self.use_language(config)
+        state, no_dates = self.countdown()
+        if no_dates is not None:
+            self.warn(no_dates)
+        planned = self.planned_emails(loaded, state, no_dates or "")
+        for heading, email in planned:
+            self.show_email(heading, email)
+        if not config.recipients:
+            self.say(self.t(messages.NO_RECIPIENT))
+        if not self.options.send:
+            return OK
+        return self.send_copies(config, planned)
+
+    def countdown(self) -> tuple[State | None, str | None]:
+        """The state if a countdown is running; otherwise, a text to show instead of the dates."""
+        in_the_pod = "KUBERNETES_SERVICE_HOST" in self.environment
+        try:
+            state = self.store.load()
+        except StateMissing:
+            return None, self.t(messages.NO_DATES[None if in_the_pod else "computer"])
+        except StateError:
+            return None, self.t(messages.NO_DATES["damaged"])
+        if state.status != "armed":
+            return None, self.t(messages.NO_DATES[state.status])
+        return state, None
+
+    def planned_emails(
+        self, loaded: Loaded, state: State | None, no_dates: str
+    ) -> list[tuple[str, Email]]:
+        """Each email with a heading, in the order in which they would be sent."""
+        config, t = loaded.config, self.t
+        deadline = state.deadline if state else None
+        earliest = (
+            engine.earliest_final(state, config.timing, self.services.clock()) if state else None
+        )
+
+        def shown(time: datetime | None) -> str:
+            return format_time(time, config.person.timezone) if time else no_dates
+
+        emails = []
+        offsets = sorted(config.timing.alerts, reverse=True)
+        for number, offset in enumerate(offsets, 1):
+            planned = shown(deadline - offset if deadline else None)
+            heading = t(messages.DRY_RUN_ALERT, number=number, count=len(offsets), time=planned)
+            emails.append((heading, messages.alert_with(config, offset, shown(deadline))))
+        for recipient in config.recipients:
+            heading = t(messages.DRY_RUN_FINAL, address=recipient.address, time=shown(earliest))
+            emails.append((heading, messages.final(config, recipient, loaded.pdf)))
+        return emails
+
+    def show_email(self, heading: str, email: Email) -> None:
+        self.say(f"=== {heading}")
+        self.say(self.t(N_("To: {address}"), address=email.to))
+        self.say(self.t(N_("Title: {title}"), title=email.subject))
+        if email.attachment is not None:
+            self.say(self.t(N_("Attachment: {name}"), name=email.attachment.name))
+        self.say()
+        self.say(email.body)
+
+    def send_copies(self, config: Config, planned: list[tuple[str, Email]]) -> int:
+        events = self.events
+        if "KUBERNETES_SERVICE_HOST" not in self.environment:
+            events = self.displayed_events()
+        events.add_secrets(config.secrets)
+        sender = Sender(config, self.services.transport(config.account), events)
+        count, result = 0, OK
+        for heading, email in planned:
+            try:
+                sender.send(messages.dry_run(config, email, heading))
+                count += 1
+            except SendError as error:
+                self.warn(self.t(N_("Emails cannot be sent: {error}"), error=error))
+                result = FAILED
+                if not error.logged_in:
+                    break  # the others would fail too
+        text = N_("Test emails sent to {address}: {count}")
+        self.say(self.t(text, count=count, address=config.person.address))
+        return result
+
+    def displayed_events(self) -> EventLog:
+        """The user's computer has no state directory: events are only displayed."""
+        return EventLog(self.services.clock, None, self.stderr, self.stderr)
 
     # Status
 

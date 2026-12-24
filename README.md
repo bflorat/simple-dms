@@ -6,8 +6,7 @@ countdown.
 
 It runs as one small pod in Kubernetes and is controlled only from the command line.
 
-> **Not implemented yet:** dry runs and translations. All texts are in English for now, whatever
-> `language` says.
+> **Not implemented yet:** translations. All texts are in English for now, whatever `language` says.
 
 ## How it works
 
@@ -47,6 +46,8 @@ needs a new passphrase, shared again.
 | **Purpose** | Create the files that Kustomize deploys, and test them with your recipients | Control the running switch |
 | **Commands** | `init`, `seal`, `rehearse` | `arm`, `disarm`, `status`, `check` |
 | **Started with** | Podman or Docker, without Kubernetes | `kubectl exec` |
+
+`dry-run` works in both places, but only the pod knows the dates.
 
 `seal` and `rehearse` ask for the passphrase, so they refuse to run in the pod: what you type with
 `kubectl exec` goes through the cluster.
@@ -105,7 +106,21 @@ The pod is not ready until the switch is armed. This is normal.
 kubectl -n simple-dms exec -it deploy/simple-dms -- simple-dms arm
 ```
 
-### 4. Test with your recipients
+### 4. Check the emails
+
+Display every alert and each recipient's final email, with their dates:
+
+```bash
+kubectl -n simple-dms exec deploy/simple-dms -- simple-dms dry-run
+```
+
+Add `--send` to also receive them yourself, marked as a test and with the encrypted message.
+Recipients are never contacted, and the countdown does not change.
+
+Before deploying, you can run `dry-run` on your computer in the same way as `init`. It then shows
+"No dates" instead of the dates, because the countdown exists only in the pod.
+
+### 5. Test with your recipients
 
 Give the passphrase to your recipients, then check that they can open a message protected by it. On
 your computer, from your overlay directory:

@@ -1,7 +1,8 @@
 """Content of every email. Rules: contracts/emails.md."""
 
 import re
-from datetime import datetime
+from dataclasses import replace
+from datetime import datetime, timedelta
 
 from simple_dms import engine
 from simple_dms.config import Config, Recipient, Timing, format_duration
@@ -68,6 +69,21 @@ REHEARSAL_CODE = sent(
 If you no longer have the passphrase or cannot open the file, tell {name}.
 """
 )
+
+DRY_RUN_NOTICE = sent(
+    "You asked for this copy with the dry-run command. The countdown has not changed."
+)
+DRY_RUN_ALERT = sent("Alert {number} of {count}, planned: {time}")
+DRY_RUN_FINAL = sent("Final email to {address}, at the earliest: {time}")
+NO_DATES = {
+    None: sent("No dates: the switch has never been armed, or its state was lost."),
+    "computer": sent("No dates: they are known only in the pod."),
+    "damaged": sent("No dates: the stored state cannot be used."),
+    "disarmed": sent("No dates: the switch is disarmed."),
+    "delivering": sent("No dates: the final message is being sent."),
+    "delivered": sent("No dates: the final message was sent to every recipient."),
+    "failed": sent("No dates: the switch has failed."),
+}
 
 CONFIRMATION_SUBJECT = sent("Proof of life accepted")
 CONFIRMATION_BODY = sent(
@@ -211,9 +227,14 @@ def _time(config: Config, time: datetime | None) -> str:
 
 
 def alert(config: Config, state: State, now: datetime) -> Email:
-    t = translator(config.person.language)
     assert state.deadline is not None  # noqa: S101 - guaranteed by the validation of the state
-    remaining = t.duration(state.deadline - now)
+    return alert_with(config, state.deadline - now, _time(config, state.deadline))
+
+
+def alert_with(config: Config, time_left: timedelta, deadline: str) -> Email:
+    """`deadline` is already a text: a dry run may have no date to show."""
+    t = translator(config.person.language)
+    remaining = t.duration(time_left)
     title = t(ALERT_SUBJECT, remaining=remaining)
     # Every word of the proof-of-life title, so that a reply is a proof of life.
     expected = re.findall(r"\w+(?:-\w+)*", config.proof_subject)
@@ -223,7 +244,7 @@ def alert(config: Config, state: State, now: datetime) -> Email:
         ALERT_BODY,
         name=config.person.name,
         remaining=remaining,
-        deadline=_time(config, state.deadline),
+        deadline=deadline,
         service=config.account.address,
         title=config.proof_subject,
     )
@@ -268,6 +289,16 @@ def rehearsal(config: Config, recipient: Recipient, pdf: bytes) -> Email:
         reply_to=config.person.address,
         attachment=Attachment("test.pdf", pdf),
     )
+
+
+def dry_run(config: Config, email: Email, heading: str) -> Email:
+    """A copy for the monitored person, whoever the email is for."""
+    t = translator(config.person.language)
+    marker = t(TEST_MARKER)
+    title = email.subject.removeprefix(f"{PREFIX} ")
+    body = f"{marker} {t(DRY_RUN_NOTICE)}\n{heading}\n\n{email.body}"
+    copy = _to_person(config, "dry_run", f"{marker} {title}", body)
+    return replace(copy, attachment=email.attachment)
 
 
 def confirmation(config: Config, state: State, received_at: datetime) -> Email:
