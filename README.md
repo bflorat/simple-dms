@@ -6,7 +6,7 @@ countdown.
 
 It runs as one small pod in Kubernetes and is controlled only from the command line.
 
-> **Translations:** the 17 languages other than English have not been reviewed by fluent speakers yet,
+> **Translations:** except for English and French, they have not been reviewed by fluent speakers yet,
 > see [REVIEWS.md](src/simple_dms/locales/REVIEWS.md).
 
 ## How it works

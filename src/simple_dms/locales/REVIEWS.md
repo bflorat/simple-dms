@@ -17,7 +17,7 @@ a name or a pseudonym that the reviewer agrees to publish.
 
 | Code | Language | Reviewer | Date | Result |
 |------|----------|----------|------|--------|
-| `fr` | French | | | Not reviewed |
+| `fr` | French | Project author | 2026-12-24 | Approved |
 | `es` | Spanish | | | Not reviewed |
 | `de` | German | | | Not reviewed |
 | `it` | Italian | | | Not reviewed |

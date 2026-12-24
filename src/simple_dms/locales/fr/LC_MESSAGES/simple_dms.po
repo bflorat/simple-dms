@@ -61,7 +61,7 @@ msgid "as soon as it is needed"
 msgstr "dès que nécessaire"
 
 msgid "Email dead man's switch"
-msgstr "Interrupteur d'homme mort par email"
+msgstr "Dead man's switch par email"
 
 msgid "show the version"
 msgstr "afficher la version"
@@ -97,7 +97,7 @@ msgid "cancel all pending sends"
 msgstr "annuler tous les envois en attente"
 
 msgid "show the state of the switch"
-msgstr "afficher l'état de l'interrupteur"
+msgstr "afficher l'état du dead man's switch"
 
 msgid "machine-readable output"
 msgstr "sortie lisible par une machine"
@@ -284,8 +284,8 @@ msgid ""
 "No state is stored: the switch has never been armed, or its state was lost. To create it, run: "
 "simple-dms arm"
 msgstr ""
-"Aucun état n'est enregistré : l'interrupteur n'a jamais été armé, ou son état a été perdu. Pour "
-"le créer, lancez : simple-dms arm"
+"Aucun état n'est enregistré : le dead man's switch n'a jamais été armé, ou son état a été perdu. "
+"Pour le créer, lancez : simple-dms arm"
 
 msgid "The configuration is valid."
 msgstr "La configuration est valide."
@@ -605,7 +605,7 @@ msgid "Final email to {address}, at the earliest: {time}"
 msgstr "Email final à {address}, au plus tôt : {time}"
 
 msgid "No dates: the switch has never been armed, or its state was lost."
-msgstr "Pas de dates : l'interrupteur n'a jamais été armé, ou son état a été perdu."
+msgstr "Pas de dates : le dead man's switch n'a jamais été armé, ou son état a été perdu."
 
 msgid "No dates: they are known only in the pod."
 msgstr "Pas de dates : elles ne sont connues que dans le pod."
@@ -614,7 +614,7 @@ msgid "No dates: the stored state cannot be used."
 msgstr "Pas de dates : l'état enregistré est inutilisable."
 
 msgid "No dates: the switch is disarmed."
-msgstr "Pas de dates : l'interrupteur est désarmé."
+msgstr "Pas de dates : le dead man's switch est désarmé."
 
 msgid "No dates: the final message is being sent."
 msgstr "Pas de dates : le message final est en cours d'envoi."
@@ -623,7 +623,7 @@ msgid "No dates: the final message was sent to every recipient."
 msgstr "Pas de dates : le message final a été envoyé à tous les destinataires."
 
 msgid "No dates: the switch has failed."
-msgstr "Pas de dates : l'interrupteur est en échec."
+msgstr "Pas de dates : le dead man's switch est en échec."
 
 msgid "Proof of life accepted"
 msgstr "Preuve de vie acceptée"
@@ -669,7 +669,7 @@ msgstr ""
 "Bonjour {name},\n"
 "\n"
 "Votre preuve de vie est arrivée pendant l'envoi de votre message final. Les emails restants ont "
-"été annulés et l'interrupteur est maintenant désarmé. Armez-le de nouveau quand vous le "
+"été annulés et le dead man's switch est maintenant désarmé. Armez-le de nouveau quand vous le "
 "souhaitez.\n"
 
 msgid "These recipients have already received the final message:"
@@ -747,7 +747,7 @@ msgid "Durations now in effect:"
 msgstr "Durées maintenant appliquées :"
 
 msgid "No recipient is configured. At least one is needed to arm the switch."
-msgstr "Aucun destinataire n'est configuré. Il en faut au moins un pour armer l'interrupteur."
+msgstr "Aucun destinataire n'est configuré. Il en faut au moins un pour armer le dead man's switch."
 
 msgid "Configuration error"
 msgstr "Erreur de configuration"
@@ -771,10 +771,10 @@ msgid ""
 " you disarm the switch.\n"
 msgstr ""
 "Tous les destinataires ont été supprimés. Les destinataires précédents recevront quand même le "
-"message final, sauf si vous désarmez l'interrupteur.\n"
+"message final, sauf si vous désarmez le dead man's switch.\n"
 
 msgid "The switch has failed"
-msgstr "L'interrupteur est en échec"
+msgstr "Le dead man's switch est en échec"
 
 #, python-brace-format
 msgid ""
@@ -791,9 +791,9 @@ msgid ""
 msgstr ""
 "Bonjour {name},\n"
 "\n"
-"Le serveur de messagerie a refusé la connexion avec votre nouvelle configuration. L'interrupteur "
-"est en échec et ne fait plus rien : vous ne recevrez aucune alerte, et votre message final ne "
-"sera pas envoyé.\n"
+"Le serveur de messagerie a refusé la connexion avec votre nouvelle configuration. Le dead man's "
+"switch est en échec et ne fait plus rien : vous ne recevrez aucune alerte, et votre message final"
+" ne sera pas envoyé.\n"
 "\n"
 "Vérifiez l'identifiant et le mot de passe du compte de service, puis déployez la configuration "
 "corrigée. S'ils étaient déjà corrects, lancez cette commande quand le serveur de messagerie les "
@@ -802,13 +802,13 @@ msgstr ""
 "Cet email est le seul au sujet de ce problème.\n"
 
 msgid "The switch has never been armed."
-msgstr "L'interrupteur n'a jamais été armé."
+msgstr "Le dead man's switch n'a jamais été armé."
 
 msgid "The switch is disarmed."
-msgstr "L'interrupteur est désarmé."
+msgstr "Le dead man's switch est désarmé."
 
 msgid "The switch is armed."
-msgstr "L'interrupteur est armé."
+msgstr "Le dead man's switch est armé."
 
 msgid "The final message is being sent."
 msgstr "Le message final est en cours d'envoi."
@@ -817,7 +817,7 @@ msgid "The final message was sent to every recipient."
 msgstr "Le message final a été envoyé à tous les destinataires."
 
 msgid "The switch has failed and does nothing more."
-msgstr "L'interrupteur est en échec et ne fait plus rien."
+msgstr "Le dead man's switch est en échec et ne fait plus rien."
 
 #, python-brace-format
 msgid "Time remaining: {remaining}"
@@ -858,7 +858,7 @@ msgid "The latest configuration was rejected."
 msgstr "La dernière configuration a été rejetée."
 
 msgid "Status of the switch"
-msgstr "État de l'interrupteur"
+msgstr "État du dead man's switch"
 
 #, python-brace-format
 msgid ""
@@ -885,7 +885,7 @@ msgid ""
 "emails were cancelled and the switch is now disarmed.\n"
 msgstr ""
 "Votre message final était en cours d'envoi, votre demande a donc compté comme une preuve de vie :"
-" les emails restants ont été annulés et l'interrupteur est maintenant désarmé.\n"
+" les emails restants ont été annulés et le dead man's switch est maintenant désarmé.\n"
 
 #, python-brace-format
 msgid ""
