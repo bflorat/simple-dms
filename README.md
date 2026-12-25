@@ -353,8 +353,8 @@ SMTP servers. The design is documented in `specs/001-email-dead-man-switch/`.
 
 ## Licenses
 
-simple-dms is distributed under the GNU Affero General Public License, version 3 only, see
-[LICENSE](LICENSE).
+simple-dms is distributed under the GNU Affero General Public License, version 3 or (at your option)
+any later version, see [LICENSE](LICENSE).
 
 The bundled Noto Sans font is distributed under the SIL Open Font License, see
 `src/simple_dms/fonts/OFL.txt`.

@@ -3,7 +3,7 @@ name = "simple-dms"
 version = "1.1.0"
 description = "Email dead man's switch"
 readme = "README.md"
-license = "AGPL-3.0-only"
+license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
