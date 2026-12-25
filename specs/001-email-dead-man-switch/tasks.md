@@ -251,6 +251,7 @@ deadline has not moved.
 - [X] T074 Close every remaining coverage gap or justify it next to the code in `src/simple_dms/`, then review the code against every principle in `.specify/memory/constitution.md` and correct any deviation
 - [ ] T075 **Human task**: complete the real-mail validation in `specs/001-email-dead-man-switch/quickstart.md` with addresses you own, including opening `message.pdf` on a computer and a phone, and time the setup from `init` to `arm` with an existing service account to verify SC-005 (under 15 minutes)
 - [ ] T076 **Human task**: have ten non-technical testers open a final message, and record the results for SC-004 in `specs/001-email-dead-man-switch/quickstart.md`
+- [X] T077 Fix the two problems found by T075: warn in `arm` and `status` when no junk folder is recognized (FR-062), and replace the previous configuration error when the switch fails, in `src/simple_dms/{mailbox,cli,active}.py`, with tests, translations and documentation
 
 ---
 
@@ -302,4 +303,4 @@ Task: "Tests for the final email in tests/contract/test_emails_final.py"
 2. **Safe daily use**: US3 and US4 (T046 to T051), before entrusting it with a real message.
 3. **Recipient tests and status by email**: US7 and US8 (T052 to T061).
 4. **Dry run and languages**: rest of US5, then US6 (T062 to T070).
-5. **Release**: Polish (T071 to T076), including the human tasks.
+5. **Release**: Polish (T071 to T077), including the human tasks.

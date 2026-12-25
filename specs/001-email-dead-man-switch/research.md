@@ -181,6 +181,10 @@ A connection failure is different: the email has not been examined, so it is rea
 provider's limits. The search goes further back after a long interruption because a proof of life
 missed there could cause a wrongful final send. The junk folder is read for the same reason.
 
+It is recognized only by the `\Junk` attribute of RFC 6154, never by its name, which depends on the
+provider and language. Some servers do not send this attribute. `arm` then lists the other folders
+and `status` repeats the warning, so that the user adds the right one to `folders` (FR-062).
+
 The sender is checked by the tool, not by the server's search, so that every rejected email can be
 logged with its reason. The mailbox is dedicated, so few unrelated emails are expected, and only
 their headers are downloaded.

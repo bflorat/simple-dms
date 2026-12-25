@@ -60,6 +60,14 @@ msgstr "den sidste e-mail er sendt til alle modtagere"
 msgid "as soon as it is needed"
 msgstr "så snart det er nødvendigt"
 
+msgid ""
+"Warning: only INBOX is read, because the mail server does not identify its junk folder. A proof "
+"of life classified as spam would be missed. Add that folder to service_account.folders."
+msgstr ""
+"Advarsel: Kun INBOX læses, fordi mailserveren ikke angiver, hvilken mappe der er til spam. Et "
+"livstegn, der klassificeres som spam, ville blive overset. Tilføj den mappe til "
+"service_account.folders."
+
 msgid "Email dead man's switch"
 msgstr "Dødmandsknap via e-mail"
 
@@ -243,6 +251,9 @@ msgid ""
 msgstr ""
 "Advarsel: Den første advarsel kommer så sent, at det mindste varsel udskyder den sidste e-mail "
 "til efter fristen."
+
+msgid "Other folders of this mailbox:"
+msgstr "Andre mapper i postkassen:"
 
 msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
 msgstr "Der er ikke gemt nogen tilstand. Det er normalt første gang. Ellers er tilstanden gået tabt."

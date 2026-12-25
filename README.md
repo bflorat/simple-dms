@@ -58,8 +58,11 @@ not been tested with each of them. For any provider:
 
 - Nothing must stop when you do: consider who pays for the mailbox, its domain name and the cluster,
   and until when.
-- Do not create filters that move or delete received emails. simple-dms reads the inbox and the junk
-  folder. Add any other folder to `folders`.
+- Do not create filters that move or delete received emails. simple-dms reads the inbox, and the junk
+  folder if the mail server identifies it. Otherwise, `arm` and `status` warn you, and `arm` lists the
+  other folders: add the junk folder to `folders`, with any other that can receive emails. If one of
+  them is later deleted or renamed, the mailbox can no longer be read and the final email stays on
+  hold.
 - Each check logs in to the mailbox, 288 times a day with the default `check_interval` of 5 minutes.
   If the provider limits logins, increase it, for example to `"15m"`, and adapt the
   [readiness probe](#monitoring).
@@ -337,9 +340,9 @@ each `.po` file, remove their `fuzzy` marks, then compile:
 
 ```bash
 cd src/simple_dms
-uv run pybabel extract -k N_ -k E_ -k sent -k sent_plural:1,2 --no-location \
+uv run pybabel extract -w 100 -k N_ -k E_ -k sent -k sent_plural:1,2 --no-location \
   -o locales/simple_dms.pot .
-uv run pybabel update -D simple_dms -i locales/simple_dms.pot -d locales
+uv run pybabel update -w 100 -D simple_dms -i locales/simple_dms.pot -d locales
 uv run pybabel compile -D simple_dms -d locales
 ```
 

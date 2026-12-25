@@ -222,6 +222,24 @@ def test_refused_logins_are_shown(world):
     assert "2027-01-01T13:10:00+01:00" in text
 
 
+@pytest.mark.parametrize(
+    ("folders", "warned"), [(("INBOX",), True), (("INBOX", "Spam"), False), (("Spam",), False)]
+)
+def test_a_junk_folder_that_is_not_read(world, folders, warned):
+    world.mailbox.read_folders = folders
+    world.arm()
+    code, text = status(world)
+    assert code == 0
+    assert ("junk folder" in text) == warned
+
+
+def test_the_junk_folder_warning_follows_the_latest_reading(world):
+    world.arm()
+    world.mailbox.read_folders = ("INBOX", "Spam")
+    world.check(minutes=5)
+    assert "junk folder" not in status(world)[1]
+
+
 # --- disarm ---------------------------------------------------------------------------------------
 
 

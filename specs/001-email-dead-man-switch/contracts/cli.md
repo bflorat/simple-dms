@@ -102,8 +102,13 @@ is configured. `status` says so too.
 - the state directory is not writable;
 - a configuration or state file is accessible to users outside its owner and group.
 
-It warns, without refusing, if the first alert is so late that the minimum notice would delay the
-final email beyond the deadline.
+It warns, without refusing:
+
+- if the first alert is so late that the minimum notice would delay the final email beyond the
+  deadline;
+- if only `INBOX` is read, because the mail server does not identify its junk folder. It then lists
+  the other folders, to add the right one to `folders`. `status` repeats this warning, without the
+  list.
 
 ## `status --json`
 

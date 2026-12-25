@@ -127,6 +127,34 @@ def test_the_junk_folder_is_added(server, connect):
     assert set(reading.positions) == {"INBOX", "Courrier ind&AOk-sirable"}
 
 
+def test_the_folders_that_are_not_read_are_listed(server, connect):
+    server.folders["Courrier ind&AOk-sirable"] = Folder(attributes="\\HasNoChildren \\UnMarked")
+    server.folders["R&-D"] = Folder()
+    server.folders['Say "a\\b"'] = Folder()
+    server.folders["Archives"] = Folder()
+    server.folders["Parent"] = Folder(attributes="\\Noselect")
+    server.folders["Gone"] = Folder(attributes="\\NonExistent")
+    server.folders["Bad &AAc- name"] = Folder()
+    server.folders["Bad &!!!- name"] = Folder()
+    server.folders["Bad &2AA- name"] = Folder()
+    server.folders[f"About {SECRET_1}"] = Folder()
+    mailbox = connect(service_account__folders=["INBOX", "Archives"])
+    assert mailbox.other_folders == ()
+    assert set(mailbox.latest()) == {"INBOX", "Archives"}
+    names = ("Courrier indésirable", "R&D", 'Say "a\\b"')
+    assert mailbox.other_folders == names
+    # The names shown can be copied to the configuration.
+    assert len(connect(service_account__folders=list(names)).latest()) == 3
+
+
+def test_a_folder_described_incorrectly_is_ignored(server, connect):
+    server.folders["Strange"] = Folder(attributes="\\Junk) (")
+    server.folders["Spam"] = Folder()
+    mailbox = connect()
+    assert set(mailbox.latest()) == {"INBOX"}
+    assert mailbox.other_folders == ("Spam",)
+
+
 def test_a_folder_is_read_once(server, connect):
     server.folders["Junk"] = Folder(attributes="\\Junk")
     server.deliver(email(), START, folder="Junk")

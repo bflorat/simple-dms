@@ -53,6 +53,7 @@ _SUCCESS = {
 }
 EMAIL_TYPES = (*_SUCCESS, "interruption", "config_applied", "config_error", "dry_run")
 MAX_TEXT = 300
+REDACTED = "[redacted]"
 REPEAT_AFTER = timedelta(days=1)
 
 
@@ -67,7 +68,7 @@ def clean(text: str, secrets: Iterable[str] = ()) -> str:
     # The longest first: one secret can contain another.
     for secret in sorted(secrets, key=len, reverse=True):
         letters = "".join(unicodedata.normalize("NFKC", secret).split())
-        text = re.sub(r"\s*".join(map(re.escape, letters)), "[redacted]", text, flags=re.I)
+        text = re.sub(r"\s*".join(map(re.escape, letters)), REDACTED, text, flags=re.I)
     text = " ".join(text.split())
     return text if len(text) <= MAX_TEXT else text[: MAX_TEXT - 1] + "…"
 

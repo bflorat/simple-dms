@@ -483,6 +483,9 @@ command, and verify that the deadline has not moved.
   If this email fails, it MUST be retried until it is sent or the switch is armed again.
 - **FR-010**: The system MUST read the mailbox successfully in the same check before sending the
   final email.
+- **FR-062**: Arming and the status command MUST warn the user if only the inbox is read because the
+  mail server does not identify its junk folder. Arming MUST also list the other folders of the
+  mailbox. The warning MUST NOT prevent arming, and MUST end once another folder is read.
 
 **Alerts and warnings**
 

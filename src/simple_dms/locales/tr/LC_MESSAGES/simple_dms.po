@@ -60,6 +60,14 @@ msgstr "son e-posta bütün alıcılara gönderildi"
 msgid "as soon as it is needed"
 msgstr "gerektiği anda"
 
+msgid ""
+"Warning: only INBOX is read, because the mail server does not identify its junk folder. A proof "
+"of life classified as spam would be missed. Add that folder to service_account.folders."
+msgstr ""
+"Uyarı: yalnızca INBOX okunuyor, çünkü e-posta sunucusu istenmeyen posta klasörünü belirtmiyor. "
+"İstenmeyen posta sayılan bir yaşam kanıtı gözden kaçar. Bu klasörü service_account.folders "
+"ayarına ekleyin."
+
 msgid "Email dead man's switch"
 msgstr "E-posta ile çalışan ölü adam anahtarı"
 
@@ -243,6 +251,9 @@ msgid ""
 msgstr ""
 "Uyarı: ilk uyarı o kadar geç ki en kısa bildirim süresi son e-postayı son tarihten sonraya "
 "erteliyor."
+
+msgid "Other folders of this mailbox:"
+msgstr "Bu posta kutusundaki diğer klasörler:"
 
 msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
 msgstr "Kayıtlı durum yok. İlk seferde bu normaldir. Aksi hâlde durum kaybolmuştur."

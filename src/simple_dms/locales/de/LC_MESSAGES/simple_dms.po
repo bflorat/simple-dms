@@ -60,6 +60,14 @@ msgstr "die letzte E-Mail wurde an alle Empfänger gesendet"
 msgid "as soon as it is needed"
 msgstr "sobald es nötig ist"
 
+msgid ""
+"Warning: only INBOX is read, because the mail server does not identify its junk folder. A proof "
+"of life classified as spam would be missed. Add that folder to service_account.folders."
+msgstr ""
+"Warnung: Nur INBOX wird gelesen, weil der Mailserver seinen Spamordner nicht kennzeichnet. Ein "
+"als Spam eingestuftes Lebenszeichen würde übersehen. Fügen Sie diesen Ordner zu "
+"service_account.folders hinzu."
+
 msgid "Email dead man's switch"
 msgstr "Totmannschalter per E-Mail"
 
@@ -243,6 +251,9 @@ msgid ""
 msgstr ""
 "Warnung: Die erste Warnung kommt so spät, dass die Mindestvorwarnzeit die letzte E-Mail über die "
 "Frist hinaus verzögert."
+
+msgid "Other folders of this mailbox:"
+msgstr "Weitere Ordner in diesem Postfach:"
 
 msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
 msgstr ""

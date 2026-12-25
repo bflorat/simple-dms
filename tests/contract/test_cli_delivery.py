@@ -238,6 +238,7 @@ def test_an_extra_font_is_relative_to_the_configuration(world, message):
 
 
 def test_the_first_arming(world):
+    world.mailbox.read_folders = ("INBOX", "Junk")
     world.deploy()
     code, out, err = world.run("arm", answers=["y"])
     assert (code, err) == (0, "")
@@ -358,6 +359,30 @@ def test_arm_warns_about_a_late_first_alert(world):
     assert code == 0
     assert "2027-01-16T12:00:00+01:00" in out + err
     assert "2027-01-15T13:00:00+01:00" in out + err
+
+
+def test_arm_warns_if_no_junk_folder_is_read(world):
+    world.deploy()
+    world.mailbox.other_folders = ("Spam", "Archives")
+    code, _, err = world.run("arm", answers=["y"])
+    assert code == 0
+    assert "junk folder" in err
+    assert "service_account.folders" in err
+    assert err.splitlines()[-2:] == ["- Spam", "- Archives"]
+
+
+def test_arm_does_not_list_folders_that_do_not_exist(world):
+    world.deploy()
+    _, _, err = world.run("arm", answers=["y"])
+    assert "junk folder" in err
+    assert "Other folders" not in err
+
+
+def test_arm_does_not_warn_if_another_folder_is_read(world):
+    world.deploy()
+    world.mailbox.read_folders = ("INBOX", "Spam")
+    world.mailbox.other_folders = ("Archives",)
+    assert world.run("arm", answers=["y"])[2] == ""
 
 
 def test_arm_continues_if_the_copy_cannot_be_saved(world):

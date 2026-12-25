@@ -122,7 +122,8 @@ When the user's files differ from `active_digest`:
 
 **Failed switch**: the status becomes `failed` when the mail server refuses the login of new files,
 or when neither K8S_1 nor K8S_2 provides usable files. The tool writes `status`, `status_reason`,
-`status_before_failure` and `failed_files_digest` in a single write, then logs `switch_failed`.
+`status_before_failure`, `failed_files_digest` and the `config` entry of `last_errors`, with the same
+reason, in a single write, then logs `switch_failed`.
 After a refused login, it also tries once to send the error email using the previous configuration,
 and never retries it: `notified_digest` is set even if sending fails. When no files are usable, no
 email can be sent.
@@ -141,8 +142,8 @@ differ, the tool validates them once, including the login:
   the countdown;
 - if the server cannot be reached, the status stays `failed` and the tool tries again after the
   retry interval;
-- otherwise, the status stays `failed`, `failed_files_digest` and `status_reason` are updated, and
-  the error is logged. No new email is sent, even after another refused login.
+- otherwise, the status stays `failed`, `failed_files_digest`, `status_reason` and the `config` entry
+  of `last_errors` are updated, and the error is logged. No new email is sent, even after another refused login.
 
 `arm` also leaves `failed` if all its tests succeed. `disarm` only changes `status_before_failure`
 to `disarmed`.

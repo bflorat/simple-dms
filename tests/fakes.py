@@ -41,6 +41,8 @@ class FakeMailbox:
         self.refused_passwords = set()
         self.logins = 0
         self.searches = []
+        self.read_folders = ("INBOX",)
+        self.other_folders = ()
 
     def __call__(self, config):
         self.password = config.account.password
@@ -62,11 +64,14 @@ class FakeMailbox:
         self.searches.append(since)
         last = positions["INBOX"].uid if "INBOX" in positions else 0
         found = tuple(email for email in self.emails if email.uid > last)
-        return Reading({"INBOX": Position(1, len(self.emails))}, found)
+        return Reading(self._positions(), found)
 
     def latest(self):
         self._login()
-        return {"INBOX": Position(1, len(self.emails))}
+        return self._positions()
+
+    def _positions(self):
+        return {name: Position(1, len(self.emails)) for name in self.read_folders}
 
 
 class FakeTransport:

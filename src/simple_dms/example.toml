@@ -10,7 +10,7 @@ imap_port = 993
 smtp_host = "smtp.example.org"
 smtp_port = 465
 smtp_security = "tls"            # "tls" (usually port 465) or "starttls" (usually port 587)
-folders = ["INBOX"]              # the junk folder is added automatically
+folders = ["INBOX"]              # the junk folder is added if recognized; "arm" says if it is not
 
 [monitored_person]
 name = "Alex"

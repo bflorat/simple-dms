@@ -60,6 +60,14 @@ msgstr "poslední e-mail byl odeslán všem příjemcům"
 msgid "as soon as it is needed"
 msgstr "jakmile to bude potřeba"
 
+msgid ""
+"Warning: only INBOX is read, because the mail server does not identify its junk folder. A proof "
+"of life classified as spam would be missed. Add that folder to service_account.folders."
+msgstr ""
+"Upozornění: čte se pouze složka INBOX, protože poštovní server neoznačuje složku se spamem. "
+"Známka života zařazená mezi spam by zůstala nepovšimnuta. Přidejte tuto složku do "
+"service_account.folders."
+
 msgid "Email dead man's switch"
 msgstr "E-mailový spínač mrtvého muže"
 
@@ -243,6 +251,9 @@ msgid ""
 msgstr ""
 "Upozornění: první výstraha přichází tak pozdě, že minimální předstih odkládá poslední e-mail až "
 "za lhůtu."
+
+msgid "Other folders of this mailbox:"
+msgstr "Další složky v této schránce:"
 
 msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
 msgstr "Není uložen žádný stav. Poprvé je to normální. Jinak se stav ztratil."

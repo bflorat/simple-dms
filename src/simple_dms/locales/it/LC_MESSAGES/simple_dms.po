@@ -60,6 +60,14 @@ msgstr "l'email finale è stata inviata a tutti i destinatari"
 msgid "as soon as it is needed"
 msgstr "appena necessario"
 
+msgid ""
+"Warning: only INBOX is read, because the mail server does not identify its junk folder. A proof "
+"of life classified as spam would be missed. Add that folder to service_account.folders."
+msgstr ""
+"Attenzione: viene letta solo INBOX, perché il server di posta non identifica la cartella della "
+"posta indesiderata. Una prova di vita classificata come spam passerebbe inosservata. Aggiunga "
+"quella cartella a service_account.folders."
+
 msgid "Email dead man's switch"
 msgstr "Interruttore dell'uomo morto via email"
 
@@ -243,6 +251,9 @@ msgid ""
 msgstr ""
 "Attenzione: il primo avviso è così tardivo che il preavviso minimo ritarda l'email finale oltre "
 "la scadenza."
+
+msgid "Other folders of this mailbox:"
+msgstr "Altre cartelle di questa casella di posta:"
 
 msgid "No state is stored. This is normal the first time. Otherwise, the state was lost."
 msgstr "Nessuno stato è salvato. È normale la prima volta. Altrimenti, lo stato è andato perso."

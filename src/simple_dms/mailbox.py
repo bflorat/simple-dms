@@ -11,7 +11,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Protocol
 
 from simple_dms.config import Config
-from simple_dms.events import clean
+from simple_dms.events import REDACTED, clean
 from simple_dms.i18n import N_
 from simple_dms.proof import Rejected, check_body, check_headers, identifier
 from simple_dms.state import Position
@@ -63,6 +63,9 @@ class Mailbox(Protocol):
 
     def latest(self) -> dict[str, Position]: ...
 
+    @property
+    def other_folders(self) -> tuple[str, ...]: ...
+
 
 def _encode_folder(name: str) -> str:
     """Modified UTF-7, the encoding of IMAP folder names (RFC 3501, 5.1.3)."""
@@ -74,6 +77,19 @@ def _encode_folder(name: str) -> str:
         return "&" + data.rstrip("=").replace("/", ",") + "-"
 
     return re.sub(r"&|[^ -~]+", encode, name)
+
+
+def _decode_folder(name: str) -> str:
+    """The opposite of _encode_folder. Raises ValueError if the name is wrongly encoded."""
+
+    def decode(match: re.Match[str]) -> str:
+        if not match[1]:
+            return "&"
+        data = match[1].replace(",", "/")
+        padding = "=" * (-len(data) % 4)
+        return base64.b64decode(data + padding, validate=True).decode("utf-16-be")
+
+    return re.sub(r"&([^-]*)-", decode, name)
 
 
 def _quote(name: str) -> str:
@@ -91,6 +107,7 @@ class ImapMailbox:
         self.config = config
         self.context = context or ssl.create_default_context()
         self.timeout = timeout
+        self.other_folders: tuple[str, ...] = ()  # not read; known after the first access
 
     def read(self, positions: dict[str, Position], since: datetime, now: datetime) -> Reading:
         """Examine the emails received after `positions`, going back to `since` at most."""
@@ -170,18 +187,36 @@ class ImapMailbox:
     def _folders(self, imap: imaplib.IMAP4_SSL) -> list[str]:
         """Configured folders, and the junk folder if the server declares it."""
         names = [_encode_folder(name) for name in self.config.account.folders]
+        selectable = []
         for line in self._ask(imap.list()):
             match = isinstance(line, bytes) and re.fullmatch(
                 rb'\(([^)]*)\) (?:"(?:[^"\\]|\\.)*"|NIL) (?:"((?:[^"\\]|\\.)*)"|([^\s"]+))', line
             )
-            if match and b"\\junk" in match[1].lower().split():
-                raw = match[3] or re.sub(rb"\\(.)", rb"\1", match[2])
-                name = raw.decode("ascii", "replace")
-                if name.isprintable():
-                    names.append(name)
+            if not match:
+                continue
+            attributes = match[1].lower().split()
+            raw = match[3] or re.sub(rb"\\(.)", rb"\1", match[2])
+            name = raw.decode("ascii", "replace")
+            if name.isprintable() and b"\\junk" in attributes:
+                names.append(name)
+            if not {b"\\noselect", b"\\nonexistent"} & set(attributes):
+                selectable.append(name)
         # INBOX is the only name that ignores case.
         names = ["INBOX" if name.upper() == "INBOX" else name for name in names]
-        return list(dict.fromkeys(names))
+        names = list(dict.fromkeys(names))
+        others = [name for name in selectable if name not in names and name.upper() != "INBOX"]
+        self.other_folders = tuple(self._displayable(others))
+        return names
+
+    def _displayable(self, names: list[str]) -> Iterator[str]:
+        """Names as written in the configuration, except those that cannot be shown safely."""
+        for encoded in names:
+            try:
+                name = _decode_folder(encoded)
+            except ValueError:
+                continue
+            if name.isprintable() and REDACTED not in clean(name, self.config.secrets):
+                yield name
 
     def _open(self, imap: imaplib.IMAP4_SSL, folder: str) -> int:
         self._ask(imap.select(_quote(folder), readonly=True))

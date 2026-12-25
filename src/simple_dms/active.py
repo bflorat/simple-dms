@@ -230,14 +230,14 @@ class ActiveConfiguration:
         try:
             new = validate(user, not readable or status in ("armed", "delivering"))
         except ConfigError as error:
-            return self._reject(user, state, str(error)), str(error), False
+            return self._reject(user, state, str(error), now), str(error), False
         self.events.add_secrets(new.config.secrets)
         try:
             self.services.mailbox(new.config).latest()
             self.services.transport(new.config.account).test()
         except (MailboxLoginRefused, LoginRefused) as error:
             self.events.record("login_refused", error=str(error))
-            return self._refuse(user, state), LOGIN_REFUSED, False
+            return self._refuse(user, state, now), LOGIN_REFUSED, False
         except (MailboxError, SendError) as error:
             reading = isinstance(error, MailboxError)
             self.events.record("mailbox_failed" if reading else "send_failed", error=str(error))
@@ -246,22 +246,23 @@ class ActiveConfiguration:
             return state, NOT_TESTED.format(error=text), True
         return self._accept(new, state), None, False
 
-    def _reject(self, user: Files, state: State | None, error: str) -> State | None:
+    def _reject(self, user: Files, state: State | None, error: str, now: datetime) -> State | None:
         self.events.record("config_error", error=error)
         if state is not None and state.status == "failed":
             state = replace(state, failed_files_digest=user.digest, status_reason=error)
+            state = with_error(state, "config", error, now)
             self.store.save(state)
         else:
             self._save_record(replace(self.record(), rejected_digest=user.digest))
         return state
 
-    def _refuse(self, user: Files, state: State | None) -> State | None:
+    def _refuse(self, user: Files, state: State | None, now: datetime) -> State | None:
         """The mail server refused the login: warn once, then do nothing more."""
         already_failed = state is not None and state.status == "failed"
         previous = self.current(user)
         self.events.record("config_error", error=LOGIN_REFUSED)
         if state is not None:
-            state = self._fail(state, user, LOGIN_REFUSED)
+            state = self._fail(state, user, LOGIN_REFUSED, now)
         # Saved before the attempt, so that an interruption does not repeat it.
         self._save_record(
             replace(self.record(), rejected_digest=user.digest, notified_digest=user.digest)
@@ -270,7 +271,7 @@ class ActiveConfiguration:
             self._send(previous.config, messages.config_error(previous.config, (), "login_refused"))
         return state
 
-    def _fail(self, state: State, user: Files, reason: str) -> State:
+    def _fail(self, state: State, user: Files, reason: str, now: datetime) -> State:
         before = state.status_before_failure or state.status
         state = replace(
             state,
@@ -279,6 +280,7 @@ class ActiveConfiguration:
             status_before_failure=before,
             failed_files_digest=user.digest,
         )
+        state = with_error(state, "config", reason, now)
         self.store.save(state)
         self.events.record("switch_failed", error=reason)
         return state
@@ -370,7 +372,7 @@ class ActiveConfiguration:
     def _no_usable_files(self, state: State, user: Files, now: datetime) -> State:
         known = state.last_errors.get("config")
         if known and known.error == NO_USABLE_FILES and now - known.since >= UNUSABLE_DELAY:
-            return self._fail(state, user, NO_USABLE_FILES)
+            return self._fail(state, user, NO_USABLE_FILES, now)
         self.events.record("config_error", error=NO_USABLE_FILES)
         state = with_error(state, "config", NO_USABLE_FILES, now)
         state = replace(state, last_check_at=now)

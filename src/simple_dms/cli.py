@@ -58,6 +58,10 @@ from simple_dms.state import (
 )
 
 AS_NEEDED = N_("as soon as it is needed")
+NO_JUNK_FOLDER = N_(
+    "Warning: only INBOX is read, because the mail server does not identify its junk folder. A "
+    "proof of life classified as spam would be missed. Add that folder to service_account.folders."
+)
 
 
 class Stop(Exception):
@@ -411,7 +415,8 @@ class Command:
         with lock(services.state_dir):
             previous = self.confirm_arming(config)
             try:
-                positions = services.mailbox(config).latest()
+                mailbox = services.mailbox(config)
+                positions = mailbox.latest()
                 services.transport(config.account).test()
             except MailboxError as error:
                 text = N_("The mailbox cannot be read: {error}")
@@ -451,6 +456,12 @@ class Command:
             )
         if copy_error is not None:
             self.warn(self.t.known(copy_error))
+        if _only_inbox(state):
+            self.warn(self.t(NO_JUNK_FOLDER))
+            if mailbox.other_folders:
+                self.warn(self.t(N_("Other folders of this mailbox:")))
+            for name in mailbox.other_folders:
+                self.warn(f"- {name}")
         return OK
 
     def confirm_arming(self, config: Config) -> State | None:
@@ -694,6 +705,8 @@ class Command:
             )
         lines += _delivery_lines(t, state, zone)
         lines += messages.error_lines(t, state, zone)
+        if _only_inbox(state):
+            lines.append(t(NO_JUNK_FOLDER))
         return lines
 
     def settings_lines(self, config: Config | None) -> list[str]:
@@ -707,6 +720,10 @@ class Command:
         else:
             lines.append(self.t(messages.NO_RECIPIENT))
         return lines
+
+
+def _only_inbox(state: State) -> bool:
+    return set(state.mailbox_positions) == {"INBOX"}
 
 
 def _describe(character: str) -> str:

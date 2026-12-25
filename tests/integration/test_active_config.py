@@ -331,6 +331,27 @@ def test_a_refused_login_makes_the_switch_failed(armed, kind):
     assert len(armed.mail.sent) == 1
 
 
+def test_the_reason_of_the_failure_replaces_an_older_error(armed):
+    armed.deploy(timing__countdown="0d")
+    armed.check(minutes=1)
+    refuse(armed)
+    armed.deploy(service_account__password=NEW_PASSWORD)
+    armed.check(minutes=1)
+    failure = armed.state.last_errors["config"]
+    assert failure.error == armed.state.status_reason
+    assert failure.since == armed.clock.now
+    assert "timing.countdown:" not in armed.run("status")[1].partition("Durations")[0]
+    armed.deploy(timing__countdown="0d")
+    armed.check(minutes=1)
+    failure = armed.state.last_errors["config"]
+    assert failure.error == armed.state.status_reason
+    assert "timing.countdown" in failure.error
+    armed.deploy()
+    armed.check(minutes=1)
+    assert armed.state.status == "armed"
+    assert "config" not in armed.state.last_errors
+
+
 def test_the_warning_is_attempted_only_once(armed):
     refuse(armed)
     armed.mail.errors[ALEX] = "451 later"
