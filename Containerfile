@@ -1,7 +1,7 @@
 FROM ghcr.io/astral-sh/uv:0.9-python3.14-trixie-slim AS build
 WORKDIR /build
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PROJECT_ENVIRONMENT=/opt/simple-dms
-COPY pyproject.toml uv.lock README.md ./
+COPY pyproject.toml uv.lock README.md LICENSE ./
 RUN uv sync --locked --no-dev --no-install-project --python /usr/local/bin/python3
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable --python /usr/local/bin/python3

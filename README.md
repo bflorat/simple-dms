@@ -85,8 +85,8 @@ not been tested with each of them. For any provider:
 Build the image and push it to your registry:
 
 ```bash
-podman build -f Containerfile -t registry.example.org/simple-dms:1.0.0 .
-podman push registry.example.org/simple-dms:1.0.0
+podman build -f Containerfile -t registry.example.org/simple-dms:1.1.0 .
+podman push registry.example.org/simple-dms:1.1.0
 ```
 
 Copy the `deploy` directory outside this repository. Then, in your copy of
@@ -97,7 +97,7 @@ Copy the `deploy` directory outside this repository. Then, in your copy of
 Run these commands from your overlay directory:
 
 ```bash
-IMAGE=registry.example.org/simple-dms:1.0.0
+IMAGE=registry.example.org/simple-dms:1.1.0
 podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
   -v "$PWD:/etc/simple-dms" $IMAGE init
 ```
@@ -352,6 +352,9 @@ To try the pod without a real mailbox, `tests/integration/run_mail_servers.py` s
 SMTP servers. The design is documented in `specs/001-email-dead-man-switch/`.
 
 ## Licenses
+
+simple-dms is distributed under the GNU Affero General Public License, version 3 only, see
+[LICENSE](LICENSE).
 
 The bundled Noto Sans font is distributed under the SIL Open Font License, see
 `src/simple_dms/fonts/OFL.txt`.
