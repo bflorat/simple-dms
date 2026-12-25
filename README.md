@@ -361,3 +361,7 @@ any later version, see [LICENSE](LICENSE).
 
 The bundled Noto Sans font is distributed under the SIL Open Font License, see
 `src/simple_dms/fonts/OFL.txt`.
+
+The scripts, templates and workflows in `.specify/`, and the commands in `.claude/skills/`, come from
+[Spec Kit](https://github.com/github/spec-kit) and are distributed under the MIT License, see
+`.specify/LICENSE`.
