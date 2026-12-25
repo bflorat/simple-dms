@@ -82,12 +82,12 @@ not been tested with each of them. For any provider:
 
 ## Installation
 
-The image is published on Docker Hub, for `amd64` only: `docker.io/bflorat/simple-dms:1.1.0`. For
+The image is published on Docker Hub, for `amd64` only: `docker.io/bflorat/simple-dms:1.1.1`. For
 another architecture, or to use your own registry, build it from this repository:
 
 ```bash
-podman build -f Containerfile -t registry.example.org/simple-dms:1.1.0 .
-podman push registry.example.org/simple-dms:1.1.0
+podman build -f Containerfile -t registry.example.org/simple-dms:1.1.1 .
+podman push registry.example.org/simple-dms:1.1.1
 ```
 
 Copy the `deploy` directory outside this repository. Then, in your copy of
@@ -99,7 +99,7 @@ you built your own.
 Run these commands from your overlay directory:
 
 ```bash
-IMAGE=docker.io/bflorat/simple-dms:1.1.0
+IMAGE=docker.io/bflorat/simple-dms:1.1.1
 podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
   -v "$PWD:/etc/simple-dms" $IMAGE init
 ```
