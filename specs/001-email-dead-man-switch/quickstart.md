@@ -94,6 +94,36 @@ Search K8S_1, K8S_2, the persistent volume, the pod logs and the sent emails for
 SECRET_2, SECRET_3 and a distinctive phrase from the message. **Expected**: SECRET_1 and SECRET_3
 appear only in the `config.toml` of K8S_1 and K8S_2. SECRET_2 and the phrase appear nowhere.
 
+## Results of the real-mail validation (2026-12-25)
+
+Run by the project author in a kind cluster, with a dedicated mailbox and the timings above.
+Results come from the pod events, or from the author's report for what was seen in the mailboxes.
+
+| Check | Result |
+|-------|--------|
+| Configuring and arming in less than 15 minutes (SC-005) | Passed, duration estimated by the author |
+| Spontaneous proof of life, and reply to an alert | Passed |
+| Missing SECRET_1 | Passed: email rejected, deadline unchanged |
+| Status request with SECRET_1 | Passed |
+| Recipient rehearsal | Passed: the code matched |
+| Alerts, then final email | Passed: sent 20 seconds after the deadline |
+| Decryption on a computer and a phone | Passed, with Firefox on Android for the phone |
+| Email moved to the junk folder | Passed once the folder was added to `folders`; the missing warning was fixed by T077 |
+| Invalid change | Passed: the previous configuration was kept |
+| New password refused | Passed: one login, one email. `status` showed an older error, fixed by T077 |
+| Return to a valid configuration | Passed: armed again with a new countdown |
+| Interruption | Passed: same deadline after the restart of the node |
+| Upgrade to a new image | Passed: same deadline |
+| Unreadable mailbox | Passed: no final email 75 minutes after the deadline. The waiting proof of life was accepted once access was restored |
+| Disarm | Passed: nothing sent after the previous deadline |
+| Leak check | Passed, for the logs of the last pod only: those of the earlier pods no longer existed |
+
+**Not tried, or not recorded, with real emails**: `dry-run --send`, wrong title, status request
+without SECRET_1 or after `disarm`, refused rehearsals (not confirmed, or in the pod), password
+revoked while running, final email sent after an outage without proof of life, custom final title,
+valid change of language, shorter duration, `passphrase` in `config.toml`, and deletion of old
+Secrets.
+
 ## Before release
 
 - A fluent speaker has reviewed the decryption instructions in each language (SC-007).
