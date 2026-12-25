@@ -11,7 +11,7 @@ resources:
 
 images:
   - name: simple-dms
-    newName: registry.example.org/simple-dms
+    newName: docker.io/bflorat/simple-dms
     newTag: "1.1.0"
 
 # K8S_1. A hash of its content is added to its name, so any change restarts the pod.

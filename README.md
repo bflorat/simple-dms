@@ -82,7 +82,8 @@ not been tested with each of them. For any provider:
 
 ## Installation
 
-Build the image and push it to your registry:
+The image is published on Docker Hub, for `amd64` only: `docker.io/bflorat/simple-dms:1.1.0`. For
+another architecture, or to use your own registry, build it from this repository:
 
 ```bash
 podman build -f Containerfile -t registry.example.org/simple-dms:1.1.0 .
@@ -90,14 +91,15 @@ podman push registry.example.org/simple-dms:1.1.0
 ```
 
 Copy the `deploy` directory outside this repository. Then, in your copy of
-`deploy/overlays/example`, set the namespace, image and storage in `kustomization.yaml`.
+`deploy/overlays/example`, set the namespace and storage in `kustomization.yaml`, and the image if
+you built your own.
 
 ### 1. Prepare the files, on your computer
 
 Run these commands from your overlay directory:
 
 ```bash
-IMAGE=registry.example.org/simple-dms:1.1.0
+IMAGE=docker.io/bflorat/simple-dms:1.1.0
 podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
   -v "$PWD:/etc/simple-dms" $IMAGE init
 ```
@@ -318,7 +320,8 @@ fixes. The runtime versions are in `uv.lock`.
 
 1. Get the new version of this repository, and read its changes. If you update the libraries
    yourself, run `uv lock --upgrade`, then all the [tests](#development).
-2. Build and push the image with a **new tag**, and with `--pull` to get the latest Python image.
+2. If you build your own image, use a **new tag**, and `--pull` to get the latest Python image.
+   Otherwise, check that the new version is on Docker Hub.
 3. Compare your copy of `deploy/base` with the new one, change `newTag` in your overlay, then run
    `kubectl apply --server-side -k .`
 4. Run `status`, then `dry-run --send`.
