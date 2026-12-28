@@ -140,6 +140,10 @@ msgid "{path} already exists and was not changed."
 msgstr "{path} 파일이 이미 있어 변경하지 않았습니다."
 
 #, python-brace-format
+msgid "{path} was created."
+msgstr "{path} 생성을 완료했습니다."
+
+#, python-brace-format
 msgid "{path} was created. Complete it, then run: seal"
 msgstr "{path} 파일을 만들었습니다. 내용을 채운 다음 실행하세요: seal"
 

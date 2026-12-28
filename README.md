@@ -82,31 +82,39 @@ not been tested with each of them. For any provider:
 
 ## Installation
 
-The image is published on Docker Hub, for `amd64` only: `docker.io/bflorat/simple-dms:1.1.1`. For
+The image is published on Docker Hub, for `amd64` only: `docker.io/bflorat/simple-dms:1.2.0`. For
 another architecture, or to use your own registry, build it from this repository:
 
 ```bash
-podman build -f Containerfile -t registry.example.org/simple-dms:1.1.1 .
-podman push registry.example.org/simple-dms:1.1.1
+podman build -f Containerfile -t registry.example.org/simple-dms:1.2.0 .
+podman push registry.example.org/simple-dms:1.2.0
 ```
 
-Copy the `deploy` directory outside this repository. Then, in your copy of
-`deploy/overlays/example`, set the namespace and storage in `kustomization.yaml`, and the image if
-you built your own.
+You do not need this repository to install the published image: it contains the Kubernetes manifests.
 
 ### 1. Prepare the files, on your computer
 
-Run these commands from your overlay directory:
+Create a directory outside any public repository, because it will contain secrets. This is **your
+overlay directory**: run all the following commands from it.
 
 ```bash
-IMAGE=docker.io/bflorat/simple-dms:1.1.1
+mkdir simple-dms-overlay && cd simple-dms-overlay
+IMAGE=docker.io/bflorat/simple-dms:1.2.0
 podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
   -v "$PWD:/etc/simple-dms" $IMAGE init
 ```
 
 With Docker, remove `--userns=keep-id`. If SELinux is enabled, add `:Z` after `/etc/simple-dms`.
 
-Complete `config.toml`: its comments explain each setting. Then write your message in a UTF-8 text
+`init` creates these files, and never changes one that exists:
+
+| File | Purpose |
+|------|---------|
+| `config.toml` | The settings of simple-dms. Complete it: its comments explain each setting |
+| `kustomization.yaml` | The namespace, image and storage. Change them if needed, for example the image if you built your own |
+| `base/` | The Kubernetes manifests. Do not edit them, because an upgrade replaces them: add patches to `kustomization.yaml` instead |
+
+Then write your message in a UTF-8 text
 file **outside the overlay directory**, and encrypt it:
 
 ```bash
@@ -318,13 +326,17 @@ manages your cluster when you no longer can.
 Update simple-dms at least once or twice a year, because its libraries and Python receive security
 fixes. The runtime versions are in `uv.lock`.
 
-1. Get the new version of this repository, and read its changes. If you update the libraries
-   yourself, run `uv lock --upgrade`, then all the [tests](#development).
+1. Read the changes of the new version. If you update the libraries yourself, get this repository,
+   run `uv lock --upgrade`, then all the [tests](#development).
 2. If you build your own image, use a **new tag**, and `--pull` to get the latest Python image.
    Otherwise, check that the new version is on Docker Hub.
-3. Compare your copy of `deploy/base` with the new one, change `newTag` in your overlay, then run
-   `kubectl apply --server-side -k .`
+3. In your overlay directory, delete `base`, then run `init` with the new image, as during the
+   [installation](#1-prepare-the-files-on-your-computer): it creates the new `base` and keeps your
+   other files. Change `newTag` in `kustomization.yaml`, then run `kubectl apply --server-side -k .`
 4. Run `status`, then `dry-run --send`.
+
+If you installed version 1.1.1 or earlier, `base` was in another directory: also replace `../../base`
+with `base` in `kustomization.yaml`, and move any change you made in the old `base` to patches.
 
 An upgrade does not restart the countdown. If the new version cannot use the stored state, it sends
 nothing and `status` says so: run `arm`. If it refuses your configuration, `status` lists the

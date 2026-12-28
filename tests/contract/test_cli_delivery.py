@@ -1,9 +1,12 @@
 """init, seal, arm, check and run: contracts/cli.md."""
 
+import re
+import shutil
 import signal
 import stat
 import threading
 from datetime import timedelta
+from importlib.metadata import version
 from io import BytesIO
 
 import pytest
@@ -78,10 +81,52 @@ def test_init_creates_a_private_example(world):
 def test_init_never_overwrites(world):
     path = world.config_dir / "config.toml"
     path.write_text("mine")
-    code, _, err = world.run("init")
-    assert code == 1
-    assert "config.toml" in err
+    code, out, _ = world.run("init")
+    assert code == 0
+    assert f"{path} already exists" in out
     assert path.read_text() == "mine"
+    before = overlay_files(world)
+    code, out, err = world.run("init")
+    assert (code, out) == (1, "")
+    assert all(name in err for name in ("base", "kustomization.yaml", "config.toml"))
+    assert overlay_files(world) == before
+
+
+def overlay_files(world):
+    return {
+        str(path.relative_to(world.config_dir)): path.read_bytes()
+        for path in world.config_dir.rglob("*")
+        if path.is_file()
+    }
+
+
+def test_init_creates_the_manifests(world):
+    code, out, err = world.run("init")
+    assert (code, err) == (0, "")
+    assert all(name in out for name in ("base", "kustomization.yaml", "config.toml"))
+    files = overlay_files(world)
+    overlay = files["kustomization.yaml"].decode()
+    assert f'newTag: "{version("simple-dms")}"' in overlay
+    assert "VERSION" not in overlay
+    assert "  - base\n" in overlay
+    base = files["base/kustomization.yaml"].decode()
+    listed = {f"base/{name}" for name in re.findall(r"- (\w[\w-]*\.yaml)", base)}
+    assert listed == {name for name in files if name.startswith("base/")} - {
+        "base/kustomization.yaml"
+    }
+
+
+def test_init_after_an_upgrade_replaces_only_the_deleted_base(world):
+    assert world.run("init")[0] == 0
+    before = overlay_files(world)
+    for name in ("kustomization.yaml", "config.toml"):
+        (world.config_dir / name).write_text("mine")
+    shutil.rmtree(world.config_dir / "base")
+    code, out, _ = world.run("init")
+    assert code == 0
+    assert "base was created" in out
+    mine = {"kustomization.yaml": b"mine", "config.toml": b"mine"}
+    assert overlay_files(world) == before | mine
 
 
 def test_init_in_a_missing_directory(world):

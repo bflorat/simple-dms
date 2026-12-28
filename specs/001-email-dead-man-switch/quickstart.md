@@ -33,9 +33,9 @@ every state write, and every text in all 18 languages.
 Use only your own addresses.
 
 1. Build the image and make it available to the cluster.
-2. Copy `deploy/overlays/example` to `deploy/overlays/test` and set the namespace and image. From
-   that directory, run `init` as shown in
-   [cli.md](./contracts/cli.md#where-to-run-each-command). Store a test value of SECRET_2 in your
+2. In a new directory outside the repository, run `init` as shown in
+   [cli.md](./contracts/cli.md#where-to-run-each-command), then set the namespace and image in
+   `kustomization.yaml`. Store a test value of SECRET_2 in your
    vault. Edit the configuration with your test addresses and these timings: `countdown = "30m"`,
    `alerts = ["20m", "10m"]`, `minimum_notice = "5m"`, `check_interval = "30s"`,
    `retry_interval = "1m"`, `max_retry_interval = "4m"`, `mailbox_warning_interval = "10m"`.

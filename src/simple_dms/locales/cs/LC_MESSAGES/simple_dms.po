@@ -141,6 +141,10 @@ msgid "{path} already exists and was not changed."
 msgstr "Soubor {path} už existuje a nebyl změněn."
 
 #, python-brace-format
+msgid "{path} was created."
+msgstr "Vytvořeno: {path}"
+
+#, python-brace-format
 msgid "{path} was created. Complete it, then run: seal"
 msgstr "Soubor {path} byl vytvořen. Doplňte ho a potom spusťte: seal"
 

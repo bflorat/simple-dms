@@ -91,8 +91,10 @@ confirmation or status reply can take 5 minutes.
 valid ones from K8S_2 (R10). State and events are on a `ReadWriteOnce` PersistentVolumeClaim. A file
 lock coordinates the loop with commands run in the same pod.
 
-**Kustomize**: `deploy/base` holds the Deployment and volume claim. The user copies
-`deploy/overlays/example` to set the namespace, image and storage. Its `secretGenerator` builds
+**Kustomize**: The manifests are in the package, in `src/simple_dms/deploy`, so that the image is
+enough to install the tool. `init` writes them to the user's overlay directory: `base/` holds the
+Deployment and volume claim, and is replaced by an upgrade; `kustomization.yaml` sets the namespace,
+image and storage, and belongs to the user. Its `secretGenerator` builds
 K8S_1 from `config.toml`, `final.pdf` and `final.check`, and adds a hash of their content to its
 name. Any change therefore restarts the pod automatically. The overlay is applied with
 `--server-side`, because a normal `kubectl apply` copies the whole Secret into an annotation limited
@@ -284,7 +286,7 @@ display what is typed, so the commands refuse to run.
 
 **Keeping SECRET_2 out of the cluster**: `seal` and recipient rehearsals refuse to run, before
 asking for SECRET_2, if `KUBERNETES_SERVICE_HOST` is set, which Kubernetes does in every container.
-Nothing in `deploy/` refers to it, and a `passphrase` setting is a configuration error.
+Nothing in `src/simple_dms/deploy/` refers to it, and a `passphrase` setting is a configuration error.
 
 **Checks moved to the computer**: `seal` and recipient rehearsals check that SECRET_2 does not
 appear in titles, notes or other text sent, and does not conflict with SECRET_1 or SECRET_3.
@@ -328,7 +330,7 @@ email. Applying identical files does not, because the change is detected from th
 **Kubernetes API access**: A pod cannot write to a mounted Secret, so the update is one HTTPS
 request made with `urllib` and the pod's service account, with the cluster's certificate verified
 and a timeout. The API is used only when the configuration changes: normal checks do not depend on
-it. The empty K8S_2 is part of `deploy/base`, because permission to create Secrets cannot be limited
+it. The empty K8S_2 is part of `base/`, because permission to create Secrets cannot be limited
 to one name. It is declared without data, so that applying the overlay again does not erase its
 content.
 

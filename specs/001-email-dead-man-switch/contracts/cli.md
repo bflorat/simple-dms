@@ -9,7 +9,7 @@ Program: `simple-dms`. Results go to stdout and errors to stderr, including erro
 
 | Command | Behavior |
 |---------|----------|
-| `init` | Creates a commented configuration file, readable only by its owner. Never overwrites an existing file. Run on the user's computer. |
+| `init` | Creates the overlay directory's content: a commented `config.toml`, `kustomization.yaml` with the image tag of the running version, and the manifests in `base/`. The files are readable only by their owner. Creates only what is missing, `base/` being created whole or not at all, and never changes what exists: it says what it kept, and fails with exit code 1 if there was nothing to create. Run on the user's computer. |
 | `seal FILE [--output PDF]` | Reads the final message from a UTF-8 file. Asks for SECRET_2 twice without displaying it, encrypts the message and writes the PDF (`final.pdf` by default) and its verification file (`final.check`). Refuses characters that the PDF cannot display correctly, and lists them. Refuses if the PDF is larger than 700 KiB, or if SECRET_2 breaks a rule of [configuration.md](./configuration.md#rules). Run on the user's computer. |
 | `arm` | Validates everything, tests reading and sending, makes it the active configuration, creates the state if needed and starts a countdown. If already armed, asks for confirmation, then restarts the countdown with the current settings. Also ends a clock error, after showing both times and asking for confirmation, and leaves the `failed` state. |
 | `disarm` | Cancels all pending sends. The loop continues but does nothing. |
@@ -33,8 +33,8 @@ The same image runs in two places:
 `dry-run` works in both places.
 
 **1. On the computer**, `init` and `seal` create the files of the Kustomize overlay: `init` creates
-`config.toml`, which the user completes, and `seal` creates `final.pdf` and `final.check`. The rest
-of the overlay is copied from `deploy/overlays/example`. Run them from the overlay directory, so
+`config.toml`, which the user completes, `kustomization.yaml` and `base/`, and `seal` creates
+`final.pdf` and `final.check`. Run them from the overlay directory, so
 that the files are created in the right place:
 
 ```bash

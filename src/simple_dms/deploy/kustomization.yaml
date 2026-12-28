@@ -1,18 +1,20 @@
-# Copy this directory, then create config.toml, final.pdf and final.check in it with
-# "simple-dms init" and "simple-dms seal". Apply it with: kubectl apply --server-side -k .
+# Created by "simple-dms init", with config.toml and the directory base. Create final.pdf and
+# final.check with "simple-dms seal", then apply with: kubectl apply --server-side -k .
 #
-# These three files contain secrets: do not commit them, unless they are encrypted.
+# Make your changes here, for example as patches, and not in base: an upgrade replaces it.
+#
+# config.toml, final.pdf and final.check contain secrets: do not commit them, unless they are encrypted.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: simple-dms            # must exist
 
 resources:
-  - ../../base
+  - base
 
 images:
   - name: simple-dms
     newName: docker.io/bflorat/simple-dms
-    newTag: "1.1.1"
+    newTag: "VERSION"
 
 # K8S_1. A hash of its content is added to its name, so any change restarts the pod.
 secretGenerator:

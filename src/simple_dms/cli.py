@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from importlib import resources
 from importlib.metadata import version
+from importlib.resources.abc import Traversable
 from pathlib import Path
 from typing import TextIO
 
@@ -62,6 +63,20 @@ NO_JUNK_FOLDER = N_(
     "Warning: only INBOX is read, because the mail server does not identify its junk folder. A "
     "proof of life classified as spam would be missed. Add that folder to service_account.folders."
 )
+
+
+def create_private(path: Path, content: bytes) -> None:
+    """Create a file readable only by its owner. Fails if it exists."""
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "wb") as file:
+        file.write(content)
+
+
+def create_directory(path: Path, source: Traversable) -> None:
+    """Copy a directory of the package that contains only files. Fails if it exists."""
+    path.mkdir()
+    for file in source.iterdir():
+        create_private(path / file.name, file.read_bytes())
 
 
 class Stop(Exception):
@@ -211,16 +226,35 @@ class Command:
     # On the user's computer
 
     def init(self) -> int:
-        path = self.services.config_dir / "config.toml"
-        content = resources.files("simple_dms").joinpath("example.toml").read_bytes()
-        try:
-            descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        except FileExistsError:
-            text = self.t(N_("{path} already exists and was not changed."), path=path)
-            raise Stop(FAILED, text) from None
-        with os.fdopen(descriptor, "wb") as file:
-            file.write(content)
-        self.say(self.t(N_("{path} was created. Complete it, then run: seal"), path=path))
+        """Create what is missing in the overlay directory, and never change what exists."""
+        package = resources.files("simple_dms")
+        manifests = package.joinpath("deploy")
+        overlay = manifests.joinpath("kustomization.yaml").read_text("utf-8")
+        overlay = overlay.replace("VERSION", version("simple-dms"))
+        directory = self.services.config_dir
+        created = N_("{path} was created.")
+        results = [
+            (directory / "base", create_directory, manifests.joinpath("base"), created),
+            (directory / "kustomization.yaml", create_private, overlay.encode(), created),
+            (
+                directory / "config.toml",
+                create_private,
+                package.joinpath("example.toml").read_bytes(),
+                N_("{path} was created. Complete it, then run: seal"),
+            ),
+        ]
+        existing = []
+        for path, create, content, text in results:
+            try:
+                create(path, content)
+            except FileExistsError:
+                existing.append(self.t(N_("{path} already exists and was not changed."), path=path))
+            else:
+                self.say(self.t(text, path=path))
+        if len(existing) == len(results):
+            raise Stop(FAILED, *existing)
+        for line in existing:
+            self.say(line)
         return OK
 
     def refuse_in_the_cluster(self) -> None:

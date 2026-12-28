@@ -141,6 +141,10 @@ msgid "{path} already exists and was not changed."
 msgstr "{path} findes allerede og er ikke ændret."
 
 #, python-brace-format
+msgid "{path} was created."
+msgstr "{path} er oprettet."
+
+#, python-brace-format
 msgid "{path} was created. Complete it, then run: seal"
 msgstr "{path} er oprettet. Udfyld filen, og kør derefter: seal"
 

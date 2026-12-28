@@ -116,9 +116,6 @@ pyproject.toml
 uv.lock
 Containerfile
 README.md
-deploy/                  # Kustomize
-├── base/                # Deployment, volume claim, K8S_2 and its permissions
-└── overlays/example/    # To copy: namespace, image, storage and K8S_1
 src/simple_dms/
 ├── cli.py               # Commands, prompts and exit codes
 ├── config.py            # Configuration loading and validation
@@ -136,6 +133,9 @@ src/simple_dms/
 ├── rehearsal.py         # Recipient rehearsal
 ├── events.py            # Structured event log
 ├── i18n.py              # Language selection
+├── deploy/              # Kustomize files written by init
+│   ├── kustomization.yaml   # Namespace, image, storage and K8S_1
+│   └── base/            # Deployment, volume claim, K8S_2 and its permissions
 ├── fonts/               # Bundled fonts and their licenses
 └── locales/<lang>/LC_MESSAGES/simple_dms.{po,mo}
 tests/
@@ -147,7 +147,7 @@ tests/
 
 **Structure Decision**: A single flat package. `engine.py` performs no input or output, so every
 rule about when to send can be tested exhaustively with a simulated clock. Kubernetes appears only
-in `deploy/` and in `kube.py`, which updates K8S_2 and nothing else.
+in `src/simple_dms/deploy/` and in `kube.py`, which updates K8S_2 and nothing else.
 
 ## Delivery Order
 

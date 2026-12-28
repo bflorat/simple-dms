@@ -142,6 +142,10 @@ msgid "{path} already exists and was not changed."
 msgstr "Plik {path} już istnieje i nie został zmieniony."
 
 #, python-brace-format
+msgid "{path} was created."
+msgstr "Utworzono: {path}"
+
+#, python-brace-format
 msgid "{path} was created. Complete it, then run: seal"
 msgstr "Utworzono plik {path}. Uzupełnij go, a następnie uruchom: seal"
 

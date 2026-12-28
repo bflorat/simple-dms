@@ -141,6 +141,10 @@ msgid "{path} already exists and was not changed."
 msgstr "{path} zaten var ve değiştirilmedi."
 
 #, python-brace-format
+msgid "{path} was created."
+msgstr "{path} oluşturuldu."
+
+#, python-brace-format
 msgid "{path} was created. Complete it, then run: seal"
 msgstr "{path} oluşturuldu. Dosyayı doldurun, sonra şunu çalıştırın: seal"
 

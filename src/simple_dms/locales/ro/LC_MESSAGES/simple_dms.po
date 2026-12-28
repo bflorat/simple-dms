@@ -142,6 +142,10 @@ msgid "{path} already exists and was not changed."
 msgstr "{path} există deja și nu a fost modificat."
 
 #, python-brace-format
+msgid "{path} was created."
+msgstr "{path} a fost creat."
+
+#, python-brace-format
 msgid "{path} was created. Complete it, then run: seal"
 msgstr "{path} a fost creat. Completați-l, apoi rulați: seal"
 

@@ -140,6 +140,10 @@ msgid "{path} already exists and was not changed."
 msgstr "{path} bestaat al en is niet gewijzigd."
 
 #, python-brace-format
+msgid "{path} was created."
+msgstr "{path} is aangemaakt."
+
+#, python-brace-format
 msgid "{path} was created. Complete it, then run: seal"
 msgstr "{path} is aangemaakt. Vul het bestand in en voer daarna uit: seal"
 
