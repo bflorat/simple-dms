@@ -227,7 +227,8 @@ refused logins and the time of the next attempt.
 ## Changing the configuration
 
 Edit `config.toml`, or run `seal` again for a new message, then run `kubectl apply --server-side -k .`
-The pod restarts and tests the new files:
+You do not need to restart the pod yourself: the name of the Secret contains a hash of these files, so
+Kubernetes replaces the pod when one of them changes. The new pod tests the new files:
 
 - **Valid**: they are used at once, and you receive an email with the new deadline.
 - **Invalid**: the previous configuration stays in use, and you receive the names of the settings to
