@@ -80,7 +80,7 @@ max_email_size = "5MiB"           # larger emails are ignored; default
 subject = "simple-dms OK"         # default; case-insensitive; each word must appear, in any order
 
 [status_request]
-subject = "simple-dms status"     # default; case-insensitive
+subject = "simple-dms status"     # default; case-insensitive; each word must appear, in any order
 minimum_reply_interval = "5m"      # default
 ```
 
@@ -114,8 +114,8 @@ The `[timing]` values shown are the defaults, and each can be omitted.
 - A `passphrase` setting is a configuration error.
 - `final.subject` is optional. It is a single line of 1 to 150 characters, does not contain
   SECRET_1, SECRET_2 or SECRET_3, and is not translated. If omitted, a translated default is used.
-- `proof_of_life.subject` and `status_request.subject` are not empty and are case-insensitive. The
-  second does not contain all the words of the first, ignoring case.
+- `proof_of_life.subject` and `status_request.subject` contain at least one word and are case-insensitive.
+  The second does not contain all the words of the first, ignoring case.
 - `[[recipients]]` can be omitted while preparing the configuration. At least one recipient is
   required to arm, and while the switch is `armed` or `delivering`. Recipient addresses are unique.
 - `note` is optional for each recipient. It has 1 to 1000 characters, can have several lines, does

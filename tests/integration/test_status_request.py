@@ -308,8 +308,10 @@ def raw(title="simple-dms status", sender="alex@example.org", body="blue horse",
     ).encode()
 
 
-@pytest.mark.parametrize("title", ["simple-dms status", "SIMPLE-DMS STATUS", "Simple-DMS Status"])
-def test_the_title_ignores_case(armed, server, title):
+@pytest.mark.parametrize(
+    "title", ["simple-dms status", "SIMPLE-DMS STATUS", "Fwd: Simple-dms status"]
+)
+def test_the_title_ignores_case_and_prefixes(armed, server, title):
     server.deliver(raw(title), armed.clock.now)
     armed.check()
     assert armed.titles() == [REPLY]
@@ -320,7 +322,7 @@ def test_the_title_ignores_case(armed, server, title):
     [
         ({"body": "hello"}, "secret"),
         ({"sender": "eve@example.org"}, "sender"),
-        ({"title": "simple-dms status please"}, "title"),
+        ({"title": "status please"}, "title"),
         ({"extra": "Auto-Submitted: auto-replied\r\n"}, "automatic"),
     ],
 )

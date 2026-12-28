@@ -5,7 +5,6 @@ executed, copied or logged. Rules: research.md R4.
 """
 
 import hashlib
-import unicodedata
 from collections.abc import Iterator
 from email import message_from_bytes
 from email.message import EmailMessage
@@ -76,14 +75,11 @@ def _purpose(message: EmailMessage, config: Config) -> str | None:
     titles = message.get_all("Subject", [])
     if len(titles) != 1:
         return None
-    title = str(titles[0])
-    if _simplified(title) == _simplified(config.status_subject):
-        return "status"
-    return "proof" if words(config.proof_subject) <= words(title) else None
-
-
-def _simplified(title: str) -> str:
-    return " ".join(unicodedata.normalize("NFKC", title).casefold().split())
+    title = words(str(titles[0]))
+    # A title with the words of both is a proof of life: ignoring one could send the final email.
+    if words(config.proof_subject) <= title:
+        return "proof"
+    return "status" if words(config.status_subject) <= title else None
 
 
 def check_headers(raw: bytes, config: Config) -> str:

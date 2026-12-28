@@ -82,12 +82,12 @@ not been tested with each of them. For any provider:
 
 ## Installation
 
-The image is published on Docker Hub, for `amd64` only: `docker.io/bflorat/simple-dms:1.2.0`. For
+The image is published on Docker Hub, for `amd64` only: `docker.io/bflorat/simple-dms:1.3.0`. For
 another architecture, or to use your own registry, build it from this repository:
 
 ```bash
-podman build -f Containerfile -t registry.example.org/simple-dms:1.2.0 .
-podman push registry.example.org/simple-dms:1.2.0
+podman build -f Containerfile -t registry.example.org/simple-dms:1.3.0 .
+podman push registry.example.org/simple-dms:1.3.0
 ```
 
 You do not need this repository to install the published image: it contains the Kubernetes manifests.
@@ -99,7 +99,7 @@ overlay directory**: run all the following commands from it.
 
 ```bash
 mkdir simple-dms-overlay && cd simple-dms-overlay
-IMAGE=docker.io/bflorat/simple-dms:1.2.0
+IMAGE=docker.io/bflorat/simple-dms:1.3.0
 podman run --rm -it --userns=keep-id --user "$(id -u):$(id -g)" \
   -v "$PWD:/etc/simple-dms" $IMAGE init
 ```
@@ -192,7 +192,8 @@ secret: change it.
 
 **Ask for the status** from any device, with an email from your usual address to the service account:
 
-- title: exactly `simple-dms status` (uppercase or lowercase);
+- title: contains `simple-dms` and `status` (uppercase or lowercase), so `Fwd: Simple-dms status`
+  works too. If it also contains `OK`, the email is a proof of life;
 - text: your proof-of-life secret.
 
 The reply shows the state of the switch, the time remaining, the next alert and any error. It is

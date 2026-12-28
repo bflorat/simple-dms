@@ -69,7 +69,10 @@ Sent by the monitored person to the service account, at any time while the switc
 Sent by the monitored person to the service account:
 
 - **From**: the monitored person's address
-- **Subject**: exactly `status_request.subject`, ignoring surrounding spaces. Case-insensitive
+- **Subject**: contains every word of `status_request.subject`, `simple-dms` and `status` by
+  default, as whole words, in any order. Case-insensitive. Examples: "simple-dms status", "Fwd:
+  Simple-dms status". A title that also contains every word of `proof_of_life.subject` is a proof of
+  life
 - **Body**: contains SECRET_1
 
 It is answered at the next check, in every state except `failed`, after the first arming. It does

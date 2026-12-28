@@ -107,7 +107,17 @@ def test_proof_of_life_titles(title):
     assert classify(raw(Subject=title)) == "proof"
 
 
-@pytest.mark.parametrize("title", ["simple-dms status", "  Simple-DMS  STATUS "])
+@pytest.mark.parametrize(
+    "title",
+    [
+        "simple-dms status",
+        "  Simple-DMS  STATUS ",
+        "Re: simple-dms status",
+        "Fwd: Simple-dms status",
+        "Re: [simple-dms] Status of the switch",
+        "status, simple-dms please",
+    ],
+)
 def test_status_titles(title):
     assert classify(raw(Subject=title)) == "status"
 
@@ -115,8 +125,8 @@ def test_status_titles(title):
 @pytest.mark.parametrize(
     "title",
     [
-        "simple-dms token", "simple-dms", "OK", "simple dms OK", "Re: simple-dms status", "", None,
-        "simple-dmsOK", "simple-dms O K",
+        "simple-dms token", "simple-dms", "OK", "simple dms OK", "status", "", None,
+        "simple-dmsOK", "simple-dms O K", "simple dms status", "simple-dms statuses",
     ],
 )  # fmt: skip
 def test_other_titles_are_rejected(title):

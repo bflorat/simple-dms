@@ -386,6 +386,9 @@ def _titles(root: _Reader) -> tuple[str, str, timedelta]:
         section.finish()
     if section := root.table("status_request"):
         status_title = section.text("subject", status_title).strip()
+        if status_title and not words(status_title):
+            section.problem("subject", N_("this title must contain at least one word"))
+            status_title = ""
         interval = section.duration("minimum_reply_interval", interval) or interval
         if proof_title and status_title and words(proof_title) <= words(status_title):
             section.problem(

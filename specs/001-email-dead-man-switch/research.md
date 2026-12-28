@@ -144,9 +144,11 @@ unattended, and more dependencies). It can be specified later if needed.
    an empty `Return-Path`, a `multipart/report` type, or an automatic-reply `Precedence` or
    `X-Autoreply` header.
 3. Require exactly one `From` address, equal to the monitored person's, ignoring case.
-4. Use the title to determine the purpose, ignoring case: a status request if it equals
-   `status_request.subject`, otherwise a proof of life if it contains every word of
-   `proof_of_life.subject` (`simple-dms OK` by default) as whole words, in any order. Whole words
+4. Use the title to determine the purpose, ignoring case: a proof of life if it contains every
+   word of `proof_of_life.subject` (`simple-dms OK` by default), otherwise a status request if it
+   contains every word of `status_request.subject` (`simple-dms status` by default), as whole words,
+   in any order. Prefixes such as "Re:" and "Fwd:" are therefore accepted. A proof of life comes
+   first, because ignoring one could send the final email. Whole words
    prevent "token" from matching "OK". The titles of alerts contain these words, so replies do too.
 5. Only then, download the body and look for SECRET_1 in the decoded text and HTML parts, after
    Unicode normalization and removal of all whitespace. The comparison ignores case, because phones
@@ -344,7 +346,7 @@ the persistent volume (spreads secrets to the volume and its backups); reloading
 ## R11. Status request
 
 **Decision**: An email that meets every proof-of-life condition, including SECRET_1, and whose title
-equals `status_request.subject` is answered with the switch's status. It does not reset the
+contains every word of `status_request.subject` is answered with the switch's status. It does not reset the
 countdown, unless the deadline has passed or final delivery has started.
 
 **Rationale**: The user requires SECRET_1 so that a forged sender address is not enough to use this

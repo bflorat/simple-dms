@@ -449,9 +449,10 @@ command, and verify that the deadline has not moved.
   the mailbox received it after arming.
 - **FR-048**: The titles of received emails MUST be case-insensitive: `simple-dms OK`, `Simple-DMS
   ok` and `SIMPLE-DMS OK` are equivalent. The title MUST determine the purpose of the email: a
-  status request if it equals the configured status title, otherwise a proof of life if it contains
-  every word of the configured proof-of-life title (`simple-dms` and `OK` by default), as whole
-  words and in any order. An email with any other title MUST be rejected and logged.
+  proof of life if it contains every word of the configured proof-of-life title (`simple-dms` and
+  `OK` by default), otherwise a status request if it contains every word of the configured status
+  title (`simple-dms` and `status` by default), as whole words and in any order. Other text, such as
+  "Re:" or "Fwd:", MUST be ignored. An email with any other title MUST be rejected and logged.
 - **FR-041**: SECRET_1 MUST be different from SECRET_2. Encrypting and recipient rehearsals MUST be
   refused if they are the same or if one contains the other, ignoring case and spaces. SECRET_1 MAY
   be short and simple, but MUST contain letters, and MUST be recognized regardless of case.
@@ -469,8 +470,8 @@ command, and verify that the deadline has not moved.
   email header, and MUST neutralize them in every external text that it logs or displays, such as
   mail server errors.
 - **FR-042**: A proof of life MUST be accepted at any time while the switch is armed, whether or not
-  an alert has been sent, and whether it is a new email or a reply. An email with the status title
-  is the only exception (FR-045).
+  an alert has been sent, and whether it is a new email or a reply. The only exception is a
+  status request (FR-045).
 - **FR-043**: Each accepted proof of life MUST be confirmed by email to the monitored person.
   Several found in the same check MUST receive a single confirmation. A failed confirmation MUST NOT
   affect the countdown.
@@ -577,7 +578,7 @@ command, and verify that the deadline has not moved.
   of each recipient. If no configuration can be read, it MUST show the settings as unavailable, in
   the system language if supported, or in English.
 - **FR-044**: An email that meets the proof-of-life conditions, including SECRET_1, and whose title
-  is the configured status title, in uppercase or lowercase, MUST receive a reply with the content
+  makes it a status request (FR-048) MUST receive a reply with the content
   listed in User Story 8. Without SECRET_1, it MUST be rejected and logged, without a reply.
 - **FR-045**: A status request MUST NOT change the countdown or alerts, except when the deadline
   has passed and the final email has not yet been sent to all recipients. It MUST then count as a

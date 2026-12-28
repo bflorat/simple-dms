@@ -131,6 +131,7 @@ def test_invalid_durations(text):
         ({"final__extra_fonts": [1]}, "final.extra_fonts"),
         ({"proof_of_life__subject": "??"}, "proof_of_life.subject"),
         ({"status_request__subject": ""}, "status_request.subject"),
+        ({"status_request__subject": "?!"}, "status_request.subject"),
         ({"status_request__subject": "ok SIMPLE-DMS status"}, "status_request.subject"),
         ({"monitored_person__surprise": "x"}, "monitored_person.surprise"),
         ({"surprise": "x"}, "surprise"),
